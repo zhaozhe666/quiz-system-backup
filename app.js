@@ -175,6 +175,7 @@ function renderImageAttachments(container, images) {
 }
 
 function bankGroupName(bank) {
+  if (/JavaWeb/i.test(bank.title || "") || /javaweb/i.test(bank.fileName || "")) return "JavaWeb";
   if (/植物生理学/.test(bank.title) || /植物生理学/.test(bank.fileName || "")) return "植物生理学";
   if (/编译原理/.test(bank.title) || /编译原理/.test(bank.fileName || "")) return "编译原理";
   if (/数据库/.test(bank.title) || /数据库/.test(bank.fileName || "")) return "数据库系统";
@@ -480,7 +481,7 @@ function renderListQuestion(question) {
 function renderListAnswer(question) {
   const answer = document.createElement("div");
   answer.className = "list-answer";
-  const notice = question.answerNotice ? `<div class="answer-notice">${formatStudyText(question.answerNotice)}</div>` : "";
+  const notice = renderAnswerNotice(question);
   answer.innerHTML = `${notice}<strong>参考答案</strong><div class="answer-body">${formatStudyText(question.answer || "暂无答案")}</div>${question.explanation && question.explanation !== question.answer ? `<div class="answer-note">${formatStudyText(question.explanation)}</div>` : ""}`;
   renderImages(answer, question.answerImages);
   renderImages(answer, question.explanationImages);
@@ -493,6 +494,13 @@ function formatStudyText(value) {
     .replace(/\s+(?=(?:[一二三四五六七八九十]+、|\d+[、.．]|[A-Z]．|[A-Z]\.|[ABCDEF]、|①|②|③|④|⑤|⑥|⑦|⑧|⑨|要求|例如|答题要点|答：))/g, "<br>")
     .replace(/(?<!<br>)(?=(?:[ABCDEF]．|[ABCDEF]、|①|②|③|④|⑤|⑥|⑦|⑧|⑨))/g, "<br>")
     .replace(/；/g, "；<br>");
+}
+
+function renderAnswerNotice(question) {
+  if (!question.answerNotice) return "";
+  const disputed = Boolean(question.disputed);
+  const badge = disputed ? `<span class="dispute-badge">⚠ 有争议</span>` : "";
+  return `<div class="answer-notice${disputed ? " is-dispute" : ""}">${badge}${formatStudyText(question.answerNotice)}</div>`;
 }
 
 function teacherBadge(question) {
@@ -818,7 +826,7 @@ function renderFeedback(question) {
     feedback.innerHTML = "<strong>这道题当前题库没有参考答案。</strong><br>可以先自答，再收藏或之后补充答案。";
     return;
   }
-  const answerNotice = question.answerNotice ? `<div class="answer-notice">${formatStudyText(question.answerNotice)}</div>` : "";
+  const answerNotice = renderAnswerNotice(question);
 
   if (!isObjectiveQuestion(question) && !/填空/.test(question.type || "")) {
     feedback.classList.add("good");

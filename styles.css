@@ -1134,6 +1134,27 @@ button:disabled {
   font-weight: 800;
 }
 
+.answer-notice.is-dispute {
+  border: 1px solid #e53e3e;
+  border-left: 5px solid #c53030;
+  background: #fff0d0;
+  color: #7a2a00;
+}
+
+.dispute-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #c53030;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.7;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
 .answer-note {
   margin-top: 6px;
   color: var(--muted);

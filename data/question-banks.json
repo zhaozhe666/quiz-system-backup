@@ -1,6 +1,2496 @@
 {
   "banks": [
     {
+      "id": "javaweb-第一章-网页开发基础",
+      "title": "JavaWeb 第一章 网页开发基础",
+      "fileName": "第一章-网页开发基础-题目与解析.md",
+      "questionCount": 15,
+      "answeredCount": 15,
+      "types": [
+        "判断题",
+        "单选题",
+        "填空题"
+      ],
+      "questions": [
+        {
+          "id": "javaweb-第一章-网页开发基础-1",
+          "source": "第一章-网页开发基础-题目与解析.md",
+          "number": 1,
+          "type": "判断题",
+          "score": 0,
+          "stem": "标签用于定义单元格，且必须嵌套在标签中。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "网页上的两处标签为空。按表格语义，这里应为 <td> 标签嵌套在 <tr> 行元素中。\n\n【答案说明】\n平台判分答案：正确（A）。按理说：按原题“表格单元格标签必须嵌套在行标签中”的语义（即 <td> 嵌套在 <tr> 中），同样判正确（A）。网页题干保留原显示。<td> 和 <tr> 是根据常见表格结构作出的推测。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：A（正确）\n按理说：按原题表格语义（td 单元格必须嵌套在 tr 中）也应为正确（A）\n题干中两处标签名缺失。解析按表格结构推测为 <td> 和 <tr>。"
+        },
+        {
+          "id": "javaweb-第一章-网页开发基础-2",
+          "source": "第一章-网页开发基础-题目与解析.md",
+          "number": 2,
+          "type": "判断题",
+          "score": 0,
+          "stem": "使用内嵌式引入的 CSS 样式可以作用于多个 HTML 文件。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "<style> 中的规则作用于所在文档。若多个 HTML 文件需要共用样式，可各自通过 <link rel=\"stylesheet\"> 引用同一 CSS 文件。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第一章-网页开发基础-3",
+          "source": "第一章-网页开发基础-题目与解析.md",
+          "number": 3,
+          "type": "判断题",
+          "score": 0,
+          "stem": "在一个 HTML 文档中，可以有多个元素具有相同的 class 属性值。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "同一类名可以赋给多个元素，.类名 选择器会匹配所有包含该类名的元素。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第一章-网页开发基础-4",
+          "source": "第一章-网页开发基础-题目与解析.md",
+          "number": 4,
+          "type": "判断题",
+          "score": 0,
+          "stem": "JavaScript 是一种基于对象的脚本语言，它不仅可以创建对象，还能使用现有的对象。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "可以使用对象字面量或构造函数创建对象，也可以直接调用 Math 等内置对象。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第一章-网页开发基础-5",
+          "source": "第一章-网页开发基础-题目与解析.md",
+          "number": 5,
+          "type": "判断题",
+          "score": 0,
+          "stem": "在 JavaScript 中，使用运算符“===”进行运算时，如果两个操作数数据类型不一致，则直接返回 false。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "=== 执行严格相等比较。操作数类型不同时直接返回 false，例如 1 === \"1\" 的结果是 false。\n\n【答案说明】\n平台判分答案：错误（B）。技术参考：正确（A）——按 ECMAScript 严格相等规则，=== 两侧数据类型不一致时直接返回 false，题干说法正确。本题按平台判分答案判分。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：B（错误）\n技术参考：A（正确）——=== 两侧类型不同时直接返回 false，题干说法本身正确\n本题按平台判分答案 B 判分",
+          "disputed": true
+        },
+        {
+          "id": "javaweb-第一章-网页开发基础-6",
+          "source": "第一章-网页开发基础-题目与解析.md",
+          "number": 6,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，用于定义表格中表头单元格的标签是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "（网页未显示）",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "（网页未显示）",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "（网页未显示）",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "（网页未显示）",
+              "images": []
+            }
+          ],
+          "answer": "D",
+          "answerImages": [],
+          "explanation": "HTML 用 <th> 表示表头单元格，用 <td> 表示普通数据单元格。平台仅显示选项字母，原选项文字无法确认。\n\n【答案说明】\n平台判分答案：D。按理说：表头单元格应使用 <th> 标签（技术答案）；但网页只显示选项字母 A–D，选项文字缺失，无法核实 D 原本的内容。本题按平台判分答案判分。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：D\n按理说：表头单元格应使用 <th>（技术答案）\n网页选项文字缺失，无法核实 D 的内容。本题按平台判分答案 D 判分"
+        },
+        {
+          "id": "javaweb-第一章-网页开发基础-7",
+          "source": "第一章-网页开发基础-题目与解析.md",
+          "number": 7,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列 CSS 选择器中，能够唯一影响一个元素的样式的是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "元素选择器",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "ID 选择器",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "class 选择器",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "通用选择器",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "同一文档中的 id 应唯一，#id 选择器按 ID 匹配。重复使用同一 id 会使文档不符合 HTML 规范。\n\n【答案说明】\n平台判分答案：B（ID 选择器），按 B 判分。按理说：题干“能够唯一影响一个元素”需以遵循 HTML 的 ID 唯一约束为前提；其他选择器在某个具体文档中也可能只匹配一个元素，表述并不绝对。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：B（ID 选择器）\n本题按 B 判分。\n按理说：需以 HTML 中 id 唯一为前提，其他选择器在某个具体文档中也可能只匹配一个元素"
+        },
+        {
+          "id": "javaweb-第一章-网页开发基础-8",
+          "source": "第一章-网页开发基础-题目与解析.md",
+          "number": 8,
+          "type": "单选题",
+          "score": 0,
+          "stem": "阅读以下代码：\n\n<input type=\"button\" onclick=\"handleClick()\" value=\"按钮\">\n<script>\n    function handleClick() {\n        var x = 3;\n        var y = 2;\n        alert((x+2)/y);\n    }\n</script>\n\n运行上述代码后，当单击按钮时，弹出的对话框中显示的结果为（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "2",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "2.5",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "5",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "4",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "单击按钮调用 handleClick()，括号内先计算 3 + 2，再除以 2，得到 2.5。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第一章-网页开发基础-9",
+          "source": "第一章-网页开发基础-题目与解析.md",
+          "number": 9,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，JavaScript 函数定义错误的是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "function myFunction(a,b){return a*b}",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "function myFunction(){}",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "function myFunction(var a){return a*5}",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "var myFunction = function(){}",
+              "images": []
+            }
+          ],
+          "answer": "C",
+          "answerImages": [],
+          "explanation": "形参列表可直接写参数名。var 是变量声明关键字，不能放在形参名之前。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第一章-网页开发基础-10",
+          "source": "第一章-网页开发基础-题目与解析.md",
+          "number": 10,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，用于表单提交的事件是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "click",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "submit",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "reset",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "load",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "submit 是表单的提交事件。提交既可由按钮点击触发，也可由键盘等操作触发。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第一章-网页开发基础-11",
+          "source": "第一章-网页开发基础-题目与解析.md",
+          "number": 11,
+          "type": "填空题",
+          "score": 0,
+          "stem": "HTML 提供了一系列预定义的▁▁▁▁▁和属性来定义网页的结构、格式和表现方式。",
+          "images": [],
+          "options": [],
+          "answer": "标签",
+          "answerImages": [],
+          "explanation": "标签用于标记元素，属性补充元素信息。例如 <a href=\"/\"> 中 a 是标签名，href 是属性名。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第一章-网页开发基础-12",
+          "source": "第一章-网页开发基础-题目与解析.md",
+          "number": 12,
+          "type": "填空题",
+          "score": 0,
+          "stem": "HTML 文档中，用于定义表单的标签是▁▁▁▁▁。",
+          "images": [],
+          "options": [],
+          "answer": "<form>",
+          "answerImages": [],
+          "explanation": "<form> 将表单控件组织在一起，可通过 action 与 method 指定提交目标和请求方法。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第一章-网页开发基础-13",
+          "source": "第一章-网页开发基础-题目与解析.md",
+          "number": 13,
+          "type": "填空题",
+          "score": 0,
+          "stem": "内嵌式样式表是指使用▁▁▁▁▁标签在 HTML 文档的部分定义 CSS 样式。",
+          "images": [],
+          "options": [],
+          "answer": "<style>",
+          "answerImages": [],
+          "explanation": "通常在 <head> 中编写 <style> 元素。网页题干在“部分”前未显示具体位置。\n\n【答案说明】\n平台判分答案是 <style>，按此判分。按理说：内嵌式样式表通常在 <head> 中用 <style> 标签定义 CSS；网页题干在“部分”前未显示位置（通常为 <head>）。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：<style>\n本题按 <style> 判分。\n按理说：通常在 <head> 中编写 <style> 定义内嵌样式；网页题干在“部分”前缺失了 <head>"
+        },
+        {
+          "id": "javaweb-第一章-网页开发基础-14",
+          "source": "第一章-网页开发基础-题目与解析.md",
+          "number": 14,
+          "type": "填空题",
+          "score": 0,
+          "stem": "常见的 CSS 选择器有元素选择器、ID 选择器、class 选择器、▁▁▁▁▁选择器。",
+          "images": [],
+          "options": [],
+          "answer": "通用",
+          "answerImages": [],
+          "explanation": "通用选择器写作 *，匹配任意元素。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第一章-网页开发基础-15",
+          "source": "第一章-网页开发基础-题目与解析.md",
+          "number": 15,
+          "type": "填空题",
+          "score": 0,
+          "stem": "JavaScript 中定义一个常量可以使用关键字▁▁▁▁▁。",
+          "images": [],
+          "options": [],
+          "answer": "const",
+          "answerImages": [],
+          "explanation": "const 声明块级作用域的绑定，声明时需初始化，之后不能重新赋值。绑定的对象仍可修改其属性。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        }
+      ]
+    },
+    {
+      "id": "javaweb-第二章-Web应用构建和部署基础",
+      "title": "JavaWeb 第二章 Web 应用构建和部署基础",
+      "fileName": "第二章-Web应用构建和部署基础-题目与解析.md",
+      "questionCount": 15,
+      "answeredCount": 15,
+      "types": [
+        "判断题",
+        "单选题",
+        "填空题"
+      ],
+      "questions": [
+        {
+          "id": "javaweb-第二章-Web应用构建和部署基础-1",
+          "source": "第二章-Web应用构建和部署基础-题目与解析.md",
+          "number": 1,
+          "type": "判断题",
+          "score": 0,
+          "stem": "XML 标签不区分大小写。( )",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "XML 区分大小写，例如 <Book> 必须用 </Book> 闭合。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第二章-Web应用构建和部署基础-2",
+          "source": "第二章-Web应用构建和部署基础-题目与解析.md",
+          "number": 2,
+          "type": "判断题",
+          "score": 0,
+          "stem": "XML 文档声明是可选的，若需要声明则必须出现在 XML 文档的第一行。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "XML 声明可省略，若出现，须位于文档开头，在根元素、注释和其他文档内容之前。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第二章-Web应用构建和部署基础-3",
+          "source": "第二章-Web应用构建和部署基础-题目与解析.md",
+          "number": 3,
+          "type": "判断题",
+          "score": 0,
+          "stem": "在 C/S 架构中，浏览器并不直接与数据库服务器建立连接。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "题干把 C/S 和浏览器场景写在一起。按常见三层 B/S 应用，浏览器访问 Web 应用，应用再连接数据库。广义 C/S 架构是否直连数据库取决于实现。\n\n【答案说明】\n平台判分答案：正确（A）。按理说：按常见 B/S 三层架构（浏览器访问 Web 应用、应用再连接数据库）应判正确；题干把 C/S 架构与浏览器场景写在一起，单凭 C/S 无法判断是否直连数据库。本题按平台判分答案判分。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：A（正确）\n按理说：按常见 B/S 三层架构（浏览器→Web 应用→数据库）判正确；单凭 C/S 架构无法判断是否直连数据库\n本题按平台判分答案 A 判分"
+        },
+        {
+          "id": "javaweb-第二章-Web应用构建和部署基础-4",
+          "source": "第二章-Web应用构建和部署基础-题目与解析.md",
+          "number": 4,
+          "type": "判断题",
+          "score": 0,
+          "stem": "Tomcat 的默认运行端口号是 8080。( )",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "Tomcat 随附配置中，普通 HTTP Connector 默认监听 8080。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第二章-Web应用构建和部署基础-5",
+          "source": "第二章-Web应用构建和部署基础-题目与解析.md",
+          "number": 5,
+          "type": "判断题",
+          "score": 0,
+          "stem": "在 HTTP 请求中，GET 请求不会将参数以明文的方式暴露在 URL 中。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "GET 查询参数常出现在 URL 的 ? 之后。HTTPS 会加密传输中的 URL 路径与查询内容，浏览器历史和服务器日志仍可能记录它们。\n\n【答案说明】\n平台判分答案：B（错误）。GET 请求若通过查询字符串传参，参数可直接在 URL 中看到。按理说：本题的“明文”应理解为查询参数可直接出现在 URL 中；若“明文”指网络传输内容，HTTPS 会加密 URL 路径与查询字符串。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：B（错误）\n本题按 B 判分。GET 请求若通过查询字符串传参，参数可直接在 URL 中看到。\n按理说：这里的“明文”指 URL 中可见；若指网络传输，HTTPS 会加密路径和查询字符串"
+        },
+        {
+          "id": "javaweb-第二章-Web应用构建和部署基础-6",
+          "source": "第二章-Web应用构建和部署基础-题目与解析.md",
+          "number": 6,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，用于在pom.xml文件中唯一标识项目的组织标识符的元素是( )。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "<artifactId.>",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "<groupId.>",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "<version.>",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "以上都不是",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "groupId 标识项目所属的组织或项目组。完整 Maven 坐标通常由 groupId、artifactId 和 version 共同确定。平台选项中的点号按原显示保留。\n\n【答案说明】\n平台判分答案：B，按 B 判分。正确的 Maven POM 字段名是 <groupId>。按理说：Maven 的组织标识符元素应写作 <groupId>；网页选项中的 <artifactId.>、<groupId.>、<version.> 末尾都多了一个点号，按字面都不是合法的 POM 元素名。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：B（<groupId.>，保留原选项拼写）\n本题按 B 判分。\n按理说：Maven POM 中组织标识符应写 <groupId>（无点号）；网页选项末尾都多了一个点号，均不是有效的 Maven POM 字段名"
+        },
+        {
+          "id": "javaweb-第二章-Web应用构建和部署基础-7",
+          "source": "第二章-Web应用构建和部署基础-题目与解析.md",
+          "number": 7,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，修改 Tomcat 运行端口号需要编辑的文件是( )。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "startup.bat",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "server.xml",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "web.xml",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "logging.properties",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "HTTP 端口在 conf/server.xml 的 <Connector> 元素上由 port 属性配置。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第二章-Web应用构建和部署基础-8",
+          "source": "第二章-Web应用构建和部署基础-题目与解析.md",
+          "number": 8,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，关于 XML 的描述正确的是( )。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "所有的 XML 元素都必须是小写的",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "XML 文档中的标签可以随意定义，不受任何约束",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "XML 文档可以描述具有层次结构的复杂信息",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "以上都不对",
+              "images": []
+            }
+          ],
+          "answer": "C",
+          "answerImages": [],
+          "explanation": "XML 可以用元素的嵌套表达层次关系。标签名称可以自定义，但必须遵守 XML 命名和文档结构规则。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第二章-Web应用构建和部署基础-9",
+          "source": "第二章-Web应用构建和部署基础-题目与解析.md",
+          "number": 9,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，关于 POM 文件的描述错误的是( )。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "一个 POM 文件的基本结构包括项目坐标、构建配置、依赖配置等基本配置项",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "项目属性配置需要包含在 <properties> 元素中",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "POM 文件中配置的依赖项会先从中央仓库中下载",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "插件配置用于扩展 Maven 的功能，每个插件使用一个 <plugin> 元素进行描述",
+              "images": []
+            }
+          ],
+          "answer": "C",
+          "answerImages": [],
+          "explanation": "Maven 会先查本地仓库，缺少所需构件时再根据有效仓库配置查找远程构件，远程地址可由镜像与仓库设置影响。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第二章-Web应用构建和部署基础-10",
+          "source": "第二章-Web应用构建和部署基础-题目与解析.md",
+          "number": 10,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，表示服务器内部错误的状态码是( )。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "200",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "404",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "304",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "500",
+              "images": []
+            }
+          ],
+          "answer": "D",
+          "answerImages": [],
+          "explanation": "500 表示服务器遇到无法完成请求的意外情况。200 表示成功，404 表示未找到，304 表示未修改。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第二章-Web应用构建和部署基础-11",
+          "source": "第二章-Web应用构建和部署基础-题目与解析.md",
+          "number": 11,
+          "type": "填空题",
+          "score": 0,
+          "stem": "在网络程序开发中，常见的体系架构有 C/S 架构和▁▁▁▁▁架构",
+          "images": [],
+          "options": [],
+          "answer": "B/S",
+          "answerImages": [],
+          "explanation": "B/S 指浏览器／服务器架构，浏览器承担通用客户端的角色。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第二章-Web应用构建和部署基础-12",
+          "source": "第二章-Web应用构建和部署基础-题目与解析.md",
+          "number": 12,
+          "type": "填空题",
+          "score": 0,
+          "stem": "Tomcat 的安装目录中，▁▁▁▁▁目录用于存放 Tomcat 的配置文件。",
+          "images": [],
+          "options": [],
+          "answer": "conf",
+          "answerImages": [],
+          "explanation": "通常可在 conf 下找到 server.xml、web.xml 和 context.xml 等文件。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第二章-Web应用构建和部署基础-13",
+          "source": "第二章-Web应用构建和部署基础-题目与解析.md",
+          "number": 13,
+          "type": "填空题",
+          "score": 0,
+          "stem": "在 Maven 项目中，添加一个依赖项需要使用▁▁▁▁▁元素进行描述。",
+          "images": [],
+          "options": [],
+          "answer": "<dependency>",
+          "answerImages": [],
+          "explanation": "每个依赖项使用一个 <dependency> 元素，直接依赖通常列在项目的 <dependencies> 元素中。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第二章-Web应用构建和部署基础-14",
+          "source": "第二章-Web应用构建和部署基础-题目与解析.md",
+          "number": 14,
+          "type": "填空题",
+          "score": 0,
+          "stem": "HTTP 请求报文中，请求行包括▁▁▁▁▁、请求的 URL 和 HTTP 版本。",
+          "images": [],
+          "options": [],
+          "answer": "请求方法",
+          "answerImages": [],
+          "explanation": "HTTP/1.1 请求行的格式为“方法、请求目标、HTTP 版本”，例如 GET /index.html HTTP/1.1。\n\n【答案说明】\n平台判分答案是“请求方法”，按此判分。按理说：严格按 HTTP/1.1 规范，请求行格式为“方法 请求目标 HTTP版本”，第二项称为请求目标（通常写路径及可选的查询字符串，某些场景才使用完整 URL）。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：请求方法\n本题按“请求方法”判分。\n按理说：严格按 HTTP/1.1，请求行第二项是“请求目标”（通常为路径及可选查询字符串，部分场景才是完整 URL）"
+        },
+        {
+          "id": "javaweb-第二章-Web应用构建和部署基础-15",
+          "source": "第二章-Web应用构建和部署基础-题目与解析.md",
+          "number": 15,
+          "type": "填空题",
+          "score": 0,
+          "stem": "POM 文件是▁▁▁▁▁项目的核心配置文件。",
+          "images": [],
+          "options": [],
+          "answer": "Maven",
+          "answerImages": [],
+          "explanation": "pom.xml 描述 Maven 项目的坐标、依赖及构建配置。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        }
+      ]
+    },
+    {
+      "id": "javaweb-第三章-Servlet",
+      "title": "JavaWeb 第三章 Servlet",
+      "fileName": "第三章-Servlet-题目与解析.md",
+      "questionCount": 15,
+      "answeredCount": 15,
+      "types": [
+        "填空题",
+        "判断题",
+        "单选题"
+      ],
+      "questions": [
+        {
+          "id": "javaweb-第三章-Servlet-1",
+          "source": "第三章-Servlet-题目与解析.md",
+          "number": 1,
+          "type": "填空题",
+          "score": 0,
+          "stem": "在Servlet的整个生命周期内▁▁▁▁▁方法用于处理请求和生成响应。",
+          "images": [],
+          "options": [],
+          "answer": "service()",
+          "answerImages": [],
+          "explanation": "容器对请求调用 service()。HttpServlet 的实现会按请求方法分派给 doGet()、doPost() 等。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第三章-Servlet-2",
+          "source": "第三章-Servlet-题目与解析.md",
+          "number": 2,
+          "type": "填空题",
+          "score": 0,
+          "stem": "当Servlet容器初始化Servlet实例时，会为每个Servlet实例创建一个▁▁▁▁▁对象，这个对象包含特定Servlet实例的配置参数。",
+          "images": [],
+          "options": [],
+          "answer": "ServletConfig",
+          "answerImages": [],
+          "explanation": "容器在 init(ServletConfig) 中传入配置对象。可用 getInitParameter() 读取 Servlet 的初始化参数。\n\n【标注】【近似重复】同章判断第 1 题反向考同一事实，Servlet 初始化配置由 ServletConfig 提供。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第三章-Servlet-3",
+          "source": "第三章-Servlet-题目与解析.md",
+          "number": 3,
+          "type": "填空题",
+          "score": 0,
+          "stem": "ServletResponse 接口的子接口▁▁▁▁▁接口用于处理HTTP响应。",
+          "images": [],
+          "options": [],
+          "answer": "HttpServletResponse",
+          "answerImages": [],
+          "explanation": "该接口增加了 HTTP 状态码、响应头、Cookie 和重定向等操作。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第三章-Servlet-4",
+          "source": "第三章-Servlet-题目与解析.md",
+          "number": 4,
+          "type": "填空题",
+          "score": 0,
+          "stem": "用于直接在Servlet类上指定URL路径和其他配置信息的注解是▁▁▁▁▁。",
+          "images": [],
+          "options": [],
+          "answer": "@WebServlet",
+          "answerImages": [],
+          "explanation": "例如 @WebServlet(\"/hello\") 将 Servlet 映射到应用内的 /hello。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第三章-Servlet-5",
+          "source": "第三章-Servlet-题目与解析.md",
+          "number": 5,
+          "type": "填空题",
+          "score": 0,
+          "stem": "Servlet发送重定向响应的过程可以通过HttpServletResponse提供的▁▁▁▁▁方法来实现。",
+          "images": [],
+          "options": [],
+          "answer": "sendRedirect()",
+          "answerImages": [],
+          "explanation": "常用的 sendRedirect(location) 会发送重定向响应并设置目标，客户端通常据此发起新请求。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第三章-Servlet-6",
+          "source": "第三章-Servlet-题目与解析.md",
+          "number": 6,
+          "type": "判断题",
+          "score": 0,
+          "stem": "当Tomcat初始化一个Servlet时，会将该Servlet的配置信息封装到一个HttpServletRequest对象中。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "初始化配置由 ServletConfig 提供，HttpServletRequest 表示某一次 HTTP 请求。\n\n【标注】【近似重复】同章填空第 2 题直接问初始化配置对象。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第三章-Servlet-7",
+          "source": "第三章-Servlet-题目与解析.md",
+          "number": 7,
+          "type": "判断题",
+          "score": 0,
+          "stem": "在Servlet的生命周期中，init()方法可能会被调用多次。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "初始化发生在每个 Servlet 实例的生命周期开始时。应用重载后创建新实例，新实例会独立初始化。\n\n【标注】【近似重复】同章单选第 4 题的 A 项问同一生命周期规则，init() 每个成功初始化的实例执行一次。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第三章-Servlet-8",
+          "source": "第三章-Servlet-题目与解析.md",
+          "number": 8,
+          "type": "判断题",
+          "score": 0,
+          "stem": "setStatus()方法用于设置HTTP响应报文的状态码。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "HttpServletResponse.setStatus(int) 为当前响应设置状态码。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第三章-Servlet-9",
+          "source": "第三章-Servlet-题目与解析.md",
+          "number": 9,
+          "type": "判断题",
+          "score": 0,
+          "stem": "请求转发过程中，浏览器中的访问路径会发生改变。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "RequestDispatcher.forward() 在服务器内部转交现有请求，地址栏保留浏览器发起请求时的地址。\n\n【标注】【同考点】同章单选第 5 题的 B 项涉及转发在服务器内部完成，因此浏览器地址栏保持原 URL。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第三章-Servlet-10",
+          "source": "第三章-Servlet-题目与解析.md",
+          "number": 10,
+          "type": "判断题",
+          "score": 0,
+          "stem": "重定向过程中，客户端至少发送了两次请求。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "按浏览器跟随重定向的正常流程，第一次请求拿到重定向响应，第二次请求访问重定向目的地。客户端也可以选择不跟随。\n\n【答案说明】\n平台判分答案：正确（A）。按理说：客户端跟随重定向时，第一次请求拿到重定向响应，第二次请求访问重定向目的地；客户端也可以不跟随，此时不会发出第二次请求，题干默认按跟随重定向理解。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：A（正确）\n按理说：客户端跟随重定向时才会发出第二次请求；不跟随则不会"
+        },
+        {
+          "id": "javaweb-第三章-Servlet-11",
+          "source": "第三章-Servlet-题目与解析.md",
+          "number": 11,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，能够实现Web应用中所有的Servlet共享数据的接口是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "ServletRequest",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "ServletContext",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "ServletConfig",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "ServletResponse",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "同一 Web 应用里的 Servlet 可以访问同一 ServletContext 的属性。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第三章-Servlet-12",
+          "source": "第三章-Servlet-题目与解析.md",
+          "number": 12,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，用于设置HttpServletResponse的响应内容类型的方法是。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "setParameter()",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "setContentType()",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "setAttribute()",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "setStatus()",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "setContentType() 设置响应的媒体类型，例如 text/html;charset=UTF-8。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第三章-Servlet-13",
+          "source": "第三章-Servlet-题目与解析.md",
+          "number": 13,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，用于获取获取客户端发出请求时的URL的字符串表示形式的方法是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "getRequestURL()",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "getContextPath()",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "getServletPath()",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "getMethod()",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "getRequestURL() 返回重建后的请求 URL（类型为 StringBuffer），包含协议、主机和路径，不含查询字符串。\n\n【答案说明】\n平台判分答案：A（getRequestURL()），按 A 判分。按理说：getRequestURL() 返回的是 StringBuffer，包含重建后的请求 URL（协议、主机和路径），不含查询字符串；若题干要求 String 返回值或完整原始 URL，A 无法完整满足。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：A（getRequestURL()）\n本题按 A 判分。\n按理说：getRequestURL() 返回 StringBuffer，包含重建后的 URL 但不含查询字符串；若题干要求 String 或完整原始 URL，则 A 不满足"
+        },
+        {
+          "id": "javaweb-第三章-Servlet-14",
+          "source": "第三章-Servlet-题目与解析.md",
+          "number": 14,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，关于Servlet的描述错误的是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "init()方法在整个Servlet生命周期内只会执行一次",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "Servlet对象可以被复用",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "Servlet接口只是定义了与Servlet程序规范相关的方法，而没有做任何具体的实现",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "在编写Servlet类时，必须重写父类的service()方法",
+              "images": []
+            }
+          ],
+          "answer": "D",
+          "answerImages": [],
+          "explanation": "继承 HttpServlet 时常见做法是重写 doGet() 或 doPost()，由父类提供的 service() 负责分派。\n\n【标注】【选项重复】A 项和同章判断第 2 题考同一条 init() 规则。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第三章-Servlet-15",
+          "source": "第三章-Servlet-题目与解析.md",
+          "number": 15,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，关于请求转发和重定向的描述错误的是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "请求转发可以通过RequestDispatcher对象的forward()方法实现",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "请求转发的过程是服务器内部实现的，客户端不可见",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "请求转发可以转发到当前应用程序外部的资源",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "重定向可以重定向到当前应用程序外部的资源",
+              "images": []
+            }
+          ],
+          "answer": "C",
+          "answerImages": [],
+          "explanation": "普通请求转发在当前 Web 应用内部查找目标。容器支持并显式启用跨上下文访问时，才可能通过目标上下文的分派器转到同一容器中的另一 Web 应用。浏览器重定向可使用外部 URL。\n\n【答案说明】\n平台判分答案：C。按理说：默认的单应用配置下，请求转发只在当前 Web 应用内部进行，C 的说法错误；但若容器支持并开放跨上下文访问，也可使用目标上下文的分派器在同一容器内跨 Web 应用转发。\n\n【同考点】B 项和同章判断第 4 题都涉及转发对浏览器的可见性。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：C\n按理说：默认单应用配置下 C 错误；若容器允许获取其他 Web 应用上下文，可通过目标上下文的分派器在同一容器内跨应用转发"
+        }
+      ]
+    },
+    {
+      "id": "javaweb-第四章-会话与会话技术",
+      "title": "JavaWeb 第四章 会话与会话技术",
+      "fileName": "第四章-会话与会话技术-题目与解析.md",
+      "questionCount": 15,
+      "answeredCount": 15,
+      "types": [
+        "填空题",
+        "判断题",
+        "单选题"
+      ],
+      "questions": [
+        {
+          "id": "javaweb-第四章-会话与会话技术-1",
+          "source": "第四章-会话与会话技术-题目与解析.md",
+          "number": 1,
+          "type": "填空题",
+          "score": 0,
+          "stem": "▁▁▁▁▁是一种客户端会话技术，它能够在客户端保存少量数据。",
+          "images": [],
+          "options": [],
+          "answer": "Cookie",
+          "answerImages": [],
+          "explanation": "浏览器可以保存 Cookie，并在后续满足范围条件的请求中发送它。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第四章-会话与会话技术-2",
+          "source": "第四章-会话与会话技术-题目与解析.md",
+          "number": 2,
+          "type": "填空题",
+          "score": 0,
+          "stem": "服务器在向客户端发送Cookie时，会在HTTP响应头字段中增加一个▁▁▁▁▁字段用于设置Cookie。",
+          "images": [],
+          "options": [],
+          "answer": "Set-Cookie",
+          "answerImages": [],
+          "explanation": "响应中的 Set-Cookie 指示浏览器保存 Cookie。浏览器向服务器发送 Cookie 时使用请求头 Cookie。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第四章-会话与会话技术-3",
+          "source": "第四章-会话与会话技术-题目与解析.md",
+          "number": 3,
+          "type": "填空题",
+          "score": 0,
+          "stem": "Session相对于Cookie具有更高的安全性，它将关键数据存储在▁▁▁▁▁中。",
+          "images": [],
+          "options": [],
+          "answer": "服务器",
+          "answerImages": [],
+          "explanation": "会话状态可以保存在服务器内存或后端存储里，客户端通常只持有会话 ID。实际安全性也取决于会话 ID 是否受到保护。\n\n【答案说明】\n平台判分答案是“服务器”，按此判分。按理说：Session 的状态数据保存在服务器端（内存或后端存储），但常用 Cookie 携带 Session ID；安全性取决于 Session ID 的保护和服务器配置。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：服务器\n本题按“服务器”判分。\n按理说：Session 状态数据保存在服务器（内存或后端存储），但常通过 Cookie 携带 Session ID，安全性取决于 Session ID 保护和配置"
+        },
+        {
+          "id": "javaweb-第四章-会话与会话技术-4",
+          "source": "第四章-会话与会话技术-题目与解析.md",
+          "number": 4,
+          "type": "填空题",
+          "score": 0,
+          "stem": "HttpSession接口提供了一个▁▁▁▁▁方法用于强制使当前HttpSession对象无效。",
+          "images": [],
+          "options": [],
+          "answer": "invalidate()",
+          "answerImages": [],
+          "explanation": "调用 invalidate() 使整个会话失效，并解绑其中的属性。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第四章-会话与会话技术-5",
+          "source": "第四章-会话与会话技术-题目与解析.md",
+          "number": 5,
+          "type": "填空题",
+          "score": 0,
+          "stem": "HttpSession接口的▁▁▁▁▁方法用于在HttpSession对象中存储一个属性数据。",
+          "images": [],
+          "options": [],
+          "answer": "setAttribute()",
+          "answerImages": [],
+          "explanation": "setAttribute(name, value) 以名称绑定会话属性。同名的旧值会被替换。\n\n【标注】【同考点】同章单选第 4 题的 C 项实际描述的是 setAttribute()，本填空直接问这个方法。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第四章-会话与会话技术-6",
+          "source": "第四章-会话与会话技术-题目与解析.md",
+          "number": 6,
+          "type": "判断题",
+          "score": 0,
+          "stem": "Tomcat服务器中如果将Session超时时间配置中的时间值设置为0或负数，则表示会话永不超时。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "Tomcat 的 <session-timeout> 使用分钟，零或负数表示按空闲时间不自动过期。\n\n【标注】【近似重复】同章判断第 5 题也在考零或负数如何影响空闲超时。这里是应用配置，单位为分钟。第 5 题是 Java API，单位为秒。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第四章-会话与会话技术-7",
+          "source": "第四章-会话与会话技术-题目与解析.md",
+          "number": 7,
+          "type": "判断题",
+          "score": 0,
+          "stem": "HttpSession对象可以通过HttpServletRequest接口的getSession()方法进行获取。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "HttpServletRequest.getSession() 会返回当前有效会话，缺少会话时会尝试创建。getSession(false) 在没有有效会话时返回 null。\n\n【答案说明】\n平台判分答案：错误（B）。技术参考：正确（A）——HttpServletRequest.getSession() 可以取得当前会话，无有效会话时还会尝试创建新会话，题干说法技术上正确。本题按平台判分答案判分。\n\n【同考点】同章单选第 3 题要求无会话时返回 null，应调用带 false 的重载。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：B（错误）\n技术参考：A（正确）——无参 getSession() 可以取得会话，无有效会话时还会尝试创建\n本题按平台判分答案 B 判分",
+          "disputed": true
+        },
+        {
+          "id": "javaweb-第四章-会话与会话技术-8",
+          "source": "第四章-会话与会话技术-题目与解析.md",
+          "number": 8,
+          "type": "判断题",
+          "score": 0,
+          "stem": "默认情况下，Cookie在浏览器关闭后会自动删除。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "未设置持久有效期的 Cookie 属于会话 Cookie，通常在浏览器会话结束时清除。浏览器的会话恢复功能可能恢复它。\n\n【答案说明】\n平台判分答案：正确（A）。按理说：未设置持久有效期的 Cookie 属于会话 Cookie，通常随浏览器会话结束而清除；但浏览器开启会话恢复时可能保留它，题干措辞偏绝对。\n\n【近似重复】同章单选第 1 题考同一个默认行为，setMaxAge(-1) 产生会话 Cookie。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：A（正确）\n按理说：默认随浏览器会话结束清除，但浏览器的“会话恢复”功能可能保留该 Cookie"
+        },
+        {
+          "id": "javaweb-第四章-会话与会话技术-9",
+          "source": "第四章-会话与会话技术-题目与解析.md",
+          "number": 9,
+          "type": "判断题",
+          "score": 0,
+          "stem": "一旦设置了Cookie的有效路径，那么这个Cookie只在设置路径所属的目录下有效。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "浏览器按 Cookie 的 Path 匹配请求路径。例如 /app 可匹配 /app 和 /app/page，不会匹配 /apple。\n\n【答案说明】\n平台判分答案：A（正确）。设置 Path 后，Cookie 只随匹配路径的请求发送。按理说：这里的“所属目录”指 URL 路径前缀，而不是文件系统目录；浏览器依据请求 URL 的路径与 Cookie 的 Path 匹配规则发送 Cookie。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：A（正确）\n本题按 A 判分。\n按理说：Cookie 的 Path 按 URL 路径匹配，以 /app 为例，可匹配 /app 和 /app/page，不能匹配 /apple。"
+        },
+        {
+          "id": "javaweb-第四章-会话与会话技术-10",
+          "source": "第四章-会话与会话技术-题目与解析.md",
+          "number": 10,
+          "type": "判断题",
+          "score": 0,
+          "stem": "在通过HttpSession接口提供的setMaxInactiveInterval()方法设置当前HttpSession对象的超时时间时，如果将其设置为0或负数，则表示会话永不超时。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "Jakarta Servlet 6.0 的 API 将零或负数解释为会话不会因空闲而超时。该 API 的时间单位是秒，手动调用 invalidate() 仍可使会话失效。\n\n【答案说明】\n平台判分答案：错误（B）。技术参考：正确（A）——Jakarta Servlet 6.0 的 API 明确说明零或负数表示禁用空闲超时，会话不会因空闲而超时（时间单位为秒，手动 invalidate() 仍可使其失效）。本题按平台判分答案判分。\n\n【近似重复】同章判断第 1 题也考零或负数禁用空闲超时，涉及的是另一种配置入口。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：B（错误）\n技术参考：A（正确）——按 Jakarta Servlet 6.0 API，0 或负数表示禁用空闲超时，会话不会因空闲而超时\n本题按平台判分答案 B 判分",
+          "disputed": true
+        },
+        {
+          "id": "javaweb-第四章-会话与会话技术-11",
+          "source": "第四章-会话与会话技术-题目与解析.md",
+          "number": 11,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，对于Cookie中setMaxAge(-1)方法的描述正确的是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "表示通知浏览器保存这个Cookie信息",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "表示通知浏览器立即删除这个Cookie信息",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "表示当浏览器关闭时，Cookie信息会被删除",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "以上说法都是错误的",
+              "images": []
+            }
+          ],
+          "answer": "C",
+          "answerImages": [],
+          "explanation": "-1 表示不设置持久有效期，通常在浏览器会话结束时删除。要求立即过期可使用 setMaxAge(0)。\n\n【答案说明】\n平台判分答案：C。按理说：setMaxAge(-1) 表示不设置持久有效期，会话 Cookie 通常在浏览器会话结束时删除；但若浏览器启用了会话恢复，可能继续保留，C 的措辞不够严密。\n\n【近似重复】C 项和同章判断第 3 题都考会话 Cookie 的默认寿命。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：C\n按理说：setMaxAge(-1) 表示不设置持久有效期，Cookie 通常随浏览器会话结束删除；浏览器会话恢复时可能继续保留"
+        },
+        {
+          "id": "javaweb-第四章-会话与会话技术-12",
+          "source": "第四章-会话与会话技术-题目与解析.md",
+          "number": 12,
+          "type": "单选题",
+          "score": 0,
+          "stem": "Tomcat服务器默认的会话超时时间是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "30s",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "30min",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "3h",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "60min",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "Tomcat 的默认全局会话超时为 30 分钟。Web 应用可以覆盖全局配置。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第四章-会话与会话技术-13",
+          "source": "第四章-会话与会话技术-题目与解析.md",
+          "number": 13,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，当存在HttpSession对象时直接返回，否则返回null的方法是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "getSession()",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "isNew()",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "getSession(false)",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "getAttribute()",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "getSession(false) 只获取现有会话。无参 getSession() 在没有有效会话时会尝试创建。\n\n【答案说明】\n平台判分答案：A（getSession()）。技术参考：C（getSession(false)）——存在会话时直接返回，否则返回 null；无参 getSession() 在无有效会话时会创建新会话。本题按平台判分答案判分。\n\n【同考点】同章判断第 2 题涉及无参 getSession() 的行为。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：A（getSession()）\n技术参考：C（getSession(false)）——无有效会话时只有 getSession(false) 返回 null，无参 getSession() 会尝试创建会话\n本题按平台判分答案 A 判分",
+          "disputed": true
+        },
+        {
+          "id": "javaweb-第四章-会话与会话技术-14",
+          "source": "第四章-会话与会话技术-题目与解析.md",
+          "number": 14,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，关于HttpSession的removeAttribute()方法的作用描述正确的是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "用于设置当前HttpSession可空闲的以s为单位的最长时间",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "用于强制使当前HttpSession对象无效",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "用于在当前HttpSession对象中存储一个属性数据",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "用于从当前HttpSession对象中删除指定名称的属性",
+              "images": []
+            }
+          ],
+          "answer": "C",
+          "answerImages": [],
+          "explanation": "这道题的题干和选项存在明显错配：平台把“存储属性”的 C 作为答案，但方法名 removeAttribute() 的语义是删除属性，因此按 Servlet API 应选 D。\n\n【判分标注】平台判分：C；技术核对：D；以平台判分为准。\n\n【同考点】C 项描述的 setAttribute() 正是同章填空第 5 题的答案。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台显示并用于判分的答案：C。\n技术核对答案：D。 removeAttribute(name) 的 API 作用是从当前 HttpSession 中删除指定名称的属性；C 项“存储一个属性数据”对应 setAttribute(name, value)。\n处理方式：本题保留平台答案 C，复习时按技术答案 D 理解。",
+          "disputed": true
+        },
+        {
+          "id": "javaweb-第四章-会话与会话技术-15",
+          "source": "第四章-会话与会话技术-题目与解析.md",
+          "number": 15,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，能够用于获取客户端所有Cookie对象的方法是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "getName()",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "setValue(String newValue)",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "String getValue()",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "getCookies()",
+              "images": []
+            }
+          ],
+          "answer": "D",
+          "answerImages": [],
+          "explanation": "HttpServletRequest.getCookies() 获取客户端随本次请求发送的 Cookie。未发送 Cookie 时可能返回 null。\n\n【答案说明】\n平台判分答案：D（getCookies()），按 D 判分。按理说：HttpServletRequest.getCookies() 获取客户端随本次请求发送的 Cookie；浏览器中保存的其他 Cookie（如 Path 不匹配的）未必会随此请求发送。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：D（getCookies()）\n本题按 D 判分。\n按理说：getCookies() 返回的是随本次请求发送的 Cookie，不等于浏览器中保存的全部 Cookie"
+        }
+      ]
+    },
+    {
+      "id": "javaweb-第五章-JSP",
+      "title": "JavaWeb 第五章 JSP",
+      "fileName": "第五章-JSP-题目与解析.md",
+      "questionCount": 15,
+      "answeredCount": 15,
+      "types": [
+        "单选题",
+        "判断题",
+        "填空题"
+      ],
+      "questions": [
+        {
+          "id": "javaweb-第五章-JSP-1",
+          "source": "第五章-JSP-题目与解析.md",
+          "number": 1,
+          "type": "单选题",
+          "score": 0,
+          "stem": "阅读下列JSP代码片断：\n\n<% int x=5; %>\n<%!\nprivate int m(int a){\n    return a+1;\n}\n%>\n<% x=3; %>\nx=<%=x%>\n<%=m(x)%>\n\n上述代码的运行结果是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "x=3 6",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "x=3 4",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "x=5 4",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "编译错误",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "脚本片段把 x 改为 3，两个 JSP 表达式分别输出 x 的当前值 3 和 m(3) 的结果 4。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第五章-JSP-2",
+          "source": "第五章-JSP-题目与解析.md",
+          "number": 2,
+          "type": "单选题",
+          "score": 0,
+          "stem": "阅读以下代码片段：\n\n<%\npageContext.setAttribute(\"name\",\"张三\");\nrequest.setAttribute(\"name\",\"李四\");\nsession.setAttribute(\"name\",\"王五\");\napplication.setAttribute(\"name\",\"赵六\");\n%>\n${name}\n\n上述代码的运行结果是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "张三",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "李四",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "王五",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "赵六",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "EL 解析未指定作用域的 name 时，依次查找 page、request、session 和 application。页面作用域先命中“张三”。\n\n【标注】【近似重复】同章判断第 3 题直接考查该代码题所用的四级作用域搜索顺序。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第五章-JSP-3",
+          "source": "第五章-JSP-题目与解析.md",
+          "number": 3,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，用于定义与整个页面相关的属性和配置的指令是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "page指令",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "include指令",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "taglib指令",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "forward指令",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "<%@ page ... %> 可声明页面编码、导入的类与错误页等页面级设置。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第五章-JSP-4",
+          "source": "第五章-JSP-题目与解析.md",
+          "number": 4,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，能够在JSP页面中定义方法的脚本元素是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "脚本片段",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "脚本表达式",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "声明标识",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "以上都不对",
+              "images": []
+            }
+          ],
+          "answer": "C",
+          "answerImages": [],
+          "explanation": "JSP 声明 <%! ... %> 可以定义生成 Servlet 的成员方法或字段。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第五章-JSP-5",
+          "source": "第五章-JSP-题目与解析.md",
+          "number": 5,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，关于动态包含的语法格式正确的是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "<jsp:forward file=\"relativeURL\" />",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "<jsp:forward path=\"relativeURL\" />",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "<jsp:forward page=\"relativeURL\" />",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "<%@include file=\"relativeURL\" />",
+              "images": []
+            }
+          ],
+          "answer": "C",
+          "answerImages": [],
+          "explanation": "动态包含使用 <jsp:include page=\"relativeURL\" />。C 是请求转发。D 看起来想写翻译时的静态包含指令，但原选项结尾写成了 />，正确写法应以 %> 结束。按题干问法没有正确选项。\n\n【答案说明】\n平台判分答案：C。技术参考：本题没有正确选项——动态包含的正确语法是 <jsp:include page=\"relativeURL\" />；C 是请求转发 <jsp:forward>，D 试图写静态包含指令，原选项的结束符有误。本题按平台判分答案判分。\n\n【同考点】同章判断第 2 题和填空第 2 题也考静态、动态包含。C 项的转发语法可对照同章填空第 4 题。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：C\n技术参考：本题没有正确选项——动态包含应写 <jsp:include page=\"relativeURL\" />，C 是 <jsp:forward>（请求转发）\n本题按平台判分答案 C 判分",
+          "disputed": true
+        },
+        {
+          "id": "javaweb-第五章-JSP-6",
+          "source": "第五章-JSP-题目与解析.md",
+          "number": 6,
+          "type": "判断题",
+          "score": 0,
+          "stem": "EL是一种简化JSP页面中数据访问和操作的表达式语言。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "EL 可以通过 ${user.name} 等表达式读取作用域中的对象及其属性。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第五章-JSP-7",
+          "source": "第五章-JSP-题目与解析.md",
+          "number": 7,
+          "type": "判断题",
+          "score": 0,
+          "stem": "JSP中的include指令可以在JSP页面中包含动态内容的页面（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "若“动态”指在请求时调用另一资源，应该用 <jsp:include>。<%@ include ... %> 在 JSP 翻译时合并源文本，合并后的 JSP 片段仍可以生成动态内容。\n\n【答案说明】\n平台判分答案：错误（B）。按理说：按教材对静态包含与动态包含的区分，include 指令在 JSP 翻译时包含，应判错误；但被包含的 JSP 源码在页面执行时仍可生成动态内容，因此“动态内容的页面”存在两种读法。\n\n【同考点】同章单选第 5 题和填空第 2 题涉及请求时动态包含。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台判分答案：B（错误）\n按理说：按静态包含与动态包含的区分判错误（include 指令在翻译时执行）；但被包含的 JSP 源码仍可生成动态输出，题意有歧义"
+        },
+        {
+          "id": "javaweb-第五章-JSP-8",
+          "source": "第五章-JSP-题目与解析.md",
+          "number": 8,
+          "type": "判断题",
+          "score": 0,
+          "stem": "当调用pageContext对象的findAttribute()方法时，会根据属性名称按照page、request、session、application的顺序依次进行查找。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "findAttribute() 按页面、请求、会话、应用的顺序查找同名属性，并返回首先找到的值。\n\n【标注】【近似重复】同章单选第 2 题通过实际输出考同一作用域顺序。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第五章-JSP-9",
+          "source": "第五章-JSP-题目与解析.md",
+          "number": 9,
+          "type": "判断题",
+          "score": 0,
+          "stem": "JSP文件不能直接在浏览器中运行，必须部署到Web容器中才能显示出效果。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "支持 JSP 的 Web 容器执行 JSP 并返回响应，浏览器渲染返回的 HTML 等内容。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第五章-JSP-10",
+          "source": "第五章-JSP-题目与解析.md",
+          "number": 10,
+          "type": "判断题",
+          "score": 0,
+          "stem": "对于同一个JSP页面，用户每次访问该页面时，它都会被JSP引擎转换为成一个Servlet源文件，然后将源文件编译为.class文件。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "容器通常复用已经编译的 Servlet。首次访问、源码变化或主动预编译等情况可以触发翻译与编译。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第五章-JSP-11",
+          "source": "第五章-JSP-题目与解析.md",
+          "number": 11,
+          "type": "填空题",
+          "score": 0,
+          "stem": "使用EL表达式判断一个对象是否为空的运算符是▁▁▁▁▁。",
+          "images": [],
+          "options": [],
+          "answer": "empty",
+          "answerImages": [],
+          "explanation": "empty 可判断空引用、空字符串、空数组、空集合或空映射。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第五章-JSP-12",
+          "source": "第五章-JSP-题目与解析.md",
+          "number": 12,
+          "type": "填空题",
+          "score": 0,
+          "stem": "用于在JSP页面中引入其他文件的JSP动作是▁▁▁▁▁。",
+          "images": [],
+          "options": [],
+          "answer": "<jsp:include>",
+          "answerImages": [],
+          "explanation": "<jsp:include page=\"relativeURL\" /> 在处理请求时包含目标资源的输出。\n\n【标注】【同考点】本题给出的 jsp:include 是同章单选第 5 题缺少的正确动作。静态包含可对照同章判断第 2 题。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第五章-JSP-13",
+          "source": "第五章-JSP-题目与解析.md",
+          "number": 13,
+          "type": "填空题",
+          "score": 0,
+          "stem": "JSP用于处理页面中产生的异常的内置对象是▁▁▁▁▁。",
+          "images": [],
+          "options": [],
+          "answer": "exception",
+          "answerImages": [],
+          "explanation": "配置为 isErrorPage=\"true\" 的 JSP 错误页面可通过 exception 访问引发错误的异常。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第五章-JSP-14",
+          "source": "第五章-JSP-题目与解析.md",
+          "number": 14,
+          "type": "填空题",
+          "score": 0,
+          "stem": "除了可以通过RequestDispatcher接口的forward()方法来实现请求转发外，还可以通过JSP的▁▁▁▁▁动作来实现请求转发。",
+          "images": [],
+          "options": [],
+          "answer": "<jsp:forward>",
+          "answerImages": [],
+          "explanation": "<jsp:forward page=\"relativeURL\" /> 将当前请求交给目标资源继续处理。\n\n【标注】【同考点】同章单选第 5 题的 C 项是本题的请求转发语法，不能用于回答“动态包含”那一题。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第五章-JSP-15",
+          "source": "第五章-JSP-题目与解析.md",
+          "number": 15,
+          "type": "填空题",
+          "score": 0,
+          "stem": "在JSTL中，▁▁▁▁▁标签用于执行条件判断，如果条件为true，则执行标签体内的内容。",
+          "images": [],
+          "options": [],
+          "answer": "<c:if>",
+          "answerImages": [],
+          "explanation": "<c:if> 计算 test 属性中的条件，为真时处理标签体。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        }
+      ]
+    },
+    {
+      "id": "javaweb-第六章-高级Servlet",
+      "title": "JavaWeb 第六章 高级 Servlet",
+      "fileName": "第六章-高级Servlet-题目与解析.md",
+      "questionCount": 15,
+      "answeredCount": 15,
+      "types": [
+        "单选题",
+        "判断题",
+        "填空题"
+      ],
+      "questions": [
+        {
+          "id": "javaweb-第六章-高级Servlet-1",
+          "source": "第六章-高级Servlet-题目与解析.md",
+          "number": 1,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，关于Listener的说法错误的是（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "Servlet规范中的Listener可以监听的对象主要包括ServletContext、ServletRequest和HttpSession",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "实现了ServletContextListener接口的监听器可以监听ServletContext对象的创建和销毁过程",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "HttpSessionListener接口中用于接收HttpSession对象被创建的通知的方法为sessionInitialized()",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "HttpSessionBindingListener接口用于监听JavaBean对象绑定到HttpSession对象和从HttpSession对象解绑的事件",
+              "images": []
+            }
+          ],
+          "answer": "C",
+          "answerImages": [],
+          "explanation": "HttpSessionListener 在会话创建时调用 sessionCreated(HttpSessionEvent)，在会话即将销毁时调用 sessionDestroyed(HttpSessionEvent)，接口中没有 sessionInitialized()。A、B、D 的描述分别对应 Servlet 监听器的常见监听范围、应用上下文的生命周期，以及对象绑定到会话或从会话解绑的事件。\n\n【标注】【选项重复】B 项与同章填空第 1 题考 ServletContextListener。C 项与同章判断第 5 题共用 HttpSessionListener 的生命周期回调知识。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第六章-高级Servlet-2",
+          "source": "第六章-高级Servlet-题目与解析.md",
+          "number": 2,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，不属于过滤器的请求调度类型的是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "INCLUDE",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "FORWARD",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "RESPONSE",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "REQUEST",
+              "images": []
+            }
+          ],
+          "answer": "C",
+          "answerImages": [],
+          "explanation": "DispatcherType 的取值是 REQUEST、FORWARD、INCLUDE、ERROR 和 ASYNC。过滤器可按这些类型配置映射，枚举中没有 RESPONSE。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第六章-高级Servlet-3",
+          "source": "第六章-高级Servlet-题目与解析.md",
+          "number": 3,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，关于文件上传的说法错误的是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "HttpServletRequest接口的getParts()方法用于获取请求中名称为name的Part对象",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "在Web项目的前端页面中添加文件上传输入项时，需要用到标签（网页中显示为文件选择控件，对应 <input type=\"file\">）",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "为了使服务器能够识别接收到的表单数据可能包含文件，需要设置请求头Content-Type的值为multipart/form-data",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "在通过Part接口实现文件上传操作时，需要在处理文件上传的Servlet类上添加@MultipartConfig注解",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "request.getParts() 返回请求中的全部 Part，而 request.getPart(\"name\") 才获取指定名称的 Part。上传文件的表单通常用 <input type=\"file\">，并以 multipart/form-data 编码发送。D 的措辞偏绝对，@MultipartConfig 是常见的配置方式，也可在 web.xml 里通过 <multipart-config> 配置。\n\n【答案说明】\n平台/导出判分答案按 A 判分。原平台判分答案未公开。按理说：按字面 A 和 D 都错——getParts() 返回请求中的全部 Part（getPart(name) 才获取指定名称的 Part），且除 @MultipartConfig 外也可在 web.xml 中通过 <multipart-config> 配置。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台/导出判分答案：A。原平台判分答案未公开。\n按题意：A（getParts() 返回全部 Part，而非指定名称）\n按理说：按字面 A 和 D 都错——getParts() 返回全部部件，且 @MultipartConfig 之外还可用 web.xml 的 <multipart-config> 配置"
+        },
+        {
+          "id": "javaweb-第六章-高级Servlet-4",
+          "source": "第六章-高级Servlet-题目与解析.md",
+          "number": 4,
+          "type": "单选题",
+          "score": 0,
+          "stem": "FilterConfig接口中用于获取Filter配置信息中所有初始化参数名称的方法是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "getFilterName()",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "getInitParmeter(String name)",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "getInitParameterNames()",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "getServletContext()",
+              "images": []
+            }
+          ],
+          "answer": "C",
+          "answerImages": [],
+          "explanation": "FilterConfig.getInitParameterNames() 返回所有初始化参数名的 Enumeration<String>。如果已经知道参数名，要读取对应的值，则用 getInitParameter(String name)。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第六章-高级Servlet-5",
+          "source": "第六章-高级Servlet-题目与解析.md",
+          "number": 5,
+          "type": "单选题",
+          "score": 0,
+          "stem": "下列选项中，关于Part接口的方法描述错误的是（）。",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "write(String filename)方法用于将上传的文件内容写入指定文件中",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "getSize()方法用于获取上传文件的大小",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "getName()方法用于获取上传文件的名称",
+              "images": []
+            },
+            {
+              "label": "D",
+              "text": "getInputStream()方法用于获取输入流以检索文件的内容",
+              "images": []
+            }
+          ],
+          "answer": "C",
+          "answerImages": [],
+          "explanation": "Part.getName() 返回这一部分的表单字段名，例如 upload。客户端提交的原始文件名通过 Part.getSubmittedFileName() 获取，例如 report.pdf。write、getSize 和 getInputStream 分别用于写入文件、读取大小和取得输入流。\n\n【标注】【近似重复】C 项和同章判断第 3 题考同一个判断，Part.getName() 返回字段名，getSubmittedFileName() 才返回客户端提交的文件名。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第六章-高级Servlet-6",
+          "source": "第六章-高级Servlet-题目与解析.md",
+          "number": 6,
+          "type": "判断题",
+          "score": 0,
+          "stem": "设置响应头Content-Type: application/x-msdownload的目的是确保浏览器不会按照标准MIME类型的处理方式自动处理或打开响应内容。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "题目考查的是将响应按下载内容处理的意图。application/x-msdownload 是非标准 MIME 类型，单靠它无法保证每个浏览器都会下载。实际应使用 Content-Disposition: attachment 来明确指示附件下载，并设置合适的 Content-Type。 MDN Content-Disposition：https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition\n\n【答案说明】\n平台/导出判分答案按 B（错误）判分。原平台判分答案未公开。按“确保”的字面理解：application/x-msdownload 是非标准 MIME 类型，只表达期望的处理方式，无法保证每个浏览器都按下载处理。按理说：若按教材所问的“将响应作为下载内容处理”的意图，可理解为 A（正确）；规范做法应配合 Content-Disposition: attachment 并设置合适的 Content-Type。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台/导出判分答案：B（错误）。原平台判分答案未公开。\n按题意：B（错误）——单靠 application/x-msdownload 无法确保浏览器不自动处理\n按理说：按教材“按下载内容处理”的意图也可理解为 A（正确），规范做法应配合 Content-Disposition: attachment"
+        },
+        {
+          "id": "javaweb-第六章-高级Servlet-7",
+          "source": "第六章-高级Servlet-题目与解析.md",
+          "number": 7,
+          "type": "判断题",
+          "score": 0,
+          "stem": "当过滤器的请求调度类型为FORWARD时，如果用户通过RequestDispatcher对象的forward()方法访问目标资源，该过滤器不会被调用。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "RequestDispatcher.forward() 对应 DispatcherType.FORWARD。当过滤器配置支持 FORWARD、且目标资源符合该过滤器的映射时，容器会调用它。\n\n【答案说明】\n平台/导出判分答案按 B（错误）判分。原平台判分答案未公开。按理说：RequestDispatcher.forward() 对应 DispatcherType.FORWARD；当过滤器配置支持 FORWARD 且目标资源符合其映射时，容器会调用该过滤器，所以“不会被调用”的笼统说法错误（具体仍取决于过滤器配置与映射）。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台/导出判分答案：B（错误）。原平台判分答案未公开。\n按题意：B（错误）——forward() 对应 DispatcherType.FORWARD，目标资源匹配过滤器映射时容器会调用该过滤器\n按理说：仅当过滤器配置支持 FORWARD 且映射到目标资源时才会调用，题干笼统说“不会”才判错误"
+        },
+        {
+          "id": "javaweb-第六章-高级Servlet-8",
+          "source": "第六章-高级Servlet-题目与解析.md",
+          "number": 8,
+          "type": "判断题",
+          "score": 0,
+          "stem": "在通过Part接口实现文件上传操作时，可以通过Part对象的getName()方法获取文件的名称。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "B",
+          "answerImages": [],
+          "explanation": "Part.getName() 返回表单字段名。要获取客户端提交的文件名，使用 Part.getSubmittedFileName()。\n\n【标注】【近似重复】同章单选第 5 题的 C 项提出了同一错误说法。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第六章-高级Servlet-9",
+          "source": "第六章-高级Servlet-题目与解析.md",
+          "number": 9,
+          "type": "判断题",
+          "score": 0,
+          "stem": "实现ServletRequestAttributeListener接口的监听器类，可以用于监听ServletRequest对象中属性的变更。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "ServletRequestAttributeListener 可以监听请求属性的添加、删除和替换，分别对应 attributeAdded、attributeRemoved 和 attributeReplaced 回调。这里的属性是通过 setAttribute 等方法管理的数据。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第六章-高级Servlet-10",
+          "source": "第六章-高级Servlet-题目与解析.md",
+          "number": 10,
+          "type": "判断题",
+          "score": 0,
+          "stem": "实现HttpSessionListener接口的监听器类，可以用于监听HttpSession对象的创建和销毁过程。（）",
+          "images": [],
+          "options": [
+            {
+              "label": "A",
+              "text": "正确",
+              "images": []
+            },
+            {
+              "label": "B",
+              "text": "错误",
+              "images": []
+            }
+          ],
+          "answer": "A",
+          "answerImages": [],
+          "explanation": "HttpSessionListener 的 sessionCreated 和 sessionDestroyed 分别接收会话创建和即将销毁的通知。常见的销毁原因包括会话超时和调用 session.invalidate()。\n\n【标注】【同考点】同章单选第 1 题的 C 项是同一监听器的创建回调。实际方法名为 sessionCreated()。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第六章-高级Servlet-11",
+          "source": "第六章-高级Servlet-题目与解析.md",
+          "number": 11,
+          "type": "填空题",
+          "score": 0,
+          "stem": "用于监听ServletContext对象的创建与销毁过程的监听器接口是▁。",
+          "images": [],
+          "options": [],
+          "answer": "ServletContextListener",
+          "answerImages": [],
+          "explanation": "这个接口监听 Web 应用上下文的生命周期。上下文初始化时调用 contextInitialized，即将关闭时调用 contextDestroyed。\n\n【标注】【近似重复】同章单选第 1 题 B 项直接给出了此空所考的接口与监听范围。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第六章-高级Servlet-12",
+          "source": "第六章-高级Servlet-题目与解析.md",
+          "number": 12,
+          "type": "填空题",
+          "score": 0,
+          "stem": "使用▁注解可以配置Filter映射。",
+          "images": [],
+          "options": [],
+          "answer": "@WebFilter",
+          "answerImages": [],
+          "explanation": "通过 @WebFilter 声明过滤器，常用 urlPatterns 或 servletNames 配置映射，也可以用 dispatcherTypes 指定它处理哪些调度类型。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第六章-高级Servlet-13",
+          "source": "第六章-高级Servlet-题目与解析.md",
+          "number": 13,
+          "type": "填空题",
+          "score": 0,
+          "stem": "在Java的Servlet API中，通过▁接口表示过滤器链。",
+          "images": [],
+          "options": [],
+          "answer": "FilterChain",
+          "answerImages": [],
+          "explanation": "FilterChain 表示当前请求的过滤器链。调用 chain.doFilter(request, response) 会继续执行下一个过滤器。如果已经到了链尾，就交给目标资源。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第六章-高级Servlet-14",
+          "source": "第六章-高级Servlet-题目与解析.md",
+          "number": 14,
+          "type": "填空题",
+          "score": 0,
+          "stem": "Filter接口提供的用于完成实际过滤操作的方法是▁。",
+          "images": [],
+          "options": [],
+          "answer": "doFilter()",
+          "answerImages": [],
+          "explanation": "Filter 接口的过滤方法是 doFilter(ServletRequest request, ServletResponse response, FilterChain chain)。过滤逻辑可以在调用 chain.doFilter(...) 前后执行，也可以在不继续调用链的情况下直接处理响应。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": ""
+        },
+        {
+          "id": "javaweb-第六章-高级Servlet-15",
+          "source": "第六章-高级Servlet-题目与解析.md",
+          "number": 15,
+          "type": "填空题",
+          "score": 0,
+          "stem": "在Servlet 3.0之后可以通过▁注解声明监听器。",
+          "images": [],
+          "options": [],
+          "answer": "@WebListener",
+          "answerImages": [],
+          "explanation": "在实现相应监听接口的类上标注 @WebListener，Servlet 容器发现后即可注册监听器。该注解从 Servlet 3.0 起可用。\n\n【答案说明】\n平台/导出判分答案按 @WebListener 判分。原平台判分答案未公开。按理说：在实现相应监听接口的类上标注 @WebListener 即可由容器自动注册；该注解自 Servlet 3.0 起可用，版本范围包含 3.0 本身，题干“Servlet 3.0 之后”的措辞偏松。",
+          "explanationImages": [],
+          "hasAnswer": true,
+          "answerNotice": "平台/导出判分答案：@WebListener。原平台判分答案未公开。\n按题意：@WebListener\n按理说：@WebListener 自 Servlet 3.0 起即可使用（包含 3.0 本身），题干“3.0 之后”措辞偏松"
+        }
+      ]
+    },
+    {
       "id": "第七章理论习题题库",
       "title": "计算机网络 第七章理论习题题库",
       "fileName": "第七章理论习题题库.docx",
