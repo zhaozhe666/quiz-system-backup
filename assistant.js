@@ -3,11 +3,12 @@
   const API = "/api";
   const PREF_KEY = "networkQuizSystem.aiAssistant.prefs.v1";
   const POSITION_KEY = "networkQuizSystem.aiAssistant.positions.v1";
+  const HIDDEN_SESSIONS_KEY = "networkQuizSystem.aiAssistant.hiddenSessions.v1";
   const MAX_INPUT = 4000;
   const QUICK_PROMPTS = ["给我一点提示", "讲讲考查的知识点", "解释我选错的原因", "举一个类似例子"];
   const state = {
     open: false, prefs: readPrefs(), initialized: false, loading: false, visitor: null,
-    sessions: [], sessionId: null, messagesBySession: new Map(), context: null,
+    sessions: [], sessionId: null, hiddenSessionIds: readHiddenSessionIds(), messagesBySession: new Map(), context: null,
     exam: { status: "notExam", examId: null, confirmed: false },
     examUnresolved: false,
     status: "", statusKind: "info", busy: false, activeOperation: null,
@@ -21,6 +22,18 @@
     catch { return { enabled: true }; }
   }
   function savePrefs() { try { localStorage.setItem(PREF_KEY, JSON.stringify(state.prefs)); } catch { /* local storage may be unavailable */ } }
+  function readHiddenSessionIds() {
+    try {
+      const ids = JSON.parse(localStorage.getItem(HIDDEN_SESSIONS_KEY) || "[]");
+      return new Set(Array.isArray(ids) ? ids.filter((value) => typeof value === "string" && value) : []);
+    } catch { return new Set(); }
+  }
+  function saveHiddenSessionIds() {
+    try { localStorage.setItem(HIDDEN_SESSIONS_KEY, JSON.stringify([...state.hiddenSessionIds])); }
+    catch { /* The current view still updates if local storage is unavailable. */ }
+  }
+  function visibleSessions() { return state.sessions.filter((session) => !state.hiddenSessionIds.has(session.id)); }
+  function hiddenSessions() { return state.sessions.filter((session) => state.hiddenSessionIds.has(session.id)); }
   function uuid() {
     if (crypto.randomUUID) return crypto.randomUUID();
     const bytes = new Uint8Array(16);
@@ -94,7 +107,8 @@
       </div>
       <section class="qai-panel" aria-label="AI 刷题助手" role="dialog" tabindex="-1" hidden>
         <header class="qai-header" title="拖动标题栏移动助手"><div class="qai-heading"><span class="qai-mark" aria-hidden="true">✦</span><div><strong>AI 刷题助手</strong><small class="qai-session-title">未选择会话</small></div></div><div class="qai-header-actions"><button class="qai-new" type="button">新建会话</button><button class="qai-close" type="button" aria-label="收起助手">×</button></div></header>
-        <div class="qai-session-row"><label for="qai-history">历史会话</label><select id="qai-history" class="qai-history"><option value="">尚无会话</option></select></div>
+        <div class="qai-session-row"><label for="qai-history">历史会话</label><div class="qai-session-controls"><select id="qai-history" class="qai-history"><option value="">尚无会话</option></select><button class="qai-hide-session" type="button" title="仅从当前浏览器隐藏；服务端记录和消息仍会保留">本机隐藏</button></div></div>
+        <div class="qai-hidden-row" hidden><label for="qai-hidden-history">已隐藏会话</label><div class="qai-session-controls"><select id="qai-hidden-history" class="qai-history"><option value="">没有已隐藏会话</option></select><button class="qai-restore-session" type="button">恢复</button></div></div>
         <div class="qai-context" aria-live="polite"><div class="qai-context-head"><span class="qai-context-label">当前题目</span><div class="qai-question-nav"><button class="qai-nav-prev" type="button" aria-label="上一题" title="上一题">‹</button><button class="qai-nav-next" type="button" aria-label="下一题" title="下一题">›</button></div></div><strong class="qai-question-title">尚未关联题目</strong></div>
         <div class="qai-exam-lock" role="status" hidden>考试进行中，AI 助手交卷后可用。</div>
         <div class="qai-status" role="status" aria-live="polite" hidden></div>
@@ -108,7 +122,8 @@
       root, tools: root.querySelector(".qai-float-tools"), header: root.querySelector(".qai-header"), launcher: root.querySelector(".qai-launcher"), settingsTrigger: root.querySelector(".qai-settings-trigger"),
       settings: root.querySelector(".qai-settings"), enabled: root.querySelector(".qai-enabled"), panel: root.querySelector(".qai-panel"),
       title: root.querySelector(".qai-session-title"), newButton: root.querySelector(".qai-new"), closeButton: root.querySelector(".qai-close"),
-      history: root.querySelector(".qai-history"), question: root.querySelector(".qai-question-title"), navPrev: root.querySelector(".qai-nav-prev"), navNext: root.querySelector(".qai-nav-next"), examLock: root.querySelector(".qai-exam-lock"),
+      history: root.querySelector("#qai-history"), hideButton: root.querySelector(".qai-hide-session"), hiddenRow: root.querySelector(".qai-hidden-row"), hiddenHistory: root.querySelector("#qai-hidden-history"), restoreButton: root.querySelector(".qai-restore-session"),
+      question: root.querySelector(".qai-question-title"), navPrev: root.querySelector(".qai-nav-prev"), navNext: root.querySelector(".qai-nav-next"), examLock: root.querySelector(".qai-exam-lock"),
       status: root.querySelector(".qai-status"), messages: root.querySelector(".qai-messages"), quick: root.querySelector(".qai-quick"),
       form: root.querySelector(".qai-compose"), input: root.querySelector(".qai-compose textarea"), counter: root.querySelector(".qai-counter"),
       send: root.querySelector(".qai-send"), stop: root.querySelector(".qai-stop"),
@@ -124,6 +139,24 @@
     ui.closeButton.addEventListener("click", () => setOpen(false));
     ui.newButton.addEventListener("click", createNewSession);
     ui.history.addEventListener("change", () => { if (ui.history.value) selectSession(ui.history.value); });
+    ui.hideButton.addEventListener("click", () => {
+      const result = hideSessionLocally(ui.history.value || state.sessionId);
+      if (!result.ok) return;
+      setStatus("会话已从当前浏览器历史移除；服务端的会话和消息仍完整保留。", "success");
+      render();
+      if (result.selectedId && !state.messagesBySession.has(result.selectedId)) {
+        loadMessages(result.selectedId).then(() => setStatus("会话已从当前浏览器历史移除；服务端的会话和消息仍完整保留。", "success"));
+      }
+    });
+    ui.hiddenHistory.addEventListener("change", () => { ui.restoreButton.disabled = !ui.hiddenHistory.value; });
+    ui.restoreButton.addEventListener("click", () => {
+      const sessionId = ui.hiddenHistory.value;
+      if (!restoreSessionLocally(sessionId)) return;
+      state.sessionId = sessionId;
+      setStatus("会话已恢复到当前浏览器历史；服务端数据未发生变化。", "success");
+      render();
+      if (!state.messagesBySession.has(sessionId)) loadMessages(sessionId);
+    });
     ui.navPrev.addEventListener("click", () => document.querySelector("#prevBtn")?.click());
     ui.navNext.addEventListener("click", () => document.querySelector("#nextBtn")?.click());
     ui.form.addEventListener("submit", (event) => { event.preventDefault(); sendMessage(ui.input.value); });
@@ -374,12 +407,16 @@
       const records = Array.isArray(response) ? response : (response.sessions || response.items || []);
       state.sessions = records.map(normalizeSession).filter((item) => item.id);
       const activeId = bootstrap.activeSessionId || response.activeSessionId || null;
-      const selected = (activeId && state.sessions.find((item) => item.id === String(activeId))) || state.sessions.find((item) => item.id === state.sessionId) || latestSession(state.sessions);
+      const visible = visibleSessions();
+      const selected = (activeId && visible.find((item) => item.id === String(activeId))) || visible.find((item) => item.id === state.sessionId) || latestSession(visible);
       state.sessionId = selected ? selected.id : null;
       if (selected) {
         await loadMessages(selected.id);
         if (!activeId) activateSession(selected.id).catch(() => {});
-        if (state.sessions.length) setStatus("会话已从服务器恢复。", "success");
+        if (visible.length) setStatus("会话已从服务器恢复。", "success");
+      } else if (state.sessions.length) {
+        state.sessionId = null;
+        setStatus("所有会话均已从本机历史隐藏；可在“已隐藏会话”中恢复，服务端记录仍保留。", "info");
       } else setStatus("尚无会话。发送第一条消息或点击“新建会话”后才会创建。", "info");
     } catch (error) { setStatus(safeError(error), "error"); }
     finally { state.loading = false; render(); }
@@ -388,6 +425,26 @@
     return { id: String(session.id || session.sessionId || ""), title: String(session.title || session.name || "新会话"), updatedAt: session.updatedAt || session.updated_at || session.createdAt || "" };
   }
   function latestSession(sessions) { return [...sessions].sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))[0] || null; }
+  function hideSessionLocally(sessionId) {
+    const id = String(sessionId || "");
+    if (!id || state.busy || state.hiddenSessionIds.has(id) || !state.sessions.some((session) => session.id === id)) return { ok: false, selectedId: state.sessionId };
+    state.hiddenSessionIds.add(id);
+    saveHiddenSessionIds();
+    let selectedId = state.sessionId;
+    if (state.sessionId === id) {
+      selectedId = latestSession(visibleSessions())?.id || null;
+      state.sessionId = selectedId;
+      state.loadVersion += 1;
+    }
+    return { ok: true, hiddenId: id, selectedId };
+  }
+  function restoreSessionLocally(sessionId) {
+    const id = String(sessionId || "");
+    if (!id || !state.hiddenSessionIds.has(id) || !state.sessions.some((session) => session.id === id)) return false;
+    state.hiddenSessionIds.delete(id);
+    saveHiddenSessionIds();
+    return true;
+  }
   function normalizeMessage(message) {
     return {
       id: String(message.id || message.messageId || message.localId || uuid()),
@@ -448,7 +505,7 @@
     if (!ui) return;
     ui.launcher.hidden = !state.prefs.enabled;
     ui.enabled.checked = state.prefs.enabled;
-    ui.title.textContent = state.sessions.find((item) => item.id === state.sessionId)?.title || "尚未创建会话";
+    ui.title.textContent = visibleSessions().find((item) => item.id === state.sessionId)?.title || "尚未创建会话";
     renderQuestionTag(); renderHistory(); renderStatus();
     const matchingConfirmation = state.exam.confirmed === true && state.exam.status === "confirmed" && Boolean(state.exam.examId) && (!state.activeExamId || String(state.exam.examId) === state.activeExamId);
     const examLocked = ((Boolean(state.activeExamId) || state.examUnresolved) && !matchingConfirmation) || (isExamMode() && !examPermitted());
@@ -463,6 +520,8 @@
     ui.send.disabled = locked || state.busy || !ui.input.value.trim() || ui.input.value.length > MAX_INPUT;
     ui.newButton.disabled = state.busy;
     ui.history.disabled = false;
+    ui.hideButton.disabled = state.busy || !state.sessionId || !visibleSessions().some((item) => item.id === state.sessionId);
+    ui.restoreButton.disabled = !ui.hiddenHistory.value;
     ui.navPrev.disabled = !document.querySelector("#prevBtn") || document.querySelector("#prevBtn").disabled;
     ui.navNext.disabled = !document.querySelector("#nextBtn") || document.querySelector("#nextBtn").disabled;
     ui.quick.querySelectorAll("button").forEach((button) => { button.disabled = locked || state.busy; });
@@ -473,13 +532,20 @@
   }
   function renderHistory() {
     ui.history.replaceChildren();
-    if (!state.sessions.length) {
-      const option = document.createElement("option"); option.value = ""; option.textContent = "尚无会话"; ui.history.appendChild(option); return;
-    }
-    const placeholder = document.createElement("option"); placeholder.value = ""; placeholder.textContent = "选择历史会话…"; ui.history.appendChild(placeholder);
-    state.sessions.forEach((session) => {
+    const visible = visibleSessions();
+    const placeholder = document.createElement("option"); placeholder.value = "";
+    placeholder.textContent = visible.length ? "选择历史会话…" : (state.sessions.length ? "没有可见会话" : "尚无会话"); ui.history.appendChild(placeholder);
+    visible.forEach((session) => {
       const option = document.createElement("option"); option.value = session.id; option.textContent = session.title; option.selected = session.id === state.sessionId; ui.history.appendChild(option);
     });
+    const hidden = hiddenSessions();
+    ui.hiddenRow.hidden = hidden.length === 0;
+    ui.hiddenHistory.replaceChildren();
+    const hiddenPlaceholder = document.createElement("option"); hiddenPlaceholder.value = ""; hiddenPlaceholder.textContent = hidden.length ? "选择要恢复的会话…" : "没有已隐藏会话"; ui.hiddenHistory.appendChild(hiddenPlaceholder);
+    hidden.forEach((session) => {
+      const option = document.createElement("option"); option.value = session.id; option.textContent = session.title; ui.hiddenHistory.appendChild(option);
+    });
+    ui.restoreButton.disabled = !ui.hiddenHistory.value;
   }
   function renderStatus() {
     if (!ui) return;
@@ -487,11 +553,11 @@
   }
   function renderMessages() {
     if (!ui) return;
-    const messages = activeMessages(); ui.messages.replaceChildren();
+    const messages = state.sessionId ? activeMessages() : []; ui.messages.replaceChildren();
     if (!messages.length) {
       const empty = document.createElement("div"); empty.className = "qai-empty";
-      const title = document.createElement("strong"); title.textContent = "从一道题开始";
-      const note = document.createElement("span"); note.textContent = "切换题目不会清除会话；发送时才会记录当时的题目快照。";
+      const title = document.createElement("strong"); title.textContent = state.sessionId ? "从一道题开始" : "当前没有选中的会话";
+      const note = document.createElement("span"); note.textContent = state.sessionId ? "切换题目不会清除会话；发送时才会记录当时的题目快照。" : "可恢复已隐藏会话，或新建会话。已隐藏的会话和消息仍保存在服务端。";
       empty.append(title, note); ui.messages.appendChild(empty); return;
     }
     messages.forEach((message, index) => {

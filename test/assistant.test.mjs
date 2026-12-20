@@ -60,7 +60,7 @@ for (const status of ['failed', 'error', 'cancelled', 'stopped']) {
     vm.runInContext(instrumented, context);
     document.body = new Element();
     const ui = Object.fromEntries([
-      'launcher', 'enabled', 'title', 'question', 'history', 'status', 'examLock',
+      'launcher', 'enabled', 'title', 'question', 'history', 'hideButton', 'hiddenRow', 'hiddenHistory', 'restoreButton', 'status', 'examLock',
       'input', 'send', 'newButton', 'navPrev', 'navNext', 'quick', 'stop', 'counter', 'messages',
     ].map((name) => [name, new Element()]));
     const assistant = context.assistantTest;
@@ -82,6 +82,73 @@ for (const status of ['failed', 'error', 'cancelled', 'stopped']) {
     assert.equal(requests.length, 6);
   });
 }
+
+function sessionVisibilityHarness(storage = new Map(), fetchImpl = async () => { throw new Error('unexpected request'); }) {
+  const requests = [];
+  const storageApi = {
+    getItem: (key) => storage.has(key) ? storage.get(key) : null,
+    setItem: (key, value) => storage.set(key, value),
+  };
+  const document = { body: null, addEventListener() {} };
+  const context = vm.createContext({
+    document,
+    window: { addEventListener() {} },
+    localStorage: storageApi,
+    navigator: { onLine: true },
+    Headers,
+    fetch: async (url, init = {}) => { requests.push({ url, method: init.method || 'GET' }); return fetchImpl(url, init); },
+  });
+  const instrumented = source.replace('  if (document.body) init();', '\n    globalThis.assistantTest = { state, refreshServerState, hideSessionLocally, restoreSessionLocally, visibleSessions };\n    if (document.body) init();');
+  vm.runInContext(instrumented, context);
+  return { assistant: context.assistantTest, requests, storage, document };
+}
+
+test('hiding and restoring a session persists only local visibility and sends no server request', () => {
+  const harness = sessionVisibilityHarness();
+  const { state, hideSessionLocally, restoreSessionLocally, visibleSessions } = harness.assistant;
+  state.sessions = [
+    { id: 'session-old', title: 'Old', updatedAt: '2026-01-01' },
+    { id: 'session-new', title: 'New', updatedAt: '2026-02-01' },
+  ];
+  state.sessionId = 'session-new';
+
+  const result = hideSessionLocally('session-new');
+  assert.equal(result.ok, true);
+  assert.equal(state.sessionId, 'session-old');
+  assert.deepEqual(Array.from(visibleSessions(), (session) => session.id), ['session-old']);
+  assert.equal(harness.storage.get('networkQuizSystem.aiAssistant.hiddenSessions.v1'), '["session-new"]');
+  assert.deepEqual(harness.requests, []);
+  const persisted = sessionVisibilityHarness(harness.storage);
+  assert.equal(persisted.assistant.state.hiddenSessionIds.has('session-new'), true);
+
+  assert.equal(restoreSessionLocally('session-new'), true);
+  assert.deepEqual(Array.from(visibleSessions(), (session) => session.id), ['session-old', 'session-new']);
+  assert.deepEqual(harness.requests, []);
+  const reloaded = sessionVisibilityHarness(harness.storage);
+  assert.equal(reloaded.assistant.state.hiddenSessionIds.has('session-new'), false);
+});
+
+test('a hidden server-active session is omitted after refresh without changing server activation', async () => {
+  const storage = new Map([['networkQuizSystem.aiAssistant.hiddenSessions.v1', '["session-hidden"]']]);
+  const payloads = {
+    '/api/bootstrap': { activeSessionId: 'session-hidden', activeExamId: null },
+    '/api/sessions': { activeSessionId: 'session-hidden', sessions: [
+      { id: 'session-hidden', title: 'Hidden' },
+      { id: 'session-visible', title: 'Visible' },
+    ] },
+    '/api/sessions/session-visible/messages': { messages: [] },
+  };
+  const harness = sessionVisibilityHarness(storage, async (url) => {
+    assert.ok(url in payloads, 'unexpected request: ' + url);
+    return { ok: true, json: async () => payloads[url] };
+  });
+  harness.document.body = { classList: { contains: () => false } };
+  await harness.assistant.refreshServerState(true);
+  assert.equal(harness.assistant.state.sessionId, 'session-visible');
+  assert.deepEqual(Array.from(harness.assistant.visibleSessions(), (session) => session.id), ['session-visible']);
+  assert.equal(harness.requests.some((request) => request.method !== 'GET'), false);
+  assert.equal(harness.requests.some((request) => request.url.endsWith('/activate') || request.url.endsWith('/archive')), false);
+});
 
 function markdownContext() {
   const start = source.indexOf('  function renderRestrictedMarkdown(');
