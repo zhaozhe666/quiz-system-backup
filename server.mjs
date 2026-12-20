@@ -5,6 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
+import { isAnswerCorrect as gradeAnswer, isAutomaticallyGradable } from './data/grading-rules.mjs';
 
 const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
 function loadLocalEnv(filePath) {
@@ -68,6 +69,7 @@ function safeQuestion(question, bank) {
   return {
     id: String(question.id), questionId: String(question.id), bankId: String(bank.id), bankTitle: String(bank.title ?? ''),
     number: question.number ?? null, type: String(question.type ?? ''), stem: String(question.stem ?? ''),
+    originalStem: question.originalStem == null ? null : String(question.originalStem), revisionNote: question.revisionNote == null ? null : String(question.revisionNote), answerNotice: String(question.answerNotice ?? ''),
     images: Array.isArray(question.images) ? JSON.parse(JSON.stringify(question.images)) : [],
     options: Array.isArray(question.options) ? question.options.map((o) => ({ label: String(o.label ?? ''), text: String(o.text ?? ''), images: Array.isArray(o.images) ? JSON.parse(JSON.stringify(o.images)) : [] })) : [],
   };
@@ -75,24 +77,12 @@ function safeQuestion(question, bank) {
 function fullQuestion(question, bank) {
   return { ...safeQuestion(question, bank), answer: String(question.answer ?? ''),
     answerImages: Array.isArray(question.answerImages) ? JSON.parse(JSON.stringify(question.answerImages)) : [],
-    explanation: String(question.explanation ?? ''),
+    explanation: String(question.explanation ?? ''), gradingMode: String(question.gradingMode ?? ''),
+    acceptedAnswers: Array.isArray(question.acceptedAnswers) ? question.acceptedAnswers.map(String) : [],
     explanationImages: Array.isArray(question.explanationImages) ? JSON.parse(JSON.stringify(question.explanationImages)) : [],
     answerNotice: String(question.answerNotice ?? ''), hasAnswer: Boolean(question.hasAnswer) };
 }
-function normalizeLabels(value) { return String(value ?? '').toUpperCase().replace(/[，、；;\s]+/g, '').replace(/[^A-Z0-9.-]/g, ''); }
-function normalizeTextAnswer(value) { return String(value ?? '').trim().toUpperCase().replace(/[，,。．.、；;：:\s"'“”‘’（）()【】\[\]<>《》]/g, ''); }
-function answerVariants(value) { return String(value ?? '').trim().split(/\s*(?:\/|\\|\||；|;|或|或者)\s*/).filter(Boolean); }
-function isCorrect(question, userAnswer) {
-  if (!question.hasAnswer) return null;
-  if (question.options?.length) {
-    const expected = normalizeLabels(question.answer).split('').sort().join('');
-    const raw = Array.isArray(userAnswer) ? userAnswer.join('') : String(userAnswer ?? '');
-    return normalizeLabels(raw).split('').sort().join('') === expected;
-  }
-  const actual = normalizeTextAnswer(Array.isArray(userAnswer) ? userAnswer.join('') : userAnswer);
-  if (!actual) return false;
-  return answerVariants(question.answer).some((candidate) => normalizeTextAnswer(candidate) === actual);
-}
+function isCorrect(question, userAnswer) { return gradeAnswer(question, userAnswer); }
 function validateAnswers(raw, examQuestions) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new HttpError(400, 'INVALID_ANSWERS', 'answers 必须是以题目 ID 为键的对象。');
   const allowed = new Set(examQuestions.map((q) => q.id)); const answers = {};
@@ -201,18 +191,21 @@ export async function startServer(options = {}) {
       seq INTEGER PRIMARY KEY AUTOINCREMENT, public_id TEXT NOT NULL UNIQUE,
       visitor_id TEXT NOT NULL REFERENCES visitors(id), status TEXT NOT NULL CHECK(status IN ('in_progress','submitted')),
       idempotency_key TEXT NOT NULL, request_hash TEXT NOT NULL, questions_json TEXT NOT NULL,
-      answers_json TEXT NOT NULL DEFAULT '{}', result_json TEXT, created_at TEXT NOT NULL, submitted_at TEXT,
+      answers_json TEXT NOT NULL DEFAULT '{}', result_json TEXT, created_at TEXT NOT NULL, submitted_at TEXT, ended_at TEXT,
       UNIQUE(visitor_id, idempotency_key)
     );
     CREATE INDEX IF NOT EXISTS idx_exams_owner ON exam_attempts(visitor_id, created_at DESC);
     CREATE UNIQUE INDEX IF NOT EXISTS idx_one_active_exam_per_visitor ON exam_attempts(visitor_id) WHERE status='in_progress';
   `);
+  const examColumns = new Set(db.prepare('PRAGMA table_info(exam_attempts)').all().map((column) => column.name));
+  if (!examColumns.has('ended_at')) db.exec('ALTER TABLE exam_attempts ADD COLUMN ended_at TEXT');
+  db.exec("DROP INDEX IF EXISTS idx_one_active_exam_per_visitor; CREATE UNIQUE INDEX idx_one_active_exam_per_visitor ON exam_attempts(visitor_id) WHERE status='in_progress' AND ended_at IS NULL;");
   const statements = {
     visitorByHash: db.prepare('SELECT * FROM visitors WHERE credential_hash=?'),
     insertVisitor: db.prepare('INSERT INTO visitors(id,credential_hash,created_at,last_seen_at) VALUES(?,?,?,?)'),
     touchVisitor: db.prepare('UPDATE visitors SET last_seen_at=? WHERE id=?'),
     visitorById: db.prepare('SELECT * FROM visitors WHERE id=?'),
-    activeExam: db.prepare("SELECT public_id FROM exam_attempts WHERE visitor_id=? AND status='in_progress' LIMIT 1"),
+    activeExam: db.prepare("SELECT public_id FROM exam_attempts WHERE visitor_id=? AND status='in_progress' AND ended_at IS NULL LIMIT 1"),
     updateActiveExam: db.prepare('UPDATE visitors SET active_exam_id=? WHERE id=?'),
     sessionById: db.prepare('SELECT * FROM ai_sessions WHERE public_id=? AND visitor_id=?'),
     sessionList: db.prepare('SELECT * FROM ai_sessions WHERE visitor_id=? ORDER BY updated_at DESC,seq DESC'),
@@ -242,8 +235,9 @@ export async function startServer(options = {}) {
     examById: db.prepare('SELECT * FROM exam_attempts WHERE public_id=? AND visitor_id=?'),
     examByKey: db.prepare('SELECT * FROM exam_attempts WHERE visitor_id=? AND idempotency_key=?'),
     insertExam: db.prepare("INSERT INTO exam_attempts(public_id,visitor_id,status,idempotency_key,request_hash,questions_json,answers_json,created_at) VALUES(?,?,'in_progress',?,?,?,'{}',?)"),
-    updateExamAnswers: db.prepare("UPDATE exam_attempts SET answers_json=? WHERE public_id=? AND visitor_id=? AND status='in_progress'"),
-    submitExam: db.prepare("UPDATE exam_attempts SET status='submitted',answers_json=?,result_json=?,submitted_at=? WHERE public_id=? AND visitor_id=? AND status='in_progress'"),
+    updateExamAnswers: db.prepare("UPDATE exam_attempts SET answers_json=? WHERE public_id=? AND visitor_id=? AND status='in_progress' AND ended_at IS NULL"),
+    endExam: db.prepare("UPDATE exam_attempts SET ended_at=? WHERE public_id=? AND visitor_id=? AND status='in_progress' AND ended_at IS NULL"),
+    submitExam: db.prepare("UPDATE exam_attempts SET status='submitted',answers_json=?,result_json=?,submitted_at=? WHERE public_id=? AND visitor_id=? AND status='in_progress' AND ended_at IS NULL"),
   };
   function shouldUseSecureCookies(req) {
     if (options.secureCookies !== undefined) return options.secureCookies;
@@ -318,7 +312,7 @@ export async function startServer(options = {}) {
   function getExamQuestions(row) { return JSON.parse(row.questions_json); }
   function getExamPublic(row) {
     const questions = getExamQuestions(row);
-    const output = { id: row.public_id, status: row.status, createdAt: row.created_at, submittedAt: row.submitted_at ?? null,
+    const output = { id: row.public_id, status: row.ended_at ? 'abandoned' : row.status, createdAt: row.created_at, submittedAt: row.submitted_at ?? null,
       questions: questions.map((q) => safeQuestion(q, { id: q.bankId, title: q.bankTitle })) };
     if (row.status === 'in_progress') output.answers = JSON.parse(row.answers_json || '{}');
     if (row.status === 'submitted') output.result = JSON.parse(row.result_json || '{}');
@@ -565,11 +559,20 @@ export async function startServer(options = {}) {
       if (!exam) throw new HttpError(404, 'EXAM_NOT_FOUND', '考试不存在。');
       return sendJson(res, 200, { exam: getExamPublic(exam) });
     }
+    match = pathname.match(/^\/api\/exams\/([^/]+)\/end$/);
+    if (match && req.method === 'POST') {
+      const examId = decodeURIComponent(match[1]); const exam = statements.examById.get(examId, visitorId);
+      if (!exam) throw new HttpError(404, 'EXAM_NOT_FOUND', '考试不存在。');
+      if (exam.status === 'submitted') throw new HttpError(409, 'EXAM_ALREADY_SUBMITTED', '已交卷考试不能结束或撤销。');
+      if (!exam.ended_at) statements.endExam.run(nowIso(), examId, visitorId);
+      statements.updateActiveExam.run(null, visitorId);
+      return sendJson(res, 200, { exam: getExamPublic(statements.examById.get(examId, visitorId)), reused: Boolean(exam.ended_at) });
+    }
     match = pathname.match(/^\/api\/exams\/([^/]+)\/answers$/);
     if (match && req.method === 'PUT') {
       const examId = decodeURIComponent(match[1]); const body = await parseJsonBody(req); const exam = statements.examById.get(examId, visitorId);
       if (!exam) throw new HttpError(404, 'EXAM_NOT_FOUND', '考试不存在。');
-      if (exam.status !== 'in_progress') throw new HttpError(409, 'EXAM_ALREADY_SUBMITTED', '考试已交卷，作答不能再修改。');
+      if (exam.status !== 'in_progress' || exam.ended_at) throw new HttpError(409, exam.ended_at ? 'EXAM_ENDED' : 'EXAM_ALREADY_SUBMITTED', exam.ended_at ? '本场考试已结束，不能继续作答。' : '考试已交卷，作答不能再修改。');
       const answers = validateAnswers(body.answers, getExamQuestions(exam));
       statements.updateExamAnswers.run(JSON.stringify(answers), examId, visitorId);
       return sendJson(res, 200, { exam: getExamPublic(statements.examById.get(examId, visitorId)) });
@@ -578,6 +581,7 @@ export async function startServer(options = {}) {
     if (match && req.method === 'POST') {
       const examId = decodeURIComponent(match[1]); const body = await parseJsonBody(req); const current = statements.examById.get(examId, visitorId);
       if (!current) throw new HttpError(404, 'EXAM_NOT_FOUND', '考试不存在。');
+      if (current.ended_at) throw new HttpError(409, 'EXAM_ENDED', '本场考试已结束，不能交卷。');
       const questions = getExamQuestions(current);
       const submittedAnswers = body.answers ?? JSON.parse(current.answers_json || '{}');
       const answers = validateAnswers(Array.isArray(submittedAnswers)
@@ -590,7 +594,7 @@ export async function startServer(options = {}) {
         return sendJson(res, 200, { exam: getExamPublic(current), reused: true });
       }
       const review = questions.map((question) => ({ questionId: question.id, userAnswer: answers[question.id] ?? '',
-        correct: isCorrect(question, answers[question.id] ?? ''), gradable: Boolean(question.hasAnswer) }));
+        correct: isCorrect(question, answers[question.id] ?? ''), gradable: isAutomaticallyGradable(question) }));
       const gradable = review.filter((item) => item.gradable); const correctCount = gradable.filter((item) => item.correct).length;
       const result = {
         total: questions.length, gradableCount: gradable.length, correctCount,
@@ -598,8 +602,8 @@ export async function startServer(options = {}) {
         percentage: gradable.length ? Math.round(correctCount / gradable.length * 10000) / 100 : null,
         answers, answersHash,
         review: questions.map((question) => ({ questionId: question.id, userAnswer: answers[question.id] ?? '',
-          correct: isCorrect(question, answers[question.id] ?? ''), gradable: Boolean(question.hasAnswer),
-          correctAnswer: question.hasAnswer ? question.answer : null, explanation: question.explanation,
+          correct: isCorrect(question, answers[question.id] ?? ''), gradable: isAutomaticallyGradable(question),
+          correctAnswer: isAutomaticallyGradable(question) ? question.answer : null, explanation: question.explanation,
           question: safeQuestion(question, { id: question.bankId, title: question.bankTitle }) })),
       };
       const timestamp = nowIso();

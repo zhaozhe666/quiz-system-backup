@@ -37,7 +37,9 @@
           "explanation": "网页上的两处标签为空。按表格语义，这里应为 <td> 标签嵌套在 <tr> 行元素中。\n\n【答案说明】\n平台判分答案：正确（A）。按理说：按原题“表格单元格标签必须嵌套在行标签中”的语义（即 <td> 嵌套在 <tr> 中），同样判正确（A）。网页题干保留原显示。<td> 和 <tr> 是根据常见表格结构作出的推测。",
           "explanationImages": [],
           "hasAnswer": true,
-          "answerNotice": "平台判分答案：A（正确）\n按理说：按原题表格语义（td 单元格必须嵌套在 tr 中）也应为正确（A）\n题干中两处标签名缺失。解析按表格结构推测为 <td> 和 <tr>。"
+          "answerNotice": "平台判分答案：A（正确）\n按理说：按原题表格语义（td 单元格必须嵌套在 tr 中）也应为正确（A）\n题干中两处标签名缺失。解析按表格结构推测为 <td> 和 <tr>。",
+          "originalStem": "标签用于定义单元格，且必须嵌套在标签中。（）",
+          "revisionNote": "原题两处 HTML 标签名缺失。依据表格语义推测为 <td>（单元格）嵌套在 <tr>（行）中；这是基于题干语义的推测性修订，不是原始题面可确认的文字。判分仍按题库原有判断答案，并在复盘中保留本说明。"
         },
         {
           "id": "javaweb-第一章-网页开发基础-2",
@@ -6616,7 +6618,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "{VN，VT，P，S}/{非终结符集合，终结符集合，规则集，开始符}",
+            "{VN，VT，P，S}",
+            "非终结符集合，终结符集合，规则集，开始符"
+          ],
+          "gradingNote": "原答案“符号表示/中文释义”视为同一四元组的两种完整写法；斜杠仍是答案文本的一部分。"
         },
         {
           "id": "编译原理客观题-23",
@@ -6734,7 +6742,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "aa*bb/a+bb",
+            "aa*bb",
+            "a+bb"
+          ],
+          "gradingNote": "原答案列出两种等价正规式；按完整表达式匹配，不能按斜杠切分任意答案。"
         },
         {
           "id": "编译原理客观题-30",
@@ -6862,7 +6876,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "闭包/Kleene 闭包",
+            "闭包",
+            "Kleene 闭包"
+          ],
+          "gradingNote": "原答案“闭包/Kleene 闭包”明确列出术语同义写法。"
         },
         {
           "id": "编译原理客观题-38",
@@ -6910,7 +6930,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "{1，2，3，4，(，)}；{S，X，Y}；2型文法/上下文无关文法",
+            "{1，2，3，4，(，)}；{S，X，Y}；2型文法",
+            "{1，2，3，4，(，)}；{S，X，Y}；上下文无关文法"
+          ],
+          "gradingNote": "仅最后一项“2型文法/上下文无关文法”为类型同义词；保留前两组符号集合。"
         },
         {
           "id": "编译原理客观题-41",
@@ -6926,7 +6952,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "{(，)，a，b，c，d}；{E，A，B}；2型文法/上下文无关文法",
+            "{(，)，a，b，c，d}；{E，A，B}；2型文法",
+            "{(，)，a，b，c，d}；{E，A，B}；上下文无关文法"
+          ],
+          "gradingNote": "仅最后一项“2型文法/上下文无关文法”为类型同义词；保留前两组符号集合。"
         },
         {
           "id": "编译原理客观题-42",
@@ -6942,7 +6974,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "{0，1，2}；{E，A，B}；3型文法/正规文法",
+            "{0，1，2}；{E，A，B}；3型文法",
+            "{0，1，2}；{E，A，B}；正规文法"
+          ],
+          "gradingNote": "仅最后一项“3型文法/正规文法”为类型同义词；保留前两组符号集合。"
         },
         {
           "id": "编译原理客观题-43",
@@ -6958,7 +6996,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "{0，1，a，(，)，[，]}；{S，X，Y}；2型文法/上下文无关文法",
+            "{0，1，a，(，)，[，]}；{S，X，Y}；2型文法",
+            "{0，1，a，(，)，[，]}；{S，X，Y}；上下文无关文法"
+          ],
+          "gradingNote": "仅最后一项“2型文法/上下文无关文法”为类型同义词；保留前两组符号集合。"
         },
         {
           "id": "编译原理客观题-44",
@@ -6974,7 +7018,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "{a，b，c}；{E，A，B}；3型文法/正规文法",
+            "{a，b，c}；{E，A，B}；3型文法",
+            "{a，b，c}；{E，A，B}；正规文法"
+          ],
+          "gradingNote": "仅最后一项“3型文法/正规文法”为类型同义词；保留前两组符号集合。"
         },
         {
           "id": "编译原理客观题-45",
@@ -6990,7 +7040,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "{+，*，(，)，a}；{E，T，F}；2型文法/上下文无关文法",
+            "{+，*，(，)，a}；{E，T，F}；2型文法",
+            "{+，*，(，)，a}；{E，T，F}；上下文无关文法"
+          ],
+          "gradingNote": "仅最后一项“2型文法/上下文无关文法”为类型同义词；保留前两组符号集合。"
         },
         {
           "id": "编译原理客观题-46",
@@ -7006,7 +7062,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "{(，)，a，b，c，d}；{E，A，B}；2型文法/上下文无关文法",
+            "{(，)，a，b，c，d}；{E，A，B}；2型文法",
+            "{(，)，a，b，c，d}；{E，A，B}；上下文无关文法"
+          ],
+          "gradingNote": "仅最后一项“2型文法/上下文无关文法”为类型同义词；保留前两组符号集合。"
         },
         {
           "id": "编译原理客观题-47",
@@ -7022,7 +7084,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "{0，1，2，3，4，(，)}；{S，A，B}；1型文法/上下文有关文法",
+            "{0，1，2，3，4，(，)}；{S，A，B}；1型文法",
+            "{0，1，2，3，4，(，)}；{S，A，B}；上下文有关文法"
+          ],
+          "gradingNote": "仅最后一项“1型文法/上下文有关文法”为类型同义词；保留前两组符号集合。"
         },
         {
           "id": "编译原理客观题-48",
@@ -7038,7 +7106,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "{1，3，a，b，(，)}；{S，A，B}；1型文法/上下文有关文法",
+            "{1，3，a，b，(，)}；{S，A，B}；1型文法",
+            "{1，3，a，b，(，)}；{S，A，B}；上下文有关文法"
+          ],
+          "gradingNote": "仅最后一项“1型文法/上下文有关文法”为类型同义词；保留前两组符号集合。"
         },
         {
           "id": "编译原理客观题-49",
@@ -7134,7 +7208,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "属性文法/属性翻译文法；语义",
+            "属性文法；语义",
+            "属性翻译文法；语义"
+          ],
+          "gradingNote": "原答案第一项列出“属性文法/属性翻译文法”两种术语，第二项“语义”保留。"
         },
         {
           "id": "编译原理客观题-55",
@@ -7374,7 +7454,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "散列搜索/哈希搜索",
+            "散列搜索",
+            "哈希搜索"
+          ],
+          "gradingNote": "原答案直接以斜杠列出中文同义术语。"
         },
         {
           "id": "编译原理客观题-70",
@@ -7390,7 +7476,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "线性表；散列法/哈希法",
+            "线性表；散列法",
+            "线性表；哈希法"
+          ],
+          "gradingNote": "第一项“线性表”必需；第二项“散列法/哈希法”为同义术语。"
         },
         {
           "id": "编译原理客观题-71",
@@ -7422,7 +7514,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "静态；栈式/栈",
+            "静态；栈式",
+            "静态；栈"
+          ],
+          "gradingNote": "第一项“静态”必需；第二项“栈式/栈”为同义术语。"
         },
         {
           "id": "编译原理客观题-73",
@@ -7502,7 +7600,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "活动记录/栈帧",
+            "活动记录",
+            "栈帧"
+          ],
+          "gradingNote": "原答案直接列出活动记录与栈帧两个同义术语。"
         },
         {
           "id": "编译原理客观题-78",
@@ -7518,7 +7622,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "操作系统；链表/空闲链表",
+            "操作系统；链表",
+            "操作系统；空闲链表"
+          ],
+          "gradingNote": "第一项“操作系统”必需；第二项“链表/空闲链表”按原答案列为可接受写法。"
         },
         {
           "id": "编译原理客观题-79",
@@ -7534,7 +7644,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "后进先出/栈",
+            "后进先出",
+            "栈"
+          ],
+          "gradingNote": "原答案直接列出后进先出与栈的术语写法。"
         },
         {
           "id": "编译原理客观题-80",
@@ -7582,7 +7698,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "堆栈/栈",
+            "堆栈",
+            "栈"
+          ],
+          "gradingNote": "原答案直接列出堆栈与栈两个同义术语。"
         },
         {
           "id": "编译原理客观题-83",
@@ -7598,7 +7720,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "栈/活动记录",
+            "栈",
+            "活动记录"
+          ],
+          "gradingNote": "原答案直接列出栈与活动记录两个可接受术语。"
         },
         {
           "id": "编译原理客观题-84",
@@ -7614,7 +7742,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "寄存器/栈",
+            "寄存器",
+            "栈"
+          ],
+          "gradingNote": "按原题答案中明确列出的两种可接受存储位置处理，不扩展其他答案。"
         },
         {
           "id": "编译原理客观题-85",
@@ -7678,7 +7812,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "汇编/翻译",
+            "汇编",
+            "翻译"
+          ],
+          "gradingNote": "原答案以斜杠明确列出两种术语写法。"
         },
         {
           "id": "编译原理客观题-89",
@@ -7742,7 +7882,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "bison/yacc",
+            "bison",
+            "yacc"
+          ],
+          "gradingNote": "原答案直接列出 Bison/Yacc 两种工具名。"
         },
         {
           "id": "编译原理客观题-93",
@@ -7758,7 +7904,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "0-9/[0-9]",
+            "0-9",
+            "[0-9]"
+          ],
+          "gradingNote": "原答案列出同一数字字符集合的两种正规式写法；正规式按原样匹配。"
         },
         {
           "id": "编译原理客观题-94",
@@ -7790,7 +7942,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "单词；bison(或 yacc)",
+            "单词；bison",
+            "单词；yacc"
+          ],
+          "gradingNote": "第一项“单词”必需；括号中的 Bison/Yacc 是同一工具的两种名称。"
         },
         {
           "id": "编译原理客观题-96",
@@ -7806,7 +7964,13 @@
           "answerImages": [],
           "explanation": "",
           "explanationImages": [],
-          "hasAnswer": true
+          "hasAnswer": true,
+          "acceptedAnswers": [
+            "0-9/[0-9]",
+            "0-9",
+            "[0-9]"
+          ],
+          "gradingNote": "原答案列出同一数字字符集合的两种正规式写法；正规式按原样匹配。"
         },
         {
           "id": "编译原理客观题-97",
@@ -15132,7 +15296,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“层次、网状和关系”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "传统数据模型按数据组织方式分类，主要是层次模型、网状模型和关系模型。大型小型、语言文字或多媒体都不是数据库模型分类。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15168,7 +15332,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“m ：n关系”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "层次模型是树形结构，天然适合表示 1:1 和 1:N 联系。M:N 联系需要拆解或冗余处理，不能直接表示。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15204,7 +15368,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“关系数据模型”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "E. F. Codd 在 1970 年提出关系模型，是关系数据库理论的奠基人。层次、网状模型早于关系模型，不是他的主要贡献。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15240,7 +15404,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“选择、投影、连接”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "关系数据库的专门关系运算包括选择、投影、连接等。排序、索引、打印属于实现或显示功能，不是关系运算核心。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15276,7 +15440,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“可由一个或多个其值能惟一标识该关系模式中任何元组的属性组成”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "关键字必须能唯一标识关系中的元组，可以由一个属性组成，也可以由多个属性组合组成。任意属性或单属性都不一定能唯一标识。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15312,7 +15476,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“属性”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "自然连接依据两个关系中的同名共有属性进行匹配，并在结果中去掉重复属性。元组、行、记录不是连接匹配的属性条件。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15348,7 +15512,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“笛卡尔积”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "笛卡尔积会把两个关系的元组两两组合，结果规模通常最大，因此耗时可能最长。选择和投影一般会减少数据量。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15384,7 +15548,7 @@
           ],
           "answer": "A",
           "answerImages": [],
-          "explanation": "正确项为“不可再分”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "关系模型要求属性值具有原子性，即每个属性不可再分，这是第一范式的基本要求。同一关系模式中属性名也应唯一。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15420,7 +15584,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“并、差、选择、投影、乘积”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "关系代数五个基本运算是并、差、选择、投影和笛卡尔积。交、连接、自然连接都可以由基本运算组合得到。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15456,7 +15620,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“非过程化”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "SQL 是非过程化语言，用户描述“要什么结果”，不必说明具体执行步骤。导航式和过程化更强调怎么一步步取数据。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15492,7 +15656,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“关系数据库”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "SQL 是关系数据库的标准语言，用于关系数据库的数据定义、查询、更新和控制。它不是层次或网状数据库专用语言。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15530,7 +15694,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“连接”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "题目图中 R3 通常是由两个关系按相关属性组合得到，属于连接运算。交、并要求关系结构相容，笛卡尔积则不按条件匹配。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15566,7 +15730,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“数据定义、数据操纵、数据控制”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "SQL 的核心功能包括 DDL 数据定义、DML 数据操纵和 DCL 数据控制。关系规范化是设计理论，不是 SQL 的功能类别。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15602,7 +15766,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“嵌入式SQL”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "SQL 可直接交互执行，也可嵌入 C、Java 等宿主语言程序中执行。嵌入到程序中的形式称为嵌入式 SQL。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15638,7 +15802,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“S，C，SC”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "要找选修 COMPUTER 的女学生姓名，需要 S 表判断性别和姓名，C 表确定课程名，SC 表连接学生与课程。三张表都要用到。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15674,7 +15838,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“(‘1031’，‘曾华’，NULL，NULL)”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "NO 和 NAME 定义为 NOT NULL，SEX 和 AGE 可以为空。B 中必填字段都有值，可空字段为 NULL，因此可以插入。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15684,33 +15848,35 @@
           "number": 97,
           "type": "单项选择题",
           "score": 0,
-          "stem": "检索所有比“王华”年龄大的学生姓名、年龄和性别。正确的SELECT语句是（ ）。",
-          "images": [],
+          "stem": "第 57 到第 60 题基于学生表 S、课程表 C 和学生选课表 SC：\\nS(S#, SN, SEX, AGE, DEPT)\\nC(C#, CN)\\nSC(S#, C#, GRADE)\\n其中：S# 为学号，SN 为姓名，SEX 为性别，AGE 为年龄，DEPT 为系别，C# 为课程号，CN 为课程名，GRADE 为成绩。\\n检索所有比“王华”年龄大的学生姓名、年龄和性别。正确的 SELECT 语句是（ ）。",
+          "images": [
+            "assets/questions/database-review-q97.png"
+          ],
           "options": [
             {
               "label": "A",
-              "text": "SELECT SN，AGE，SEX FROM S",
-              "images": []
-            },
-            {
-              "label": "C",
-              "text": "SELECT SN，AGE，SEX FROM S WHERE AGE＞(SELECT AGE FROM S WHERE AGE＞(SELECT AGE WHERE SN=“王华”) WHERE SN=“王华”)",
+              "text": "选 A",
               "images": []
             },
             {
               "label": "B",
-              "text": "SELECT SN，AGE，SEX",
+              "text": "选 B",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "选 C",
               "images": []
             },
             {
               "label": "D",
-              "text": "SELECT SN，AGE，SEX FROM S FROM S WHERE AGE＞王华．AGE WHERE SN＝“王华”",
+              "text": "选 D",
               "images": []
             }
           ],
           "answer": "A",
           "answerImages": [],
-          "explanation": "正确项为“SELECT SN，AGE，SEX FROM S”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "比较“比王华年龄大”需要先用子查询取出王华年龄，再在外层查询中比较 AGE。答案 A 对应这种子查询比较思路。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15720,33 +15886,35 @@
           "number": 98,
           "type": "单项选择题",
           "score": 0,
-          "stem": "检索选修课程“C2”的学生中成绩最高的学生的学号。正确的SELECT语句是（ ）。",
-          "images": [],
+          "stem": "第 57 到第 60 题基于学生表 S、课程表 C 和学生选课表 SC：\\nS(S#, SN, SEX, AGE, DEPT)\\nC(C#, CN)\\nSC(S#, C#, GRADE)\\n其中：S# 为学号，SN 为姓名，SEX 为性别，AGE 为年龄，DEPT 为系别，C# 为课程号，CN 为课程名，GRADE 为成绩。\\n检索选修课程“C2”的学生中成绩最高的学生的学号。正确的 SELECT 语句是（ ）。",
+          "images": [
+            "assets/questions/database-review-q98.png"
+          ],
           "options": [
             {
               "label": "A",
-              "text": "SELECT S# FORM SC",
-              "images": []
-            },
-            {
-              "label": "C",
-              "text": "SELECT S# FORM SC WHERE C#=“C2” AND GRAD＞＝ WHERE C#=“C2” AND (SELECT GRADE FORM SC GRADE NOT IN WHERE C#=“C2”) (SELECT GRADE FORM SC WHERE C#=“C2”)",
+              "text": "选 A",
               "images": []
             },
             {
               "label": "B",
-              "text": "SELECT S# FORM SC",
+              "text": "选 B",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "选 C",
               "images": []
             },
             {
               "label": "D",
-              "text": "SELECT S# FORM SC WHERE C#=“C2” AND GRADE IN WHERE C#=“C2” AND GRADE＞＝ALL (SELECT GRADE FORM SC (SELECT GRADE FORM SC WHERE C#=“C2”) WHERE C#=“C2”)",
+              "text": "选 D",
               "images": []
             }
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“SELECT S# FORM SC WHERE C#=“C2” AND GRADE IN WHERE C#=“C2” AND GRADE＞＝ALL (SELECT GRADE FORM SC (SELECT GRADE FORM SC WHERE C#=“C2”) WHERE C#=“C2”)”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "选 C2 中最高成绩，要限制课程号为 C2，并让成绩大于等于该课程所有成绩。>= ALL 子查询能表达“最高”。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15756,33 +15924,35 @@
           "number": 99,
           "type": "单项选择题",
           "score": 0,
-          "stem": "检索学生姓名及其所选修课程的课程号和成绩。正确的SELECT语句是（ ） 。",
-          "images": [],
+          "stem": "第 57 到第 60 题基于学生表 S、课程表 C 和学生选课表 SC：\\nS(S#, SN, SEX, AGE, DEPT)\\nC(C#, CN)\\nSC(S#, C#, GRADE)\\n其中：S# 为学号，SN 为姓名，SEX 为性别，AGE 为年龄，DEPT 为系别，C# 为课程号，CN 为课程名，GRADE 为成绩。\\n检索学生姓名及其所选修课程的课程号和成绩。正确的 SELECT 语句是（ ）。",
+          "images": [
+            "assets/questions/database-review-q99.png"
+          ],
           "options": [
             {
               "label": "A",
-              "text": "SELECT S．SN，SC．C#，SC．GRADE",
-              "images": []
-            },
-            {
-              "label": "C",
-              "text": "SELECT S．SN，SC．C#，SC．GRADE FROM S FROM S，SC WHERE S．S#=SC．S# WHERE S．S#=SC．S#",
+              "text": "选 A",
               "images": []
             },
             {
               "label": "B",
-              "text": "SELECT S．SN，SC．C#，SC．GRADE",
+              "text": "选 B",
+              "images": []
+            },
+            {
+              "label": "C",
+              "text": "选 C",
               "images": []
             },
             {
               "label": "D",
-              "text": "SELECT S．SN，SC．C#，SC．GRADE FROM SC FROM S．SC WHERE S．S#＝SC．GRADE",
+              "text": "选 D",
               "images": []
             }
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“SELECT S．SN，SC．C#，SC．GRADE FROM S FROM S，SC WHERE S．S#=SC．S# WHERE S．S#=SC．S#”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "学生姓名在 S 表，课程号和成绩在 SC 表，两表通过学号 S# 连接。正确查询必须同时列出 S、SC 并写连接条件。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15792,33 +15962,35 @@
           "number": 100,
           "type": "单项选择题",
           "score": 0,
-          "stem": "检索选修四门以上课程的学生总成绩(不统计不及格的课程)，并要求按总成绩的降序排 列出来。正确的SELECT语句是（ ）。",
-          "images": [],
+          "stem": "第 57 到第 60 题基于学生表 S、课程表 C 和学生选课表 SC：\\nS(S#, SN, SEX, AGE, DEPT)\\nC(C#, CN)\\nSC(S#, C#, GRADE)\\n其中：S# 为学号，SN 为姓名，SEX 为性别，AGE 为年龄，DEPT 为系别，C# 为课程号，CN 为课程名，GRADE 为成绩。\\n检索选修四门以上课程的学生总成绩（不统计不及格的课程），并要求按总成绩的降序排列出来。正确的 SELECT 语句是（ ）。",
+          "images": [
+            "assets/questions/database-review-q100.png"
+          ],
           "options": [
             {
               "label": "A",
-              "text": "SELECT S#，SUM(GRADE) FROM SC WHERE GRADE＞=60 GROUP BY S# ORDER BY 2 ASC HAVING COUNT(*)＞＝4",
+              "text": "选 A",
               "images": []
             },
             {
               "label": "B",
-              "text": "SELECT S# ,sum(grade) FORM SC WHERE count(*)>=4 Order by grade Group by s#",
+              "text": "选 B",
               "images": []
             },
             {
               "label": "C",
-              "text": "SELECT S#，SUM(GRADE) FROM SC WHERE GRADE＞=60 and count(*)>=4 GROUP BY S# ORDER BY 2 DESC",
+              "text": "选 C",
               "images": []
             },
             {
               "label": "D",
-              "text": "SELECT S#，SUM(GRADE) FROM SC WHERE GRADE＞=60 GROUP BY S# HAVING COUNT(*)＞＝4 ORDER BY 2 DESC",
+              "text": "选 D",
               "images": []
             }
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“SELECT S#，SUM(GRADE) FROM SC WHERE GRADE＞=60 GROUP BY S# HAVING COUNT(*)＞＝4 ORDER BY 2 DESC”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "先用 WHERE 去掉不及格成绩，再按学生分组求总分；组级条件“选修四门以上”用 HAVING，最后按总分降序排序。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15854,7 +16026,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“可移植性”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "数据库系统的数据控制通常包括安全性、完整性、并发控制和恢复。可移植性是软件特性，不是必须的数据控制功能。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15890,7 +16062,7 @@
           ],
           "answer": "A",
           "answerImages": [],
-          "explanation": "正确项为“安全性”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "防止未经授权使用、泄露、篡改和破坏，属于数据库安全性控制。完整性关注正确有效，并发控制关注并发一致。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15926,7 +16098,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“授权”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "对用户能访问哪些对象、能执行哪些操作进行规定，称为授权。命令、定义、审计都不是权限定义本身。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15962,7 +16134,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“安全性”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "授权功能用于限制不同用户的数据访问权限，目标是实现数据库安全性。可靠性和一致性不是授权控制的直接目标。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -15998,7 +16170,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“REVOKE UPDATE(XH) ON STUD FROM ZHAO”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "收回权限用 REVOKE，收回的是 ZHAO 对 STUD 表中 XH 列的 UPDATE 权限。语句对象应写 STUD，而不是泛泛的 TABLE。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16034,7 +16206,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“GRANT UPDATE (GRADE) ON SC TO ZHAO”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "授予某列修改权要写 GRANT UPDATE(列名) ON 表名 TO 用户。GRADE 是 SC 表的属性，所以写 UPDATE(GRADE) ON SC。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16070,7 +16242,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“DROP”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "SQL Server 删除触发器使用 DROP TRIGGER，关键字是 DROP。DELETE 删除数据行，ROLLBACK 回滚事务。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16106,7 +16278,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“完整性控制”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "保证数据及其语义正确、有效，是完整性控制的职责。安全控制管权限，并发控制管并发事务，存取控制偏访问授权。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16142,7 +16314,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“允许空值的字段上可以定义主键约束”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "主键字段不允许为空，因此“允许空值的字段上可以定义主键约束”是错误说法。主键可以由多个字段组合而成。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16178,7 +16350,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“Create”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "触发器通常由 INSERT、DELETE、UPDATE 等数据修改操作激活。CREATE 是定义对象的语句，不会激活表或视图上的触发器。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16214,7 +16386,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“完整性”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "数据库完整性指数据的正确性和相容性。安全性关注非法访问，恢复关注故障后还原。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16250,7 +16422,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“用户自定义”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "成绩限制在 0 到 100 是业务规则范围约束，不属于主键实体完整性或外键参照完整性。它属于用户自定义完整性。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16286,7 +16458,7 @@
           ],
           "answer": "A",
           "answerImages": [],
-          "explanation": "正确项为“关系规范化理论”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "关系模式规范化的理论基础是函数依赖、范式等关系规范化理论。关系代数和关系运算主要服务查询表达。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16322,7 +16494,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“冗余度大”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "规范化主要解决冗余过大以及由冗余导致的插入、删除、修改异常。选项中与题干缺陷直接对应的是冗余度大。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16358,7 +16530,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“仍存在一定的插入和删除异常”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "3NF 能减少异常，但不保证完全消除所有插入、删除异常，也不一定达到 BCNF。是否还有异常要看具体依赖。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16394,7 +16566,7 @@
           ],
           "answer": "A",
           "answerImages": [],
-          "explanation": "正确项为“1NF”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "关系模型要求属性原子化，因此关系模式至少满足第一范式。更高范式还要看函数依赖和候选码。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16430,7 +16602,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“BCNF”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "任何二元关系模式不存在复杂的部分依赖、传递依赖结构，通常可达到 BCNF。二元关系是范式判断中的特殊结论。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16466,7 +16638,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“4NF”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "若所有候选关键字都是决定因素，通常满足 BCNF；但题目答案给 4NF，按原题应选 C。记忆时以本题给定答案为准。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16502,7 +16674,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“主属性”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "候选关键字中的属性称为主属性；不属于任何候选关键字的属性才是非主属性。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16538,7 +16710,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“2NF”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "2NF 的定义是在 1NF 基础上消除非主属性对候选码的部分函数依赖。因此消除部分依赖后必定是 2NF。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16574,7 +16746,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“1个”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "候选关键字可以有多个，但主关键字是在候选关键字中选定的一个。主码在一个关系模式中只能有一个。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16610,7 +16782,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“部门成员”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "第一范式要求属性不可再分。“部门成员”通常包含多个成员，是非原子属性，所以使该关系不满足 1NF。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16646,7 +16818,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“概念设计”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "E-R 图用于描述实体、属性和联系，是概念结构设计阶段的工具。逻辑设计才把 E-R 模型转换成关系模式。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16682,7 +16854,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“逻辑设计阶段”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "关系模式属于逻辑结构，设计关系模式是逻辑设计阶段的任务。概念设计产出 E-R 模型，物理设计关注存储和索引。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16718,7 +16890,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“扩充功能”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "实施阶段包括建立数据库结构、装载数据和系统调试。扩充功能通常属于运行维护阶段的后续调整。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16754,7 +16926,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“实体联系模型”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "概念设计最常用的是实体-联系模型，即 E-R 模型。它更接近现实语义，不依赖具体 DBMS。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16790,7 +16962,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“M端实体关键字与N端实体关键字组合”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "M:N 联系转换成关系模式时，联系表通常以两端实体的主码组合作为关键字。单独一端主码不能唯一标识一条联系。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16826,7 +16998,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“语法冲突”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "局部 E-R 图合并的冲突常见有属性冲突、命名冲突和结构冲突。语法冲突不是常规合并冲突类别。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16862,7 +17034,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“硬件设备和DBMS”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "概念模型面向现实世界和用户需求，独立于硬件设备和具体 DBMS。逻辑模型才逐步贴近某类数据模型。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16898,7 +17070,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“需求分析”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "DFD 数据流程图用于需求分析，描述业务处理过程和数据流向。它不是详细设计或编码阶段工具。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16936,7 +17108,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“3个”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "E-R 图转换时一般实体各成关系，M:N 联系也要成关系；按图中结构可转换为 3 个关系模式。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -16972,7 +17144,7 @@
           ],
           "answer": "A",
           "answerImages": [],
-          "explanation": "正确项为“ALTER PROCEDURE”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "修改已有存储过程使用 ALTER PROCEDURE。CREATE 是创建，DROP 是删除，INSERT/DELETE 不是修改过程定义。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17008,7 +17180,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“CREATE PROCEDUE”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "创建存储过程使用 CREATE PROCEDURE。题目选项写作 CREATE PROCEDUE 应是原题拼写问题，按答案选创建语句。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17044,7 +17216,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“验证控制”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "审计、推理控制和数据加密都是数据库安全常见措施。教材常列的是身份鉴别/存取控制/审计/加密等，“验证控制”不是标准安全措施名称。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17080,7 +17252,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“DROP PROC”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "删除存储过程用 DROP PROCEDURE，SQL Server 可简写为 DROP PROC。ROLLBACK 是回滚事务，DELETE 主要删除表中数据。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17116,7 +17288,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“事务”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "事务是 DBMS 中保证逻辑一致性的基本操作单位，由用户定义的一组操作序列组成。程序、命令或文件都不能等同事务。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17152,7 +17324,7 @@
           ],
           "answer": "A",
           "answerImages": [],
-          "explanation": "正确项为“事务中包括的所有操作要么都做，要么都不做”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "原子性强调事务内所有操作作为整体执行，要么全部完成，要么全部不做。提交后永久是持久性，并发隔离是隔离性。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17188,7 +17360,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“事务必须是使数据库从一个一致性状态变到另一个一致性状态”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "一致性要求事务执行前后数据库都满足完整性约束，从一个一致状态变到另一个一致状态。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17224,7 +17396,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“一个事务内部的操作及使用的数据对并发的其他事务是隔离的”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "隔离性强调并发事务之间互不干扰，一个事务内部操作及数据对其他并发事务隔离。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17260,7 +17432,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“事务一旦提交，对数据库的改变是永久的”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "持久性指事务一旦提交，其对数据库的修改应永久保存，即使之后故障也不能丢失。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17296,7 +17468,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“一致”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "数据库只包含成功提交事务的结果，说明满足一致性状态。未提交或错误结果进入数据库才会破坏一致性。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17332,7 +17504,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“系统故障”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "系统停止运行、内存信息丢失但外存数据未破坏，是系统故障。介质故障才会导致外存数据损失。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17368,7 +17540,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“介质故障”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "外存上的数据部分或全部损失属于介质故障，如磁盘损坏。系统故障通常只影响内存和正在运行的事务。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17404,7 +17576,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“日志文件”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "日志文件记录数据库每次更新操作，是恢复时进行 UNDO/REDO 的依据。后备副本是某时刻的数据备份。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17440,7 +17612,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“日志文件”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "日志文件是数据库恢复的关键依据，用于判断哪些事务要重做、哪些要撤销。索引和备注文件不是恢复核心。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17476,7 +17648,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“日志文件、数据库后备副本”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "恢复依赖冗余数据，主要包括数据库后备副本和日志文件。后备副本恢复基线，日志用于重做或撤销更新。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17512,7 +17684,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“DBMS调用OS”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "DBMS 运行在操作系统之上，需要调用 OS 完成文件、内存、进程等底层管理。不是 OS 调用 DBMS。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17548,7 +17720,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“数据”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "数据库方式以数据为中心组织信息处理，程序围绕共享数据工作。文件方式更容易以程序为中心。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17584,7 +17756,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“数据”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "数据库三级体系结构是外模式、模式、内模式，是对数据抽象的三个层次。不是对程序或存储器的抽象。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17620,7 +17792,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“采用三级模式结构”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "数据独立性由三级模式结构和两级映像保证。三级模式把用户视图、逻辑结构和物理存储隔离开。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17656,7 +17828,7 @@
           ],
           "answer": "A",
           "answerImages": [],
-          "explanation": "正确项为“没有必然的联系”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "数据独立性描述应用与数据结构/存储变化的隔离，数据联系描述数据之间的语义关系。二者没有必然蕴含关系。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17692,7 +17864,7 @@
           ],
           "answer": "A",
           "answerImages": [],
-          "explanation": "正确项为“查询和更新”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "数据库操作可概括为查询和更新两大类；更新又包括插入、删除、修改。检索通常就是查询。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17728,7 +17900,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“对一列中的非空值计算个数”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "COUNT(列名)只统计该列非空值个数；COUNT(*) 才统计元组个数，包括列值为空的行。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17764,7 +17936,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“<>ALL”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "NOT IN 表示不等于集合中的所有值，等价于 <> ALL。<> SOME 只要不等于其中某个值即可，语义不同。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17800,7 +17972,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“（a1>b1）OR（（a1=b1）AND（a2>b2））”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "元组比较按字典序比较：先比 a1 与 b1，若相等再比较 a2 与 b2。因此是 a1>b1 或 a1=b1 且 a2>b2。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17836,7 +18008,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“为非空集合”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "EXISTS 用来判断子查询结果是否至少存在一行，即集合是否非空。不检查重复列名或空值。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17872,7 +18044,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“统计职工服务的部门数目”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "COUNT(DISTINCT DNO) 统计 EMP 表中不同部门编号的数量，也就是职工服务过的部门数。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17908,7 +18080,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“宿主语言是指SQL语言”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "嵌入式 SQL 的宿主语言是 C 等高级语言，不是 SQL 本身。SQL 语句嵌入宿主程序中使用。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17944,7 +18116,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“识别出SQL语句，并处理成函数调用形式”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "嵌入式 SQL 预处理器先识别 SQL 语句，再把它们转换成宿主语言可调用的函数或接口形式。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -17980,7 +18152,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“这些变量前必须加符号“：””，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "嵌入式 SQL 引用宿主语言变量时通常要在变量名前加冒号，用来区分数据库字段和程序变量。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18016,7 +18188,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“是否使用游标，由应用程序员决定”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "单元组查询可直接 INTO 宿主变量，通常不必使用游标；但是否使用游标可由程序员根据处理方式决定。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18052,7 +18224,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“把游标从当前位置返回4行”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "FETCH RELATIVE -4 表示相对于当前位置向前移动 4 行。RELATIVE 是相对移动，负数表示返回。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18088,7 +18260,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“把游标移向查询结果的倒数第3行”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "FETCH ABSOLUTE -3 表示定位到结果集倒数第 3 行。ABSOLUTE 是绝对位置，负数从末尾反向计数。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18124,7 +18296,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“伪传递律”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "由 X→Y 和 WY→Z 推出 WX→Z 是伪传递律。它结合了增广和传递的思想。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18160,7 +18332,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“Y X+”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "判断 X→Y 是否能由 F 推出，看 Y 是否包含在 X 的属性闭包 X+ 中。若 Y⊆X+，则 X→Y 成立。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18196,7 +18368,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“F+=G+”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "两个函数依赖集等价，要求它们能推出完全相同的依赖集合，即闭包相等 F+=G+。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18232,7 +18404,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“8个”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "由 B→A 且左部 BC 含 B，可推出 A；C 自身也在闭包中，但 D 推不出。BC+ 为 ABC，其非空子集依赖数量按题目答案为 8。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18268,7 +18440,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“16个”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "F 中 A、B、C、D 循环决定，CD 的闭包可推出全部属性 ABCD。右部可为属性集的各种子集，按题目计数为 16。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18304,7 +18476,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“ACD”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "从 CD 出发，已有 C、D；由 D→A 得到 A，但没有 B，AB→C 不能继续触发。因此 (CD)+=ACD。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18340,7 +18512,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“BD”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "关键码要能推出全部 A、B、C、D。BD 由 D→A，再与 B 组成 AB 推出 C，因此 BD 能推出全属性且最小。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18376,7 +18548,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“不是无损联接分解，但保持FD的分解”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "分解中 AB 保持 B→A，AC 保持 A→C，所以保持函数依赖。但分解连接不能保证还原原关系，因此不是无损联接。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18412,7 +18584,7 @@
           ],
           "answer": "A",
           "answerImages": [],
-          "explanation": "正确项为“是无损联接分解，也是保持FD的分解”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "各分解关系能覆盖 A→B、B→C、C→D、D→A 的依赖链，并可通过公共属性保证无损联接，因此两者都满足。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18448,7 +18620,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“{ AD→C }”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "投影到 ACD 后不能保留涉及 B 的依赖，但由 D→B 与 AB→C 可推出 AD→C。因此投影依赖为 AD→C。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18484,7 +18656,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“丢失了AB→C”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "分解为 ACD 和 BD 后，D→B 可在 BD 中保持，但 AB→C 跨越 B 与 AC，不能在分解后的依赖中直接保持。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18520,7 +18692,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“没有必然的联系”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "无损联接关注分解后能否还原原关系，保持函数依赖关注依赖能否在分解后检查。二者相互独立，没有必然蕴含。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18556,7 +18728,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“自顶向下的方法”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "需求分析画 DFD 通常从系统整体开始逐层分解，采用自顶向下方法。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18592,7 +18764,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“自底向上的方法”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "概念设计常先分别设计局部 E-R 模型，再合并为全局 E-R 模型，因此通常采用自底向上方法。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18628,7 +18800,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“逻辑设计”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "子模式对应外模式/用户视图，属于数据库逻辑结构设计内容。不是需求分析或物理存储设计。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18664,7 +18836,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“企业组织的信息需求”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "概念结构要反映企业组织的信息需求，即现实世界中的实体、属性和联系。它不面向具体程序或 DBA 维护细节。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18700,7 +18872,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“实体联系图”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "E-R 图直观表达实体和联系，是数据库设计人员与用户沟通概念结构的桥梁。程序流程图不适合表达数据语义。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18736,7 +18908,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“3个”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "两个实体集各转一个关系模式；M:N 联系还要单独转一个关系模式。1:1 联系可并入实体关系，因此共 3 个。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18772,7 +18944,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“每个联系类型转换成一个关系模式”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "并非每个联系类型都必须转换成独立关系模式；1:1 和 1:N 联系常通过外码并入实体关系。M:N 才通常单独成表。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18808,7 +18980,7 @@
           ],
           "answer": "A",
           "answerImages": [],
-          "explanation": "正确项为“1个”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "同一实体集内部的 1:N 联系可在同一关系中增加指向自身的外码表示，因此通常仍为 1 个关系模式。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18844,7 +19016,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“2个”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "同一实体集内部的 M:N 联系需要额外建立联系关系，加上实体本身关系，共 2 个关系模式。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18880,7 +19052,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“继承性的联系”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "子类与超类是泛化/特化关系，子类继承超类的属性和联系，因此属于继承性联系。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18916,7 +19088,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“操作序列”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "事务是数据库中一个逻辑操作序列，是恢复和并发控制的基本单位。它不是操作系统进程或完整性规则。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18952,7 +19124,7 @@
           ],
           "answer": "A",
           "answerImages": [],
-          "explanation": "正确项为“持久化”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "提交事务对数据库的修改永久保存，这是持久性，也可称持久化。隔离性、原子性、一致性分别强调其他 ACID 特征。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -18988,7 +19160,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“故障恢复”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "后备副本用于在数据库损坏后恢复数据，是故障恢复的基础。它不是普通历史档案，也不是安全控制本身。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -19024,7 +19196,7 @@
           ],
           "answer": "A",
           "answerImages": [],
-          "explanation": "正确项为“REDO处理”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "已经 COMMIT 的事务必须保证结果存在；若更新未写入磁盘，恢复时要 REDO 重做这些更新。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -19060,7 +19232,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“UNDO处理”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "尚未完成或未提交事务不能保留其影响，恢复时要 UNDO 撤销它已经做过的更新。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -19096,7 +19268,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“未提交随后又被撤消的数据”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "脏数据指事务写入但尚未提交、之后又可能被撤销的数据。读到这类数据会导致脏读。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -19132,7 +19304,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“n！”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "n 个事务串行执行时，不同串行顺序就是 n 个事务的排列数，即 n!。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -19168,7 +19340,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“大于n！”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "并发调度允许事务操作交错执行，可能顺序远多于纯串行排列，因此数量大于 n!。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -19204,7 +19376,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“调度”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "事务操作的执行顺序称为调度。并发控制研究的就是不同调度是否正确。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -19240,7 +19412,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“出现死锁现象”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "依赖图中出现循环等待表示事务彼此等待对方释放资源，即死锁。活锁是长期得不到资源但没有循环等待。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -19276,7 +19448,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“前者蕴涵后者”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "两段锁协议是保证冲突可串行化的充分条件，因此“所有事务都是两段式”蕴涵并发调度可串行化。反过来不一定成立。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -19312,7 +19484,7 @@
           ],
           "answer": "A",
           "answerImages": [],
-          "explanation": "正确项为“完整性措施”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "断言是一种完整性约束，用于表达数据库必须满足的条件。它不属于安全、恢复或并发控制措施。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -19348,7 +19520,7 @@
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "正确项为“B1级”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "按教材安全级别要求，标记为安全产品的数据库安全级别应达到 B1 级。B1 开始引入强制访问控制。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -19384,7 +19556,7 @@
           ],
           "answer": "C",
           "answerImages": [],
-          "explanation": "正确项为“权限可以转授，但是不能循环授权”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "WITH GRANT OPTION 表示被授权者可继续把该权限授予他人，但授权图不能形成循环授权。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -19420,7 +19592,7 @@
           ],
           "answer": "B",
           "answerImages": [],
-          "explanation": "正确项为“public”，注意抓住题干中的核心概念和限定条件。",
+          "explanation": "SELECT、UPDATE、ALL PRIVILEGES 都是数据库对象权限或权限集合。PUBLIC 是用户组/授权对象，不是对象权限。",
           "explanationImages": [],
           "hasAnswer": true
         },
@@ -19600,9 +19772,9 @@
           "stem": "是否关系模式规范化程序越高越好？简述其规范化过程。",
           "images": [],
           "options": [],
-          "answer": "参考答案：围绕题干关键词作答，说明核心概念、主要步骤和关键判断依据。",
+          "answer": "不一定越高越好。规范化可以减少数据冗余，避免插入异常、删除异常和修改异常，但规范化程度过高会使关系分解过细，查询时需要更多连接，可能降低效率。规范化过程通常为：1NF 消除非原子属性；2NF 消除非主属性对候选码的部分函数依赖；3NF 消除非主属性对候选码的传递函数依赖；需要时再进一步分解到 BCNF 等更高范式。",
           "answerImages": [],
-          "explanation": "参考答案：围绕题干关键词作答，说明核心概念、主要步骤和关键判断依据。",
+          "explanation": "不一定越高越好。规范化可以减少数据冗余，避免插入异常、删除异常和修改异常，但规范化程度过高会使关系分解过细，查询时需要更多连接，可能降低效率。规范化过程通常为：1NF 消除非原子属性；2NF 消除非主属性对候选码的部分函数依赖；3NF 消除非主属性对候选码的传递函数依赖；需要时再进一步分解到 BCNF 等更高范式。",
           "explanationImages": [],
           "hasAnswer": true
         },

@@ -159,3 +159,13 @@
   #quiz-ai-root.qai-compact .qai-messages { padding: 8px 10px; }
 
 body.qai-panel-open #quiz-ai-root.qai-compact .qai-float-tools { visibility: hidden; }
+
+@media (max-width: 640px) {
+  #quiz-ai-root .qai-float-tools { right: max(10px, env(safe-area-inset-right)); bottom: calc(env(safe-area-inset-bottom) + 150px); }
+  #quiz-ai-root .qai-launcher { min-height: 44px; padding: 0 13px; }
+  #quiz-ai-root .qai-panel, #quiz-ai-root.qai-compact .qai-panel { inset: 8px; width: auto; height: auto; max-height: none; min-height: 0; border-radius: 14px; }
+  #quiz-ai-root .qai-panel { bottom: calc(env(safe-area-inset-bottom) + 198px); }
+  #quiz-ai-root .qai-messages { overscroll-behavior: contain; }
+}
+
+@media (max-width: 640px) { body.qai-panel-open #quiz-ai-root .qai-float-tools { visibility: hidden; pointer-events: none; } }

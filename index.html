@@ -1,12 +1,12 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>计算机网络刷题系统</title>
+  <title>多课程刷题系统</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="styles.css?v=20261219-notes2" />
-  <link rel="stylesheet" href="assistant.css?v=20261220-ai8" />
+  <link rel="stylesheet" href="styles.css?v=20261220-ux4" />
+  <link rel="stylesheet" href="assistant.css?v=20261220-ai15" />
 </head>
 <body class="auth-locked">
   <section id="authGate" class="auth-gate" aria-label="访问验证">
@@ -14,11 +14,11 @@
       <div class="auth-intro">
         <div class="brand-mark">CN</div>
         <span>Private Question Bank</span>
-        <h1>计算机网络刷题系统</h1>
+        <h1>多课程刷题系统</h1>
         <p>题库、错题、收藏和考试记录仅在验证后显示。</p>
         <div class="auth-metrics">
-          <div><strong>8</strong><em>题库</em></div>
-          <div><strong>本机</strong><em>记录保存</em></div>
+          <div><strong id="authBankCount">—</strong><em>题库</em></div>
+          <div><strong id="authQuestionCount">—</strong><em>道题</em></div>
           <div><strong>私有</strong><em>访问入口</em></div>
         </div>
       </div>
@@ -41,11 +41,11 @@
   </section>
 
   <main class="app" aria-hidden="true">
-    <aside class="sidebar">
+    <aside id="appSidebar" class="sidebar" aria-label="课程与学习记录">
       <div class="brand">
         <div class="brand-mark">CN</div>
         <div>
-          <h1>计算机网络刷题</h1>
+          <h1>多课程刷题</h1>
           <p id="bankSummary">正在加载题库...</p>
         </div>
       </div>
@@ -55,6 +55,13 @@
           <h2>题库</h2>
           <span id="selectedCount">0 个已选</span>
         </div>
+        <label class="filter-field" for="questionSearch"><span>搜索题目</span><input id="questionSearch" type="search" placeholder="题干、课程或题号" /></label>
+        <div class="filter-row">
+          <label for="typeFilter">题型</label><select id="typeFilter"><option value="all">全部题型</option></select>
+          <label class="check-filter"><input id="onlyUnanswered" type="checkbox" />只看未作答</label>
+          <button id="clearFilters" class="mini-btn" type="button">清除筛选</button>
+        </div>
+        <div id="filterSummary" class="filter-summary" aria-live="polite"></div>
         <div id="bankList" class="bank-list"></div>
       </section>
 
@@ -85,21 +92,30 @@
         <div id="recordList" class="record-list"></div>
       </section>
 
-      <button id="clearProgress" class="ghost danger">清空本机记录</button>
+      <section class="panel local-tools">
+        <div class="panel-title"><h2>本机记录</h2></div>
+        <button id="exportProgress" class="soft" type="button">导出学习记录</button>
+        <label class="import-label" for="importProgressFile">导入学习记录</label>
+        <input id="importProgressFile" type="file" accept="application/json,.json" hidden />
+        <label class="check-filter"><input id="singleImmediatePref" type="checkbox" checked />单选后立即判分</label>
+        <button id="undoRecordBtn" class="soft" type="button" hidden>撤销删除</button>
+        <button id="clearProgress" class="ghost danger">清空本机记录</button>
+      </section>
     </aside>
 
     <section class="workspace">
       <header class="topbar">
         <div class="top-actions">
+          <button id="mobileMenuBtn" class="soft mobile-menu-btn" type="button" aria-controls="appSidebar" aria-expanded="false">课程与记录</button>
           <div class="mode-tabs" role="tablist" aria-label="练习模式">
-            <button class="tab active" data-mode="practice">练习</button>
-            <button class="tab" data-mode="memorize">背题</button>
-            <button class="tab" data-mode="exam">考试</button>
+            <button class="tab active" role="tab" aria-selected="true" data-mode="practice">练习</button>
+            <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-mode="memorize">背题</button>
+            <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-mode="exam">考试</button>
           </div>
           <label class="exam-size-control">
             <span>考试题数</span>
             <div class="exam-size-row">
-              <input id="examSizeInput" type="number" min="0" step="1" placeholder="全部" />
+              <input id="examSizeInput" type="number" min="1" step="1" inputmode="numeric" placeholder="全部题数" />
               <button id="applyExamSizeBtn" class="soft" type="button">确定</button>
             </div>
           </label>
@@ -109,10 +125,11 @@
         <div class="stats">
           <span id="progressText">0 / 0</span>
           <span id="scoreText">错题 0 · 收藏 0</span>
-          <span class="version-badge">版本 20261219-notes2</span>
+          <span id="appStatus" class="app-status" role="status" aria-live="polite"></span><span class="version-badge">版本 20261220-ux10</span>
         </div>
       </header>
 
+      <section id="examSetup" class="exam-setup hidden" aria-labelledby="examSetupTitle"></section>
       <section class="question-shell">
         <div class="question-layout">
           <div class="question-main">
@@ -124,6 +141,7 @@
               <button id="favoriteBtn" class="icon-btn" title="收藏题目" aria-label="收藏题目">☆</button>
             </div>
 
+            <div id="questionNotice" class="question-notice hidden"></div>
             <div id="options" class="options"></div>
 
             <div id="fillWrap" class="fill-wrap hidden">
@@ -135,6 +153,7 @@
             <div id="listView" class="list-view hidden"></div>
           </div>
 
+          <button id="questionCardToggle" class="question-card-toggle" type="button" aria-controls="questionCard" aria-expanded="false">展开题卡</button>
           <aside id="questionCard" class="question-card hidden"></aside>
         </div>
 
@@ -149,11 +168,12 @@
       <section id="examResult" class="result hidden"></section>
     </section>
   </main>
+  <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="关闭课程与记录面板" hidden></button>
 
-  <script src="data/question-banks.js?v=20261219-notes2"></script>
-  <script src="data/database-sql-layout-fix.js?v=20261219-notes2"></script>
-  <script src="assistant.js?v=20261220-ai8"></script>
-  <script src="app.js?v=20261219-notes2"></script>
+  <script src="data/question-banks.js?v=20261220-ux1"></script>
+  <script src="data/database-sql-layout-fix.js?v=20261220-ux1"></script>
+  <script src="assistant.js?v=20261220-ai14"></script>
+  <script type="module" src="app.js?v=20261220-ux10"></script>
 </body>
 </html>
 

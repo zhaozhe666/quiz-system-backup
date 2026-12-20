@@ -362,7 +362,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "{VN，VT，P，S}/{非终结符集合，终结符集合，规则集，开始符}",
+        "{VN，VT，P，S}",
+        "非终结符集合，终结符集合，规则集，开始符"
+      ],
+      "gradingNote": "原答案“符号表示/中文释义”视为同一四元组的两种完整写法；斜杠仍是答案文本的一部分。"
     },
     {
       "id": "编译原理客观题-23",
@@ -480,7 +486,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "aa*bb/a+bb",
+        "aa*bb",
+        "a+bb"
+      ],
+      "gradingNote": "原答案列出两种等价正规式；按完整表达式匹配，不能按斜杠切分任意答案。"
     },
     {
       "id": "编译原理客观题-30",
@@ -608,7 +620,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "闭包/Kleene 闭包",
+        "闭包",
+        "Kleene 闭包"
+      ],
+      "gradingNote": "原答案“闭包/Kleene 闭包”明确列出术语同义写法。"
     },
     {
       "id": "编译原理客观题-38",
@@ -656,7 +674,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "{1，2，3，4，(，)}；{S，X，Y}；2型文法/上下文无关文法",
+        "{1，2，3，4，(，)}；{S，X，Y}；2型文法",
+        "{1，2，3，4，(，)}；{S，X，Y}；上下文无关文法"
+      ],
+      "gradingNote": "仅最后一项“2型文法/上下文无关文法”为类型同义词；保留前两组符号集合。"
     },
     {
       "id": "编译原理客观题-41",
@@ -672,7 +696,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "{(，)，a，b，c，d}；{E，A，B}；2型文法/上下文无关文法",
+        "{(，)，a，b，c，d}；{E，A，B}；2型文法",
+        "{(，)，a，b，c，d}；{E，A，B}；上下文无关文法"
+      ],
+      "gradingNote": "仅最后一项“2型文法/上下文无关文法”为类型同义词；保留前两组符号集合。"
     },
     {
       "id": "编译原理客观题-42",
@@ -688,7 +718,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "{0，1，2}；{E，A，B}；3型文法/正规文法",
+        "{0，1，2}；{E，A，B}；3型文法",
+        "{0，1，2}；{E，A，B}；正规文法"
+      ],
+      "gradingNote": "仅最后一项“3型文法/正规文法”为类型同义词；保留前两组符号集合。"
     },
     {
       "id": "编译原理客观题-43",
@@ -704,7 +740,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "{0，1，a，(，)，[，]}；{S，X，Y}；2型文法/上下文无关文法",
+        "{0，1，a，(，)，[，]}；{S，X，Y}；2型文法",
+        "{0，1，a，(，)，[，]}；{S，X，Y}；上下文无关文法"
+      ],
+      "gradingNote": "仅最后一项“2型文法/上下文无关文法”为类型同义词；保留前两组符号集合。"
     },
     {
       "id": "编译原理客观题-44",
@@ -720,7 +762,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "{a，b，c}；{E，A，B}；3型文法/正规文法",
+        "{a，b，c}；{E，A，B}；3型文法",
+        "{a，b，c}；{E，A，B}；正规文法"
+      ],
+      "gradingNote": "仅最后一项“3型文法/正规文法”为类型同义词；保留前两组符号集合。"
     },
     {
       "id": "编译原理客观题-45",
@@ -736,7 +784,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "{+，*，(，)，a}；{E，T，F}；2型文法/上下文无关文法",
+        "{+，*，(，)，a}；{E，T，F}；2型文法",
+        "{+，*，(，)，a}；{E，T，F}；上下文无关文法"
+      ],
+      "gradingNote": "仅最后一项“2型文法/上下文无关文法”为类型同义词；保留前两组符号集合。"
     },
     {
       "id": "编译原理客观题-46",
@@ -752,7 +806,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "{(，)，a，b，c，d}；{E，A，B}；2型文法/上下文无关文法",
+        "{(，)，a，b，c，d}；{E，A，B}；2型文法",
+        "{(，)，a，b，c，d}；{E，A，B}；上下文无关文法"
+      ],
+      "gradingNote": "仅最后一项“2型文法/上下文无关文法”为类型同义词；保留前两组符号集合。"
     },
     {
       "id": "编译原理客观题-47",
@@ -768,7 +828,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "{0，1，2，3，4，(，)}；{S，A，B}；1型文法/上下文有关文法",
+        "{0，1，2，3，4，(，)}；{S，A，B}；1型文法",
+        "{0，1，2，3，4，(，)}；{S，A，B}；上下文有关文法"
+      ],
+      "gradingNote": "仅最后一项“1型文法/上下文有关文法”为类型同义词；保留前两组符号集合。"
     },
     {
       "id": "编译原理客观题-48",
@@ -784,7 +850,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "{1，3，a，b，(，)}；{S，A，B}；1型文法/上下文有关文法",
+        "{1，3，a，b，(，)}；{S，A，B}；1型文法",
+        "{1，3，a，b，(，)}；{S，A，B}；上下文有关文法"
+      ],
+      "gradingNote": "仅最后一项“1型文法/上下文有关文法”为类型同义词；保留前两组符号集合。"
     },
     {
       "id": "编译原理客观题-49",
@@ -880,7 +952,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "属性文法/属性翻译文法；语义",
+        "属性文法；语义",
+        "属性翻译文法；语义"
+      ],
+      "gradingNote": "原答案第一项列出“属性文法/属性翻译文法”两种术语，第二项“语义”保留。"
     },
     {
       "id": "编译原理客观题-55",
@@ -1120,7 +1198,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "散列搜索/哈希搜索",
+        "散列搜索",
+        "哈希搜索"
+      ],
+      "gradingNote": "原答案直接以斜杠列出中文同义术语。"
     },
     {
       "id": "编译原理客观题-70",
@@ -1136,7 +1220,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "线性表；散列法/哈希法",
+        "线性表；散列法",
+        "线性表；哈希法"
+      ],
+      "gradingNote": "第一项“线性表”必需；第二项“散列法/哈希法”为同义术语。"
     },
     {
       "id": "编译原理客观题-71",
@@ -1168,7 +1258,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "静态；栈式/栈",
+        "静态；栈式",
+        "静态；栈"
+      ],
+      "gradingNote": "第一项“静态”必需；第二项“栈式/栈”为同义术语。"
     },
     {
       "id": "编译原理客观题-73",
@@ -1248,7 +1344,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "活动记录/栈帧",
+        "活动记录",
+        "栈帧"
+      ],
+      "gradingNote": "原答案直接列出活动记录与栈帧两个同义术语。"
     },
     {
       "id": "编译原理客观题-78",
@@ -1264,7 +1366,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "操作系统；链表/空闲链表",
+        "操作系统；链表",
+        "操作系统；空闲链表"
+      ],
+      "gradingNote": "第一项“操作系统”必需；第二项“链表/空闲链表”按原答案列为可接受写法。"
     },
     {
       "id": "编译原理客观题-79",
@@ -1280,7 +1388,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "后进先出/栈",
+        "后进先出",
+        "栈"
+      ],
+      "gradingNote": "原答案直接列出后进先出与栈的术语写法。"
     },
     {
       "id": "编译原理客观题-80",
@@ -1328,7 +1442,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "堆栈/栈",
+        "堆栈",
+        "栈"
+      ],
+      "gradingNote": "原答案直接列出堆栈与栈两个同义术语。"
     },
     {
       "id": "编译原理客观题-83",
@@ -1344,7 +1464,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "栈/活动记录",
+        "栈",
+        "活动记录"
+      ],
+      "gradingNote": "原答案直接列出栈与活动记录两个可接受术语。"
     },
     {
       "id": "编译原理客观题-84",
@@ -1360,7 +1486,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "寄存器/栈",
+        "寄存器",
+        "栈"
+      ],
+      "gradingNote": "按原题答案中明确列出的两种可接受存储位置处理，不扩展其他答案。"
     },
     {
       "id": "编译原理客观题-85",
@@ -1424,7 +1556,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "汇编/翻译",
+        "汇编",
+        "翻译"
+      ],
+      "gradingNote": "原答案以斜杠明确列出两种术语写法。"
     },
     {
       "id": "编译原理客观题-89",
@@ -1488,7 +1626,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "bison/yacc",
+        "bison",
+        "yacc"
+      ],
+      "gradingNote": "原答案直接列出 Bison/Yacc 两种工具名。"
     },
     {
       "id": "编译原理客观题-93",
@@ -1504,7 +1648,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "0-9/[0-9]",
+        "0-9",
+        "[0-9]"
+      ],
+      "gradingNote": "原答案列出同一数字字符集合的两种正规式写法；正规式按原样匹配。"
     },
     {
       "id": "编译原理客观题-94",
@@ -1536,7 +1686,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "单词；bison(或 yacc)",
+        "单词；bison",
+        "单词；yacc"
+      ],
+      "gradingNote": "第一项“单词”必需；括号中的 Bison/Yacc 是同一工具的两种名称。"
     },
     {
       "id": "编译原理客观题-96",
@@ -1552,7 +1708,13 @@
       "answerImages": [],
       "explanation": "",
       "explanationImages": [],
-      "hasAnswer": true
+      "hasAnswer": true,
+      "acceptedAnswers": [
+        "0-9/[0-9]",
+        "0-9",
+        "[0-9]"
+      ],
+      "gradingNote": "原答案列出同一数字字符集合的两种正规式写法；正规式按原样匹配。"
     },
     {
       "id": "编译原理客观题-97",

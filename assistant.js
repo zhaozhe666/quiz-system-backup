@@ -73,6 +73,12 @@
     ui.launcher.classList.toggle("is-active", state.open);
     ui.settings.hidden = true;
     if (state.open) { fitMovableUi(); ui.panel.focus({ preventScroll: true }); refreshServerState(); startContextWatcher(); }
+    else {
+      stopContextWatcher();
+      const fallback = document.querySelector(".tab.active[data-mode]") || document.querySelector("#mobileMenuBtn");
+      const focusTarget = !ui.launcher.hidden && !ui.launcher.disabled ? ui.launcher : fallback;
+      focusTarget?.focus({ preventScroll: true });
+    }
     render();
   }
   function buildUi() {
@@ -153,8 +159,9 @@
 
   function placeMovable(element, x, y, viewport = movableViewport()) {
     const rect = element.getBoundingClientRect();
+    const reserveBottom = element.classList?.contains("qai-float-tools") && viewport.width <= 640 ? 150 : 8;
     const left = Math.max(viewport.left + 8, Math.min(x, viewport.left + viewport.width - rect.width - 8));
-    const top = Math.max(viewport.top + 8, Math.min(y, viewport.top + viewport.height - rect.height - 8));
+    const top = Math.max(viewport.top + 8, Math.min(y, viewport.top + viewport.height - rect.height - reserveBottom));
     Object.assign(element.style, { left: left + "px", top: top + "px", right: "auto", bottom: "auto" });
   }
 
@@ -166,6 +173,10 @@
     ui.root.classList.toggle("qai-compact", viewport.height <= 540);
     for (const [name, element] of [["launcher", ui.tools], ["panel", ui.panel]]) {
       if (element.hidden) continue;
+      if (name === "panel" && viewport.width <= 640) {
+        Object.assign(element.style, { left: viewport.left + 8 + "px", top: viewport.top + 8 + "px", right: "8px", bottom: "8px", width: "auto", height: "auto" });
+        continue;
+      }
       const position = savedPositions[name];
       if (position) {
         const rect = element.getBoundingClientRect();
@@ -175,7 +186,9 @@
       } else {
         Object.assign(element.style, { left: "", top: "", right: "", bottom: "" });
         const rect = element.getBoundingClientRect();
-        placeMovable(element, rect.left, rect.top, viewport);
+        const mobileLauncher = name === "launcher" && viewport.width <= 640;
+        const top = mobileLauncher ? viewport.top + viewport.height - rect.height - 150 : rect.top;
+        placeMovable(element, rect.left, top, viewport);
       }
     }
     const tools = ui.tools.getBoundingClientRect();
@@ -293,6 +306,7 @@
     // app.js emits confirmed=true only after the submit API has acknowledged the result.
     state.exam.confirmed = detail.confirmed === true && state.exam.status === "confirmed" && Boolean(state.exam.examId);
     if (["pending", "inProgress", "unknown"].includes(state.exam.status)) { state.examUnresolved = true; if (state.exam.examId) state.activeExamId = state.exam.examId; }
+    if (state.exam.status === "ended" && detail.active === false) { state.activeExamId = null; state.examUnresolved = false; state.exam.confirmed = false; }
     if (state.exam.confirmed && (!state.activeExamId || state.activeExamId === state.exam.examId)) { state.activeExamId = null; state.examUnresolved = false; }
     // A normal-mode event does not prove that a server-side exam was submitted.
     render();

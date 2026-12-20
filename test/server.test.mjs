@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import os from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs/promises';
+import { DatabaseSync } from 'node:sqlite';
 import { startServer } from '../server.mjs';
 
 let app, tempDir, origin, providerCalls = 0, failNext = false, holdNext = false, streamNext = false, lastProviderPayload = null, lastProviderUrl = null;
@@ -276,3 +277,84 @@ test('first message creates the first session once, then refresh restores it', a
   assert.equal(reopened.activeSessionId, result.sessionId); assert.equal(reopened.sessions.length, 1);
 });
 
+
+
+test('server exam scoring preserves B/S and regex symbols, uses curated synonyms, and excludes subjective questions', async () => {
+  const owner = await bootstrap();
+  const ids = [
+    'javaweb-第二章-Web应用构建和部署基础-11',
+    '编译原理客观题-25',
+    '编译原理客观题-69',
+    '数据库系统复习题-202',
+    '第五章理论习题题库-11',
+  ];
+  const key = 'grading-regression-start-0001';
+  const started = await request(owner.cookies, 'POST', '/exams/start', { questionIds: ids, idempotencyKey: key }, { 'Idempotency-Key': key });
+  assert.equal(started.status, 201);
+  const exam = (await json(started)).exam;
+  const submitted = await request(owner.cookies, 'POST', `/exams/${exam.id}/submit`, { answers: {
+    [ids[0]]: 'B/S', [ids[1]]: '(a|b)*ab', [ids[2]]: '哈希搜索', [ids[3]]: 'some written answer', [ids[4]]: ['D', 'C', 'A', 'A'],
+  } });
+  assert.equal(submitted.status, 200);
+  const result = (await json(submitted)).exam.result;
+  assert.equal(result.review.find((item) => item.questionId === ids[0]).correct, true);
+  assert.equal(result.review.find((item) => item.questionId === ids[1]).correct, true);
+  assert.equal(result.review.find((item) => item.questionId === ids[2]).correct, true);
+  const subjective = result.review.find((item) => item.questionId === ids[3]);
+  assert.equal(subjective.gradable, false);
+  assert.equal(subjective.correct, null);
+  assert.equal(result.review.find((item) => item.questionId === ids[4]).correct, true);
+  assert.equal(result.gradableCount, 4);
+  assert.equal(result.correctCount, 4);
+  const wrongKey = 'grading-regression-start-0002';
+  const wrongStart = await request(owner.cookies, 'POST', '/exams/start', { questionIds: [ids[0]], idempotencyKey: wrongKey }, { 'Idempotency-Key': wrongKey });
+  const wrongExam = (await json(wrongStart)).exam;
+  const wrongSubmit = await request(owner.cookies, 'POST', `/exams/${wrongExam.id}/submit`, { answers: { [ids[0]]: 'B' } });
+  assert.equal((await json(wrongSubmit)).exam.result.correctCount, 0);
+});
+
+test('an active exam can be explicitly ended and a new paper can then start', async () => {
+  const owner = await bootstrap();
+  const key = 'exam-end-start-0001';
+  const started = await request(owner.cookies, 'POST', '/exams/start', { questionIds: ['javaweb-第一章-网页开发基础-1'], idempotencyKey: key }, { 'Idempotency-Key': key });
+  const exam = (await json(started)).exam;
+  const endedResponse = await request(owner.cookies, 'POST', `/exams/${exam.id}/end`, {});
+  assert.equal(endedResponse.status, 200);
+  assert.equal((await json(endedResponse)).exam.status, 'abandoned');
+  const boot = await request(owner.cookies, 'GET', '/bootstrap');
+  assert.equal((await json(boot)).activeExamId, null);
+  const nextKey = 'exam-end-start-0002';
+  const next = await request(owner.cookies, 'POST', '/exams/start', { questionIds: ['javaweb-第一章-网页开发基础-2'], idempotencyKey: nextKey }, { 'Idempotency-Key': nextKey });
+  assert.equal(next.status, 201);
+});
+
+
+test('legacy SQLite exam schema migrates in place to support explicit ending', async () => {
+  const legacyDir = await fs.mkdtemp(path.join(os.tmpdir(), 'quiz-legacy-exam-'));
+  const dbPath = path.join(legacyDir, 'ai-assistant.sqlite');
+  const legacy = new DatabaseSync(dbPath);
+  legacy.exec(`
+    CREATE TABLE visitors (id TEXT PRIMARY KEY, credential_hash TEXT NOT NULL UNIQUE, active_session_id TEXT, active_exam_id TEXT, created_at TEXT NOT NULL, last_seen_at TEXT NOT NULL);
+    CREATE TABLE exam_attempts (
+      seq INTEGER PRIMARY KEY AUTOINCREMENT, public_id TEXT NOT NULL UNIQUE, visitor_id TEXT NOT NULL REFERENCES visitors(id),
+      status TEXT NOT NULL CHECK(status IN ('in_progress','submitted')), idempotency_key TEXT NOT NULL, request_hash TEXT NOT NULL,
+      questions_json TEXT NOT NULL, answers_json TEXT NOT NULL DEFAULT '{}', result_json TEXT, created_at TEXT NOT NULL, submitted_at TEXT,
+      UNIQUE(visitor_id,idempotency_key)
+    );
+    CREATE UNIQUE INDEX idx_one_active_exam_per_visitor ON exam_attempts(visitor_id) WHERE status='in_progress';
+  `);
+  legacy.close();
+  let service;
+  try {
+    service = await startServer({ port: 0, host: '127.0.0.1', dataDir: legacyDir, aiMode: 'mock' });
+    const migrated = new DatabaseSync(dbPath);
+    const columns = migrated.prepare('PRAGMA table_info(exam_attempts)').all().map((row) => row.name);
+    const indexSql = migrated.prepare("SELECT sql FROM sqlite_master WHERE type='index' AND name='idx_one_active_exam_per_visitor'").get()?.sql || '';
+    assert.ok(columns.includes('ended_at'));
+    assert.match(indexSql, /ended_at IS NULL/);
+    migrated.close();
+  } finally {
+    if (service) await service.close();
+    await fs.rm(legacyDir, { recursive: true, force: true });
+  }
+});
