@@ -1,0 +1,13 @@
+{
+  "name": "quiz-system-ai-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static quiz system with a persistent anonymous AI study assistant",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "check": "node --check app.js && node --check assistant.js && node --check server.mjs"
+  }
+}

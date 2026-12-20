@@ -1,0 +1,9 @@
+# Local runtime state and secrets
+/data/runtime/
+/data/browser-smoke/
+/data/browser-smoke2/
+/data/browser-stream/
+.env
+.env.*
+!.env.example
+node_modules/

@@ -1,0 +1,174 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import vm from 'node:vm';
+
+const source = await fs.readFile(new URL('../assistant.js', import.meta.url), 'utf8');
+
+class Element {
+  constructor() {
+    this.children = [];
+    this.dataset = {};
+    this.value = '';
+    this.hidden = false;
+    this.disabled = false;
+    this.classList = { contains: () => false };
+  }
+  appendChild(child) { this.children.push(child); return child; }
+  append(...children) { this.children.push(...children); }
+  replaceChildren(...children) { this.children = children; }
+  setAttribute() {}
+  querySelector() { return new Element(); }
+  querySelectorAll() { return []; }
+}
+
+for (const status of ['failed', 'error', 'cancelled', 'stopped']) {
+  test(`restoring a ${status} reply allows initialization and repeated refresh`, async () => {
+    const requests = [];
+    const document = {
+      body: null,
+      cookie: '',
+      createElement: () => new Element(),
+      createTextNode: (text) => ({ textContent: text }),
+      querySelector: () => null,
+      addEventListener() {},
+    };
+    const context = vm.createContext({
+      document,
+      window: { addEventListener() {} },
+      localStorage: { getItem: () => null },
+      navigator: { onLine: true },
+      Headers,
+      fetch: async (url) => {
+        requests.push(url);
+        const payloads = {
+          '/api/bootstrap': { activeSessionId: 'session-1', activeExamId: null },
+          '/api/sessions': { sessions: [{ id: 'session-1', title: 'History' }] },
+          '/api/sessions/session-1/messages': { messages: [
+            { id: 'user-1', role: 'user', content: 'Explain TCP', status: 'complete' },
+            { id: 'reply-1', role: 'assistant', content: '', status },
+          ] },
+        };
+        assert.ok(url in payloads, `unexpected request ${url}`);
+        return { ok: true, json: async () => payloads[url] };
+      },
+    });
+    // Expose the closure only in this evaluated test copy, without starting the page.
+    const instrumented = source.replace('  if (document.body) init();', `
+      globalThis.assistantTest = { state, refreshServerState, setUi(value) { ui = value; } };
+      if (document.body) init();`);
+    vm.runInContext(instrumented, context);
+    document.body = new Element();
+    const ui = Object.fromEntries([
+      'launcher', 'enabled', 'title', 'question', 'history', 'status', 'examLock',
+      'input', 'send', 'newButton', 'navPrev', 'navNext', 'quick', 'stop', 'counter', 'messages',
+    ].map((name) => [name, new Element()]));
+    const assistant = context.assistantTest;
+    assistant.setUi(ui);
+    assistant.state.open = true;
+    ui.input.value = 'Another question';
+
+    for (let refresh = 0; refresh < 2; refresh += 1) {
+      await assistant.refreshServerState();
+      assert.equal(assistant.state.bootstrapLoaded, true);
+      assert.equal(assistant.state.loading, false);
+      assert.equal(ui.examLock.hidden, true);
+      assert.equal(ui.input.disabled, false);
+      assert.equal(ui.send.disabled, false);
+      assert.equal(ui.messages.children.length, 2);
+      const retry = ui.messages.children[1].children.find((child) => child.dataset?.qaiRetry);
+      assert.equal(retry?.dataset.qaiRetry, 'user-1');
+    }
+    assert.equal(requests.length, 6);
+  });
+}
+
+function markdownContext() {
+  const start = source.indexOf('  function renderRestrictedMarkdown(');
+  const end = source.indexOf('  function deepFreeze(', start);
+  const context = vm.createContext({
+    document: {
+      createElement: (tagName) => Object.assign(new Element(), { tagName }),
+      createTextNode: (textContent) => ({ textContent }),
+    },
+    location: { origin: 'http://localhost' },
+    URL,
+    container: new Element(),
+    input: '',
+  });
+  vm.runInContext(source.slice(start, end), context);
+  return context;
+}
+
+function renderMarkdown(context, input) {
+  context.input = input;
+  context.container.replaceChildren();
+  vm.runInContext('renderRestrictedMarkdown(container, input)', context, { timeout: 250 });
+  return context.container.children;
+}
+
+test('partial and deeply indented headings always finish rendering', () => {
+  const context = markdownContext();
+  for (const marker of ['#', '##', '###', '####']) {
+    for (const indent of ['', ' ', '   ', '    ', '\t']) {
+      const input = `${indent}${marker} `;
+      assert.equal(renderMarkdown(context, input).length, 1, JSON.stringify(input));
+      assert.equal(renderMarkdown(context, `${input}Title`).length, 1);
+    }
+  }
+});
+
+test('every streamed prefix of a Markdown answer renders without blocking', () => {
+  const context = markdownContext();
+  const answer = '## 提示\n\n请检查 **表格层级**。\n\n```html\n<table><tr><td>内容</td></tr></table>\n```\n\n1. 先看行标签。\n   - 再看单元格。\n\n> 注意嵌套。\n\n    ## 缩进标题\n\n[参考](https://example.com)\n\n---\n';
+  for (let length = 1; length <= answer.length; length += 1) {
+    renderMarkdown(context, answer.slice(0, length));
+  }
+  const nodes = renderMarkdown(context, answer);
+  assert.equal(nodes[0].tagName, 'h2');
+  assert.ok(nodes.some((node) => node.tagName === 'pre'));
+  assert.ok(nodes.some((node) => node.tagName === 'ol'));
+  assert.ok(nodes.some((node) => node.tagName === 'ul'));
+  assert.ok(nodes.some((node) => node.tagName === 'blockquote'));
+  assert.ok(nodes.some((node) => node.tagName === 'hr'));
+});
+
+function composerHarness(desktop = true) {
+  let submissions = 0;
+  const context = vm.createContext({
+    window: { matchMedia: () => ({ matches: desktop }) },
+    ui: { form: { requestSubmit: () => { submissions += 1; } } },
+  });
+  const start = source.indexOf('  function onComposerKeyDown(');
+  const end = source.indexOf('  function movableViewport(', start);
+  vm.runInContext(source.slice(start, end), context);
+  return {
+    press(overrides = {}) {
+      let prevented = false;
+      context.onComposerKeyDown({ key: 'Enter', preventDefault: () => { prevented = true; }, ...overrides });
+      return { prevented, submissions };
+    },
+  };
+}
+
+test('desktop Enter submits while Shift+Enter and IME confirmation preserve input', () => {
+  const harness = composerHarness();
+  assert.deepEqual(harness.press({ shiftKey: true }), { prevented: false, submissions: 0 });
+  assert.deepEqual(harness.press({ isComposing: true }), { prevented: false, submissions: 0 });
+  assert.deepEqual(harness.press({ keyCode: 229 }), { prevented: false, submissions: 0 });
+  assert.deepEqual(harness.press({ key: 'a' }), { prevented: false, submissions: 0 });
+  assert.deepEqual(harness.press(), { prevented: true, submissions: 1 });
+  assert.deepEqual(composerHarness(false).press(), { prevented: false, submissions: 0 });
+});
+
+test('movable assistant stays inside the visible viewport after resize and keyboard changes', () => {
+  const element = { style: {}, getBoundingClientRect: () => ({ width: 200, height: 120 }) };
+  const context = vm.createContext({ element });
+  const start = source.indexOf('  function placeMovable(');
+  const end = source.indexOf('  function fitMovableUi(', start);
+  vm.runInContext(source.slice(start, end), context);
+  context.placeMovable(element, -500, 900, { left: 0, top: 0, width: 390, height: 360 });
+  assert.deepEqual(element.style, { left: '8px', top: '232px', right: 'auto', bottom: 'auto' });
+  context.placeMovable(element, 900, -500, { left: 20, top: 80, width: 320, height: 240 });
+  assert.deepEqual(element.style, { left: '132px', top: '88px', right: 'auto', bottom: 'auto' });
+});

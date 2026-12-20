@@ -1,4 +1,4 @@
-﻿const storeKey = "networkQuizSystem.v3";
+const storeKey = "networkQuizSystem.v3";
 const accessPassword = "赵喆";
 const authSessionKey = "networkQuizSystem.authenticated";
 
@@ -23,6 +23,12 @@ const state = {
   sessionCard: {},
   collapsedGroups: new Set(),
   progress: loadProgress(),
+  examServer: { status: "notExam", examId: null, result: null, error: "" },
+  examReviewMode: false,
+  unsubmittedExamId: null,
+  quizBootstrapPromise: null,
+  examSaveTimer: null,
+  examSavePromise: Promise.resolve(),
 };
 
 function loadProgress() {
@@ -284,13 +290,129 @@ function resetPosition(keepExam = false) {
   document.querySelector("#fillAnswer").value = "";
 }
 
+function quizApiCsrfToken() {
+  const match = document.cookie.match(/(?:^|;\s*)quiz_ai_csrf=([^;]+)/);
+  return match ? decodeURIComponent(match[1]) : "";
+}
+
+async function quizEnsureBootstrap() {
+  if (!state.quizBootstrapPromise) state.quizBootstrapPromise = fetch("/api/bootstrap", { credentials: "same-origin", cache: "no-store" }).then(async (response) => { const value = await response.json().catch(() => ({})); if (!response.ok) throw new Error(value.error?.message || "无法确认匿名访客状态。"); return value; }).catch((error) => { state.quizBootstrapPromise = null; throw error; });
+  return state.quizBootstrapPromise;
+}
+
+async function quizApiPost(path, body, idempotencyKey = "") {
+  const response = await fetch(path, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-CSRF-Token": quizApiCsrfToken(), ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}) }, body: JSON.stringify(idempotencyKey ? { ...body, idempotencyKey } : body) });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload.error || ("请求失败 (" + response.status + ")"));
+  return payload;
+}
+
+function publishQuizContext(question = currentQuestion()) {
+  const answer = question ? getUserAnswer(question) : "";
+  const isExam = state.mode === "exam" || state.examReviewMode;
+  let review = null;
+  if (isExam && state.examServer.status === "confirmed" && state.examServer.result) review = state.examServer.result.review?.find((item) => (item.id || item.questionId) === question?.id) || null;
+  const context = question ? { id: question.id, bankId: question.bankId, bankTitle: question.bankTitle, number: question.number, type: question.type, stem: question.stem, options: displayedOptions(question).map(({ label, text }) => ({ label, text })), userAnswer: isExam && review ? review.userAnswer : answer, mode: state.examReviewMode ? "examReview" : state.mode, exam: isExam ? { status: state.examServer.status, examId: state.examServer.examId, submitted: state.examServer.status === "confirmed", review: review ? { userAnswer: review.userAnswer, correctAnswer: review.correctAnswer, correct: review.correct, explanation: question.explanation || "" } : null } : null } : null;
+  window.quizCurrentQuestion = context ? structuredClone(context) : null;
+  window.dispatchEvent(new CustomEvent("quiz:context-change", { detail: window.quizCurrentQuestion }));
+}
+
+function publishExamServerState() {
+  window.dispatchEvent(new CustomEvent("quiz:exam-state", { detail: { ...state.examServer, confirmed: state.examServer.status === "confirmed", active: Boolean(state.unsubmittedExamId) } }));
+  publishQuizContext();
+}
+
+async function startServerExam(questionIds) {
+  state.examServer = { status: "pending", examId: state.unsubmittedExamId, result: null, error: "" };
+  publishExamServerState();
+  try {
+    const bootstrap = await quizEnsureBootstrap();
+    if (bootstrap.activeExamId) {
+      const response = await fetch("/api/exams/" + encodeURIComponent(bootstrap.activeExamId), { credentials: "same-origin", cache: "no-store" });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok || !payload.exam) throw new Error("无法恢复服务端考试状态。");
+      const exam = payload.exam;
+      if (exam.status === "in_progress") {
+        state.unsubmittedExamId = exam.id;
+        state.examQuestionIds = exam.questions.map((question) => question.id);
+        const found = allQuestions().filter((question) => state.examQuestionIds.includes(question.id));
+        state.selectedBankIds = new Set(found.map((question) => question.bankId)); state.filter = "all"; state.recordView = "all";
+        state.examAnswers = exam.answers || {};
+        state.examServer = { status: "inProgress", examId: exam.id, result: null, error: "" };
+        const currentId = state.examQuestionIds[state.index];
+        const savedAnswer = String(state.examAnswers[currentId] || "");
+        state.selected = new Set(savedAnswer.split(""));
+        document.querySelector("#fillAnswer").value = savedAnswer;
+        render();
+        return;
+      }
+    }
+    const startKey = crypto.randomUUID();
+    const result = await quizApiPost("/api/exams/start", { questionIds }, startKey);
+    const exam = result.exam || result;
+    state.unsubmittedExamId = exam.id || exam.examId;
+    state.examServer = { status: "inProgress", examId: state.unsubmittedExamId, result: null, error: "" };
+  } catch (error) { state.examServer = { status: "unknown", examId: state.unsubmittedExamId, result: null, error: error.message }; }
+  publishExamServerState();
+  render();
+}
+
+async function persistExamAnswersNow() {
+  const examId = state.examServer.examId;
+  if (!examId || !["inProgress", "unknown"].includes(state.examServer.status)) return;
+  const answers = { ...state.examAnswers };
+  try {
+    const response = await fetch("/api/exams/" + encodeURIComponent(examId) + "/answers", { method: "PUT", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-CSRF-Token": quizApiCsrfToken() }, body: JSON.stringify({ answers }) });
+    if (!response.ok) throw new Error("考试作答暂未同步到服务端。");
+  } catch (error) {
+    state.examServer.error = error.message;
+    publishExamServerState();
+  }
+}
+
+function scheduleExamAnswersSave() {
+  if (state.examSaveTimer) clearTimeout(state.examSaveTimer);
+  state.examSaveTimer = setTimeout(() => { state.examSavePromise = persistExamAnswersNow(); }, 250);
+}
+
+async function submitServerExam(answers) {
+  const examId = state.examServer.examId;
+  if (state.examSaveTimer) { clearTimeout(state.examSaveTimer); state.examSaveTimer = null; state.examSavePromise = persistExamAnswersNow(); }
+  await state.examSavePromise;
+  state.examServer = { ...state.examServer, status: "pending", error: "" };
+  publishExamServerState();
+  try {
+    if (!examId) throw new Error("考试状态尚未确认，请重新开始考试后再交卷。");
+    const response = await quizApiPost("/api/exams/" + encodeURIComponent(examId) + "/submit", { answers }, crypto.randomUUID());
+    const exam = response.exam || response;
+    if (exam.status !== "submitted" || !exam.result) throw new Error("服务端尚未确认交卷。");
+    const review = (exam.result.review || []).map((item) => ({ id: item.questionId, userAnswer: item.userAnswer, correct: item.correct === true, correctAnswer: item.correctAnswer || "" }));
+    state.examFinished = true;
+    state.examResult = { checkedCount: exam.result.gradableCount || 0, correctCount: exam.result.correctCount || 0, review };
+    for (const item of (exam.result.review || [])) { if (!item.gradable) continue; if (item.correct) delete state.progress.wrong[item.questionId]; else state.progress.wrong[item.questionId] = { at: Date.now(), answer: item.userAnswer || "" }; }
+    saveProgress();
+    state.examServer = { status: "confirmed", examId: exam.id || examId, result: exam.result, error: "" };
+    state.unsubmittedExamId = null;
+  } catch (error) { state.examServer = { ...state.examServer, status: "unknown", result: null, error: error.message }; }
+  publishExamServerState();
+  render();
+}
+
 function setMode(mode) {
+  state.examReviewMode = false;
   state.keepVisibleId = null;
   state.keepVisibleIds.clear();
   state.mode = mode;
   document.querySelectorAll(".tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.mode === mode));
   resetPosition();
-  if (mode === "exam") applyExamQuestionLimit();
+  if (mode === "exam") {
+    applyExamQuestionLimit();
+    startServerExam(state.examQuestionIds);
+  } else {
+    state.examReviewMode = false;
+    state.examServer = state.unsubmittedExamId ? { status: "inProgress", examId: state.unsubmittedExamId, result: null, error: "" } : { status: "notExam", examId: null, result: null, error: "" };
+    publishExamServerState();
+  }
   render();
 }
 
@@ -358,6 +480,7 @@ function render() {
     document.querySelector("#favoriteBtn").disabled = true;
     renderQuestionCard(questions);
     renderActions(null, 0);
+    publishQuizContext(null);
     return;
   }
 
@@ -372,6 +495,7 @@ function render() {
     renderListView(listQuestions);
     renderQuestionCard(questions);
     renderActions(question, questions.length);
+    publishQuizContext(question);
     document.querySelector(".actions").classList.remove("hidden");
     return;
   }
@@ -391,6 +515,7 @@ function render() {
   renderFeedback(question);
   renderQuestionCard(questions);
   renderActions(question, questions.length);
+  publishQuizContext(question);
 }
 
 function ensureListView() {
@@ -801,6 +926,7 @@ function chooseOption(question, label) {
   }
   if (state.mode === "exam") {
     state.examAnswers[question.id] = [...state.selected].sort().join("");
+    scheduleExamAnswersSave();
   } else if (state.mode === "practice" && question.hasAnswer) {
     const expectedCount = displayedAnswerLabels(question).length;
     if (!isMulti(question) || state.selected.size >= expectedCount) {
@@ -861,7 +987,7 @@ function renderActions(question, total) {
   document.querySelector("#submitBtn").classList.toggle("hidden", state.mode === "memorize" || optionPractice || listPractice);
   document.querySelector("#showAnswerBtn").classList.toggle("hidden", state.mode === "exam" || listPractice);
   document.querySelector("#submitBtn").textContent = state.mode === "exam" ? "交卷" : "提交";
-  document.querySelector("#submitBtn").disabled = !question || (state.submitted && state.mode !== "exam");
+  document.querySelector("#submitBtn").disabled = !question || (state.submitted && state.mode !== "exam") || (state.mode === "exam" && state.examServer.status === "pending");
   document.querySelector("#showAnswerBtn").disabled = !question;
 }
 
@@ -900,30 +1026,15 @@ function recordPracticeAnswer(question, userAnswer) {
   saveProgress();
 }
 
-function finishExam() {
+async function finishExam() {
+  if (!["inProgress", "unknown"].includes(state.examServer.status) || !state.examServer.examId) return;
   const questions = currentQuestions();
-  let correctCount = 0;
-  let checkedCount = 0;
-  const review = questions.map((question) => {
-    const userAnswer = state.examAnswers[question.id] || "";
-    const correctAnswer = question.options.length ? displayedAnswerLabels(question).join("") : question.answer;
-    const correct = isAnswerCorrect(question, userAnswer);
-    if (question.hasAnswer) {
-      checkedCount += 1;
-      if (correct) {
-        correctCount += 1;
-        delete state.progress.wrong[question.id];
-      } else {
-        state.progress.wrong[question.id] = { at: Date.now(), answer: userAnswer };
-      }
-    }
-    return { id: question.id, userAnswer, correct, correctAnswer };
+  const answers = questions.map((question) => {
+    const chosen = state.examAnswers[question.id] || "";
+    const canonical = question.options.length ? chosen.split("").map((label) => displayedOptions(question).find((option) => option.label === label)?.originalLabel || label).join("") : chosen;
+    return { id: question.id, answer: canonical };
   });
-  saveProgress();
-  state.examFinished = true;
-  state.examResult = { checkedCount, correctCount, review };
-  state.submitted = true;
-  render();
+  await submitServerExam(answers);
 }
 
 function renderExamResult() {
@@ -965,7 +1076,7 @@ function renderExamResult() {
   `;
 
   result.querySelectorAll(".review-row").forEach((row) => {
-    row.addEventListener("click", () => jumpToQuestion(row.dataset.questionId, true, state.examAnswers[row.dataset.questionId] || ""));
+    row.addEventListener("click", () => { state.examReviewMode = state.examServer.status === "confirmed"; jumpToQuestion(row.dataset.questionId, true, state.examAnswers[row.dataset.questionId] || ""); publishQuizContext(currentQuestion()); });
   });
 }
 
@@ -1093,15 +1204,18 @@ async function boot() {
   });
   document.querySelector("#fillAnswer").addEventListener("input", () => {
     const question = currentQuestion();
-    if (state.mode === "exam" && question) state.examAnswers[question.id] = document.querySelector("#fillAnswer").value;
+    if (state.mode === "exam" && question) { state.examAnswers[question.id] = document.querySelector("#fillAnswer").value; scheduleExamAnswersSave(); }
+    publishQuizContext(question);
   });
   document.querySelector("#applyExamSizeBtn").addEventListener("click", () => {
     if (state.mode === "exam") {
       applyExamQuestionLimit();
       render();
+      startServerExam(state.examQuestionIds);
     }
   });
   render();
+  window.dispatchEvent(new CustomEvent("quiz:ready"));
 }
 
 boot().catch((error) => {
