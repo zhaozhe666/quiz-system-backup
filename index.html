@@ -5,42 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>多课程刷题系统</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="styles.css?v=20261220-ux5" />
+  <link rel="stylesheet" href="styles.css?v=20261221-unlocked" />
   <link rel="stylesheet" href="assistant.css?v=20261220-ai16" />
 </head>
-<body class="auth-locked">
-  <section id="authGate" class="auth-gate" aria-label="访问验证">
-    <div class="auth-shell">
-      <div class="auth-intro">
-        <div class="brand-mark">CN</div>
-        <span>Private Question Bank</span>
-        <h1>多课程刷题系统</h1>
-        <p>题库、错题、收藏和考试记录仅在验证后显示。</p>
-        <div class="auth-metrics">
-          <div><strong id="authBankCount">—</strong><em>题库</em></div>
-          <div><strong id="authQuestionCount">—</strong><em>道题</em></div>
-          <div><strong>私有</strong><em>访问入口</em></div>
-        </div>
-      </div>
-      <form id="authForm" class="auth-card">
-        <span class="auth-kicker">ACCESS CHECK</span>
-        <h2>输入访问密码</h2>
-        <p>支持字母、数字、符号和汉字。</p>
-        <label class="auth-field" for="authPassword">
-          <span>访问密码</span>
-          <div class="auth-input-wrap">
-            <input id="authPassword" class="masked" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="请输入密码" />
-            <button id="toggleAuthPassword" class="auth-toggle" type="button" aria-label="显示或隐藏密码">显示</button>
-          </div>
-        </label>
-        <button class="auth-submit" type="submit">进入系统</button>
-        <div id="authError" class="auth-error hidden">密码不正确，请重新输入。</div>
-        <small>提示：刷新同一个标签页不用重复输入，新开页面需要重新验证。</small>
-      </form>
-    </div>
-  </section>
-
-  <main class="app" aria-hidden="true">
+<body>
+  <main class="app" aria-hidden="false">
     <aside id="appSidebar" class="sidebar" aria-label="课程与学习记录">
       <div class="brand">
         <div class="brand-mark">CN</div>
@@ -173,7 +142,7 @@
   <script src="data/question-banks.js?v=20261220-ux1"></script>
   <script src="data/database-sql-layout-fix.js?v=20261220-ux1"></script>
   <script src="assistant.js?v=20261220-ai16"></script>
-  <script type="module" src="app.js?v=20261220-ux11"></script>
+  <script type="module" src="app.js?v=20261221-unlocked"></script>
 </body>
 </html>
 

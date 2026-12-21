@@ -1,7 +1,5 @@
 import { isAnswerCorrect as gradeAnswer, normalizeChoiceAnswer, isAutomaticallyGradable, isSubjectiveQuestion, mapDisplayedChoiceAnswer } from "./data/grading-rules.mjs";
 const storeKey = "networkQuizSystem.v3";
-const accessPassword = "赵喆";
-const authSessionKey = "networkQuizSystem.authenticated";
 
 const state = {
   banks: [],
@@ -73,43 +71,6 @@ function saveProgress(message = "") {
     announceStatus("浏览器未能保存本机学习记录；请检查存储空间或浏览器权限。", "error");
     return false;
   }
-}
-
-function unlockApp() {
-  document.body.classList.remove("auth-locked");
-  document.querySelector("#authGate").classList.add("hidden");
-  document.querySelector(".app").removeAttribute("aria-hidden");
-}
-
-function requireAuth() {
-  if (sessionStorage.getItem(authSessionKey) === "yes") {
-    unlockApp();
-    return Promise.resolve();
-  }
-  return new Promise((resolve) => {
-    const form = document.querySelector("#authForm");
-    const input = document.querySelector("#authPassword");
-    const error = document.querySelector("#authError");
-    const toggle = document.querySelector("#toggleAuthPassword");
-    toggle.addEventListener("click", () => {
-      const masked = input.classList.toggle("masked");
-      toggle.textContent = masked ? "显示" : "隐藏";
-    });
-    input.focus();
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (input.value.trim() === accessPassword) {
-        sessionStorage.setItem(authSessionKey, "yes");
-        input.value = "";
-        error.classList.add("hidden");
-        unlockApp();
-        resolve();
-        return;
-      }
-      error.classList.remove("hidden");
-      input.select();
-    });
-  });
 }
 
 function escapeHtml(value) {
@@ -1635,15 +1596,12 @@ async function importLearningRecord(file) {
 }
 
 async function boot() {
-  await requireAuth();
   const data = window.__QUESTION_BANK_DATA__;
   if (!data || !Array.isArray(data.banks)) throw new Error("question bank data missing");
   state.banks = data.banks;
   state.selectedBankIds = new Set();
   state.collapsedGroups = new Set(state.banks.map((bank) => bankGroupName(bank)));
   const all = allQuestions();
-  document.querySelector("#authBankCount").textContent = String(state.banks.length);
-  document.querySelector("#authQuestionCount").textContent = String(all.length);
   const typeSelect = document.querySelector("#typeFilter");
   [...new Set(all.map((question) => normalizeQuestionType(question.type)))].sort().forEach((type) => { const option = document.createElement("option"); option.value = type; option.textContent = type; typeSelect.appendChild(option); });
   state.practiceImmediateSingle = state.progress.preferences.singleImmediate !== false;
@@ -1776,7 +1734,6 @@ async function boot() {
 }
 
 boot().catch((error) => {
-  unlockApp();
   document.querySelector("#questionStem").textContent = "题库加载失败，请确认 data/question-banks.js 是否存在。";
   console.error(error);
 });
