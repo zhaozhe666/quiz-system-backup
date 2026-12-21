@@ -3,6 +3,7 @@
   const API = "/api";
   const PREF_KEY = "networkQuizSystem.aiAssistant.prefs.v1";
   const POSITION_KEY = "networkQuizSystem.aiAssistant.positions.v1";
+  const SIZE_KEY = "networkQuizSystem.aiAssistant.sizes.v1";
   const HIDDEN_SESSIONS_KEY = "networkQuizSystem.aiAssistant.hiddenSessions.v1";
   const MAX_INPUT = 4000;
   const QUICK_PROMPTS = ["给我一点提示", "讲讲考查的知识点", "解释我选错的原因", "举一个类似例子"];
@@ -116,6 +117,7 @@
         <div class="qai-quick" aria-label="快捷提问"></div>
         <form class="qai-compose"><label class="qai-sr-only" for="qai-input">向 AI 提问</label><textarea id="qai-input" maxlength="4000" rows="3" placeholder="输入问题…（最多 4000 字）"></textarea><div class="qai-compose-foot"><span class="qai-counter">0 / 4000</span><div><button class="qai-stop" type="button" hidden>停止生成</button><button class="qai-send" type="submit">发送</button></div></div></form>
         <p class="qai-privacy">会话保存在服务器并绑定当前浏览器。清除站点 Cookie 后，原记录可能无法恢复。</p>
+        <button class="qai-resize-handle" type="button" aria-label="拖动调整 AI 助手大小" title="拖动调整大小；双击恢复默认尺寸"><span aria-hidden="true">◢</span></button>
       </section>`;
     document.body.appendChild(root);
     ui = {
@@ -126,6 +128,7 @@
       question: root.querySelector(".qai-question-title"), navPrev: root.querySelector(".qai-nav-prev"), navNext: root.querySelector(".qai-nav-next"), examLock: root.querySelector(".qai-exam-lock"),
       status: root.querySelector(".qai-status"), messages: root.querySelector(".qai-messages"), quick: root.querySelector(".qai-quick"),
       form: root.querySelector(".qai-compose"), input: root.querySelector(".qai-compose textarea"), counter: root.querySelector(".qai-counter"),
+      resizeHandle: root.querySelector(".qai-resize-handle"),
       send: root.querySelector(".qai-send"), stop: root.querySelector(".qai-stop"),
     };
     QUICK_PROMPTS.forEach((prompt) => {
@@ -171,6 +174,7 @@
   }
 
   let savedPositions = {};
+  let savedSizes = {};
   let activeDrag = null;
   let layoutFrame = null;
 
@@ -190,6 +194,30 @@
     };
   }
 
+  function clampPanelSize(width, height, viewport = movableViewport(), left = viewport.left + 8, top = viewport.top + 8) {
+    const minWidth = Math.min(360, Math.max(280, viewport.width - 16));
+    const minHeight = Math.min(360, Math.max(260, viewport.height - 16));
+    const maxWidth = Math.max(minWidth, viewport.left + viewport.width - left - 8);
+    const maxHeight = Math.max(minHeight, viewport.top + viewport.height - top - 8);
+    return {
+      width: Math.round(Math.max(minWidth, Math.min(maxWidth, Number(width) || 430))),
+      height: Math.round(Math.max(minHeight, Math.min(maxHeight, Number(height) || 560))),
+    };
+  }
+
+  function savePanelSize(size) {
+    savedSizes.panel = size;
+    try { localStorage.setItem(SIZE_KEY, JSON.stringify(savedSizes)); } catch { /* Size persistence is optional. */ }
+  }
+
+  function resetPanelSize() {
+    delete savedSizes.panel;
+    try { localStorage.removeItem(SIZE_KEY); } catch { /* Size persistence is optional. */ }
+    ui.panel.style.width = "";
+    ui.panel.style.height = "";
+    fitMovableUi();
+  }
+
   function placeMovable(element, x, y, viewport = movableViewport()) {
     const rect = element.getBoundingClientRect();
     const reserveBottom = element.classList?.contains("qai-float-tools") && viewport.width <= 640 ? 150 : 8;
@@ -207,8 +235,21 @@
     for (const [name, element] of [["launcher", ui.tools], ["panel", ui.panel]]) {
       if (element.hidden) continue;
       if (name === "panel" && viewport.width <= 640) {
+        ui.resizeHandle.hidden = true;
         Object.assign(element.style, { left: viewport.left + 8 + "px", top: viewport.top + 8 + "px", right: "8px", bottom: "8px", width: "auto", height: "auto" });
         continue;
+      }
+      if (name === "panel") {
+        ui.resizeHandle.hidden = false;
+        const size = savedSizes.panel;
+        if (size) {
+          const clamped = clampPanelSize(size.width, size.height, viewport);
+          element.style.width = clamped.width + "px";
+          element.style.height = clamped.height + "px";
+        } else {
+          element.style.width = "";
+          element.style.height = "";
+        }
       }
       const position = savedPositions[name];
       if (position) {
@@ -290,7 +331,66 @@
     }, true);
   }
 
+  function bindResize(handle) {
+    let resize = null;
+    handle.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || event.button !== 0 || activeDrag || movableViewport().width <= 640) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const rect = ui.panel.getBoundingClientRect();
+      resize = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, left: rect.left, top: rect.top, width: rect.width, height: rect.height, moved: false };
+      activeDrag = handle;
+      handle.setPointerCapture(event.pointerId);
+    });
+    handle.addEventListener("pointermove", (event) => {
+      if (!resize || resize.pointerId !== event.pointerId) return;
+      const dx = event.clientX - resize.x, dy = event.clientY - resize.y;
+      if (!resize.moved && Math.hypot(dx, dy) < 3) return;
+      resize.moved = true;
+      ui.panel.classList.add("qai-resizing");
+      const viewport = movableViewport();
+      const size = clampPanelSize(resize.width + dx, resize.height + dy, viewport, resize.left, resize.top);
+      Object.assign(ui.panel.style, { left: resize.left + "px", top: resize.top + "px", right: "auto", bottom: "auto", width: size.width + "px", height: size.height + "px" });
+    });
+    const finish = (event) => {
+      if (!resize || resize.pointerId !== event.pointerId) return;
+      const moved = resize.moved;
+      resize = null;
+      activeDrag = null;
+      ui.panel.classList.remove("qai-resizing");
+      if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
+      if (moved) {
+        const rect = ui.panel.getBoundingClientRect();
+        savePanelSize(clampPanelSize(rect.width, rect.height));
+        rememberPosition("panel", ui.panel);
+        fitMovableUi();
+      }
+    };
+    handle.addEventListener("pointerup", finish);
+    handle.addEventListener("pointercancel", finish);
+    handle.addEventListener("lostpointercapture", finish);
+    handle.addEventListener("dblclick", (event) => { event.preventDefault(); resetPanelSize(); });
+    handle.addEventListener("keydown", (event) => {
+      if (event.key === "Home") { event.preventDefault(); resetPanelSize(); return; }
+      const step = event.shiftKey ? 48 : 16;
+      const deltas = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+      const delta = deltas[event.key];
+      if (!delta) return;
+      event.preventDefault();
+      const rect = ui.panel.getBoundingClientRect();
+      const size = clampPanelSize(rect.width + delta[0], rect.height + delta[1]);
+      Object.assign(ui.panel.style, { width: size.width + "px", height: size.height + "px" });
+      savePanelSize(size);
+      rememberPosition("panel", ui.panel);
+      fitMovableUi();
+    });
+  }
+
   function setupMovableUi() {
+    try {
+      const storedSizes = JSON.parse(localStorage.getItem(SIZE_KEY) || "{}");
+      if (Number.isFinite(storedSizes?.panel?.width) && Number.isFinite(storedSizes?.panel?.height)) savedSizes.panel = { width: storedSizes.panel.width, height: storedSizes.panel.height };
+    } catch { /* Ignore unavailable or invalid saved sizes. */ }
     try {
       const stored = JSON.parse(localStorage.getItem(POSITION_KEY) || "{}");
       for (const name of ["launcher", "panel"]) {
@@ -302,6 +402,7 @@
     } catch { /* Ignore unavailable or invalid saved positions. */ }
     bindDrag(ui.launcher, ui.tools, "launcher");
     bindDrag(ui.header, ui.panel, "panel");
+    bindResize(ui.resizeHandle);
     const scheduleLayout = () => {
       if (layoutFrame !== null) return;
       layoutFrame = window.requestAnimationFrame(() => { layoutFrame = null; fitMovableUi(); });

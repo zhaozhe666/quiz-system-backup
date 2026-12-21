@@ -204,3 +204,16 @@ body.qai-panel-open #quiz-ai-root.qai-compact .qai-float-tools { visibility: hid
   #quiz-ai-root .qai-compose-foot { padding-top: 4px; }
   #quiz-ai-root .qai-privacy { display: none; }
 }
+
+
+/* Resizable assistant panel (desktop and tablet widths). */
+#quiz-ai-root .qai-resize-handle { position: absolute; right: 0; bottom: 0; z-index: 3; display: grid; place-items: center; width: 25px; height: 25px; padding: 0; border: 1px solid #d5e1e2; border-right: 0; border-bottom: 0; border-radius: 9px 0 0; background: linear-gradient(135deg, rgba(255,255,255,.65), #fff 56%); color: #58716f; font-size: 16px; line-height: 1; cursor: nwse-resize; touch-action: none; user-select: none; }
+#quiz-ai-root .qai-resize-handle:hover { background: #eaf5f2; color: var(--qai-accent-dark); }
+#quiz-ai-root .qai-resize-handle[hidden] { display: none !important; }
+#quiz-ai-root .qai-privacy { padding-right: 32px; }
+#quiz-ai-root .qai-compose-foot { padding-right: 18px; }
+#quiz-ai-root .qai-panel.qai-resizing { transition: none; user-select: none; }
+#quiz-ai-root .qai-resizing, #quiz-ai-root .qai-resizing * { cursor: nwse-resize !important; }
+#quiz-ai-root .qai-resize-handle:focus-visible { outline: 2px solid var(--qai-accent); outline-offset: -3px; }
+@media (max-width: 640px) { #quiz-ai-root .qai-resize-handle { display: none; } }
+@media (pointer: coarse) and (min-width: 641px) { #quiz-ai-root .qai-resize-handle { width: 32px; height: 32px; font-size: 18px; } }

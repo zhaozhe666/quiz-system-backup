@@ -228,6 +228,17 @@ test('desktop Enter submits while Shift+Enter and IME confirmation preserve inpu
   assert.deepEqual(composerHarness(false).press(), { prevented: false, submissions: 0 });
 });
 
+test('AI panel resize respects minimum size and stays inside the viewport', () => {
+  const start = source.indexOf('  function clampPanelSize(');
+  const end = source.indexOf('  function savePanelSize(', start);
+  const context = vm.createContext({});
+  vm.runInContext(source.slice(start, end), context);
+  const minimum = JSON.parse(JSON.stringify(context.clampPanelSize(100, 100, { left: 0, top: 0, width: 1024, height: 768 })));
+  assert.deepEqual(minimum, { width: 360, height: 360 });
+  const bounded = JSON.parse(JSON.stringify(context.clampPanelSize(900, 900, { left: 10, top: 20, width: 700, height: 500 }, 100, 60)));
+  assert.deepEqual(bounded, { width: 602, height: 452 });
+});
+
 test('movable assistant stays inside the visible viewport after resize and keyboard changes', () => {
   const element = { style: {}, getBoundingClientRect: () => ({ width: 200, height: 120 }) };
   const context = vm.createContext({ element });
