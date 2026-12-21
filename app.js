@@ -678,7 +678,8 @@ function render() {
   if (filterSummary) filterSummary.textContent = `${questions.length} 道匹配题目${state.search || state.filter !== "all" || state.typeFilter !== "all" || state.onlyUnanswered ? "（已应用筛选）" : ""}`;
   document.querySelector("#scoreText").textContent = `错题 ${scopedWrongCount} · 收藏 ${scopedFavoriteCount}`;
   document.querySelector("#shuffleBtn").disabled = questions.length < 2;
-  document.querySelector("#shuffleBtn").textContent = state.shuffledIds ? "题序已随机" : "随机题序";
+  document.querySelector("#shuffleBtn").textContent = state.shuffledIds ? "恢复原顺序" : "随机题序";
+  document.querySelector("#shuffleBtn").title = state.shuffledIds ? "恢复题库原始顺序" : "随机排列当前题目";
   document.querySelector("#shuffleOptionsBtn").disabled = state.mode === "exam" || !questions.some((item) => item.options.length > 1);
   document.querySelector("#shuffleOptionsBtn").textContent = state.optionsShuffled ? "选项已随机" : "随机选项内容";
   document.querySelector("#wrongCount").textContent = scopedWrongCount;
@@ -966,6 +967,14 @@ function renderBanks() {
 function shuffleCurrentQuestions() {
   state.keepVisibleId = null;
   state.keepVisibleIds.clear();
+  if (state.shuffledIds) {
+    state.shuffledIds = null;
+    resetPosition();
+    render();
+    persistPracticeLocation(currentQuestion());
+    announceStatus("已恢复题库原始顺序", "success");
+    return;
+  }
   const questions = currentQuestions();
   if (questions.length < 2) return;
   const ids = questions.map((question) => question.id);
@@ -980,8 +989,8 @@ function shuffleCurrentQuestions() {
   resetPosition();
   render();
   persistPracticeLocation(currentQuestion());
+  announceStatus("题目顺序已随机，可点击“恢复原顺序”还原", "success");
 }
-
 function shuffleArray(values) {
   const result = [...values];
   for (let index = result.length - 1; index > 0; index -= 1) {
