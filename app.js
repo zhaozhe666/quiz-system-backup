@@ -1182,15 +1182,7 @@ function renderQuestionCard(questions) {
   title.className = "question-card-title";
   title.innerHTML = `<strong>题卡</strong><button id="resetQuestionCard" class="mini-btn" type="button" ${state.mode === "practice" ? "" : "hidden"}>重置本轮答题状态</button><span>${state.index + 1} / ${questions.length}</span>`;
   card.appendChild(title);
-  title.querySelector("#resetQuestionCard").addEventListener("click", () => {
-    state.sessionCard = {};
-    for (const question of currentQuestions()) {
-      const draft = state.progress.drafts?.[question.id];
-      if (draft) { draft.submitted = false; draft.revealed = false; }
-    }
-    saveProgress("本轮答题状态已重置；错题历史和收藏保留");
-    render();
-  });
+  title.querySelector("#resetQuestionCard").addEventListener("click", resetQuestionCardState);
 
   const groups = [];
   const groupMap = new Map();
@@ -1230,6 +1222,21 @@ function renderQuestionCard(questions) {
     grouped.appendChild(section);
   });
   card.appendChild(grouped);
+}
+
+function resetQuestionCardState() {
+  state.sessionCard = {};
+  for (const question of currentQuestions()) {
+    // The draft contains the selected options/text as well as submitted state.
+    // Removing it makes the reset complete instead of only changing the chip color.
+    delete state.progress.drafts[question.id];
+  }
+  state.selected = new Set();
+  state.submitted = false;
+  const fillAnswer = document.querySelector("#fillAnswer");
+  if (fillAnswer) fillAnswer.value = "";
+  saveProgress("本轮答题状态已重置；错题历史和收藏保留");
+  render();
 }
 
 function chooseOption(question, label) {
