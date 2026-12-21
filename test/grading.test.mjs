@@ -51,6 +51,16 @@ test("subjective and SQL questions require self-assessment and are excluded from
   assert.equal(isAnswerCorrect(q, "参考答案"), null);
 });
 
+test("JavaWeb Chapter 6 question 6 follows platform answer A and retains the strict-semantic ambiguity", () => {
+  const q6 = questions.get("javaweb-第六章-高级Servlet-6");
+  const q7 = questions.get("javaweb-第六章-高级Servlet-7");
+  assert.equal(q6?.type, "判断题");
+  assert.equal(q6?.answer, "A");
+  assert.match(q6.answerNotice, /平台判分答案：A（正确）/);
+  assert.match(q6.answerNotice, /严格技术语义歧义：B（错误）/);
+  assert.equal(q7?.answer, "B", "Chapter 6 question 7 remains unchanged");
+});
+
 test("canonical JSON, browser data, SQL overlay, and custom bank copies stay aligned", () => {
   const browserSource = fs.readFileSync(new URL("../data/question-banks.js", import.meta.url), "utf8");
   const browserData = JSON.parse(browserSource.slice(browserSource.indexOf("=") + 1).trim().replace(/;\s*$/, ""));

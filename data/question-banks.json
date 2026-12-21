@@ -2295,12 +2295,12 @@
               "images": []
             }
           ],
-          "answer": "B",
+          "answer": "A",
           "answerImages": [],
-          "explanation": "题目考查的是将响应按下载内容处理的意图。application/x-msdownload 是非标准 MIME 类型，单靠它无法保证每个浏览器都会下载。实际应使用 Content-Disposition: attachment 来明确指示附件下载，并设置合适的 Content-Type。 MDN Content-Disposition：https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition\n\n【答案说明】\n平台/导出判分答案按 B（错误）判分。原平台判分答案未公开。按“确保”的字面理解：application/x-msdownload 是非标准 MIME 类型，只表达期望的处理方式，无法保证每个浏览器都按下载处理。按理说：若按教材所问的“将响应作为下载内容处理”的意图，可理解为 A（正确）；规范做法应配合 Content-Disposition: attachment 并设置合适的 Content-Type。",
+          "explanation": "按平台判分答案 A（正确）：设置 application/x-msdownload 的意图是提示浏览器将响应作为下载内容处理，而不是按常见标准 MIME 类型直接打开。\n\n【歧义说明】按严格技术语义可能应判 B（错误）：“确保”一词过于绝对。application/x-msdownload 是非标准 MIME 类型，单靠它不能保证所有浏览器都不自动处理或打开响应。规范下载应使用 Content-Disposition: attachment，并设置合适的 Content-Type。",
           "explanationImages": [],
           "hasAnswer": true,
-          "answerNotice": "平台/导出判分答案：B（错误）。原平台判分答案未公开。\n按题意：B（错误）——单靠 application/x-msdownload 无法确保浏览器不自动处理\n按理说：按教材“按下载内容处理”的意图也可理解为 A（正确），规范做法应配合 Content-Disposition: attachment"
+          "answerNotice": "平台判分答案：A（正确）\n按平台答案：该响应头意在让浏览器将响应作为下载内容处理。\n严格技术语义歧义：B（错误）——“确保”措辞过于绝对，单靠非标准 MIME 类型不能保证所有浏览器都不自动处理；规范做法应配合 Content-Disposition: attachment。"
         },
         {
           "id": "javaweb-第六章-高级Servlet-7",
