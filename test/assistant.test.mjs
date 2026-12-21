@@ -239,6 +239,18 @@ test('AI panel resize respects minimum size and stays inside the viewport', () =
   assert.deepEqual(bounded, { width: 602, height: 452 });
 });
 
+test('AI panel presets offer four bounded steps with nearest-level detection', () => {
+  const start = source.indexOf('  function clampPanelSize(');
+  const end = source.indexOf('  function savePanelSize(', start);
+  const context = vm.createContext({});
+  vm.runInContext(source.slice(start, end), context);
+  const presets = JSON.parse(JSON.stringify(context.panelSizePresets({ left: 0, top: 0, width: 1024, height: 768 }, true)));
+  assert.deepEqual(presets.map((preset) => preset.label), ['紧凑', '标准', '宽屏', '最大']);
+  assert.ok(presets.every((preset) => preset.width <= 760 && preset.height <= 752));
+  assert.ok(presets[0].width < presets[1].width && presets[1].width < presets[2].width && presets[2].width < presets[3].width);
+  assert.equal(context.nearestPanelPresetIndex(presets[2], presets), 2);
+});
+
 test('movable assistant stays inside the visible viewport after resize and keyboard changes', () => {
   const element = { style: {}, getBoundingClientRect: () => ({ width: 200, height: 120 }) };
   const context = vm.createContext({ element });

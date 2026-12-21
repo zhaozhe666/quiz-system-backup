@@ -107,7 +107,7 @@
         <button class="qai-launcher" type="button" aria-label="打开 AI 刷题助手" aria-expanded="false"><span aria-hidden="true">✦</span><span class="qai-launcher-label">AI 助手</span></button>
       </div>
       <section class="qai-panel" aria-label="AI 刷题助手" role="dialog" tabindex="-1" hidden>
-        <header class="qai-header" title="拖动标题栏移动助手"><div class="qai-heading"><span class="qai-mark" aria-hidden="true">✦</span><div><strong>AI 刷题助手</strong><small class="qai-session-title">未选择会话</small></div></div><div class="qai-header-actions"><button class="qai-new" type="button">新建会话</button><button class="qai-close" type="button" aria-label="收起助手">×</button></div></header>
+        <header class="qai-header" title="拖动标题栏移动助手"><div class="qai-heading"><span class="qai-mark" aria-hidden="true">✦</span><div><strong>AI 刷题助手</strong><small class="qai-session-title">未选择会话</small></div></div><div class="qai-header-actions"><button class="qai-new" type="button">新建会话</button><div class="qai-size-controls" role="group" aria-label="AI 助手窗口大小"><button class="qai-size-button qai-size-down" type="button" aria-label="缩小助手面板" title="缩小">−</button><span class="qai-size-label" aria-live="polite">标准</span><button class="qai-size-button qai-size-up" type="button" aria-label="增大助手面板" title="增大">＋</button></div><button class="qai-close" type="button" aria-label="收起助手">×</button></div></header>
         <div class="qai-session-row"><label for="qai-history">历史会话</label><div class="qai-session-controls"><select id="qai-history" class="qai-history"><option value="">尚无会话</option></select><button class="qai-hide-session" type="button" title="仅从当前浏览器隐藏；服务端记录和消息仍会保留">本机隐藏</button></div></div>
         <div class="qai-hidden-row" hidden><label for="qai-hidden-history">已隐藏会话</label><div class="qai-session-controls"><select id="qai-hidden-history" class="qai-history"><option value="">没有已隐藏会话</option></select><button class="qai-restore-session" type="button">恢复</button></div></div>
         <div class="qai-context" aria-live="polite"><div class="qai-context-head"><span class="qai-context-label">当前题目</span><div class="qai-question-nav"><button class="qai-nav-prev" type="button" aria-label="上一题" title="上一题">‹</button><button class="qai-nav-next" type="button" aria-label="下一题" title="下一题">›</button></div></div><strong class="qai-question-title">尚未关联题目</strong></div>
@@ -123,7 +123,7 @@
     ui = {
       root, tools: root.querySelector(".qai-float-tools"), header: root.querySelector(".qai-header"), launcher: root.querySelector(".qai-launcher"), settingsTrigger: root.querySelector(".qai-settings-trigger"),
       settings: root.querySelector(".qai-settings"), enabled: root.querySelector(".qai-enabled"), panel: root.querySelector(".qai-panel"),
-      title: root.querySelector(".qai-session-title"), newButton: root.querySelector(".qai-new"), closeButton: root.querySelector(".qai-close"),
+      title: root.querySelector(".qai-session-title"), newButton: root.querySelector(".qai-new"), sizeControls: root.querySelector(".qai-size-controls"), sizeDown: root.querySelector(".qai-size-down"), sizeUp: root.querySelector(".qai-size-up"), sizeLabel: root.querySelector(".qai-size-label"), closeButton: root.querySelector(".qai-close"),
       history: root.querySelector("#qai-history"), hideButton: root.querySelector(".qai-hide-session"), hiddenRow: root.querySelector(".qai-hidden-row"), hiddenHistory: root.querySelector("#qai-hidden-history"), restoreButton: root.querySelector(".qai-restore-session"),
       question: root.querySelector(".qai-question-title"), navPrev: root.querySelector(".qai-nav-prev"), navNext: root.querySelector(".qai-nav-next"), examLock: root.querySelector(".qai-exam-lock"),
       status: root.querySelector(".qai-status"), messages: root.querySelector(".qai-messages"), quick: root.querySelector(".qai-quick"),
@@ -141,6 +141,8 @@
     ui.launcher.addEventListener("click", () => setOpen(!state.open));
     ui.closeButton.addEventListener("click", () => setOpen(false));
     ui.newButton.addEventListener("click", createNewSession);
+    ui.sizeDown.addEventListener("click", () => shiftPanelSize(-1));
+    ui.sizeUp.addEventListener("click", () => shiftPanelSize(1));
     ui.history.addEventListener("change", () => { if (ui.history.value) selectSession(ui.history.value); });
     ui.hideButton.addEventListener("click", () => {
       const result = hideSessionLocally(ui.history.value || state.sessionId);
@@ -203,6 +205,57 @@
       width: Math.round(Math.max(minWidth, Math.min(maxWidth, Number(width) || 430))),
       height: Math.round(Math.max(minHeight, Math.min(maxHeight, Number(height) || 560))),
     };
+  }
+
+  function panelSizePresets(viewport = movableViewport(), landscapeTablet = false) {
+    const defaultWidth = landscapeTablet ? 560 : 430;
+    const defaultHeight = Math.min(720, viewport.height - 100);
+    const maxWidth = Math.min(viewport.width - 16, 760);
+    const maxHeight = Math.min(viewport.height - 16, 900);
+    return [
+      { label: "紧凑", ...clampPanelSize(defaultWidth - 100, defaultHeight - 120, viewport) },
+      { label: "标准", ...clampPanelSize(defaultWidth, defaultHeight, viewport) },
+      { label: "宽屏", ...clampPanelSize(defaultWidth + 120, defaultHeight + 100, viewport) },
+      { label: "最大", ...clampPanelSize(maxWidth, maxHeight, viewport) },
+    ];
+  }
+
+  function nearestPanelPresetIndex(size, presets) {
+    return presets.reduce((best, preset, index) => {
+      const distance = Math.hypot((size.width - preset.width) / preset.width, (size.height - preset.height) / preset.height);
+      return distance < best.distance ? { index, distance } : best;
+    }, { index: 0, distance: Infinity }).index;
+  }
+
+  function syncSizeControls(viewport = movableViewport()) {
+    const phone = viewport.width <= 640;
+    ui.sizeControls.hidden = phone;
+    if (phone || ui.panel.hidden) return;
+    const landscapeTablet = window.matchMedia("(orientation: landscape) and (pointer: coarse) and (min-height: 480px) and (max-height: 1100px)").matches;
+    const presets = panelSizePresets(viewport, landscapeTablet);
+    const rect = ui.panel.getBoundingClientRect();
+    const index = nearestPanelPresetIndex({ width: rect.width, height: rect.height }, presets);
+    ui.sizeLabel.textContent = presets[index].label;
+    ui.sizeDown.disabled = index === 0;
+    ui.sizeUp.disabled = index === presets.length - 1;
+  }
+
+  function shiftPanelSize(direction) {
+    const viewport = movableViewport();
+    if (viewport.width <= 640) return;
+    const landscapeTablet = window.matchMedia("(orientation: landscape) and (pointer: coarse) and (min-height: 480px) and (max-height: 1100px)").matches;
+    const presets = panelSizePresets(viewport, landscapeTablet);
+    const rect = ui.panel.getBoundingClientRect();
+    const index = nearestPanelPresetIndex({ width: rect.width, height: rect.height }, presets);
+    const nextIndex = Math.max(0, Math.min(presets.length - 1, index + direction));
+    const next = presets[nextIndex];
+    const left = Math.max(viewport.left + 8, rect.right - next.width);
+    const top = Math.max(viewport.top + 8, rect.bottom - next.height);
+    const size = clampPanelSize(next.width, next.height, viewport, left, top);
+    Object.assign(ui.panel.style, { left: left + "px", top: top + "px", right: "auto", bottom: "auto", width: size.width + "px", height: size.height + "px" });
+    savePanelSize({ ...size, level: nextIndex });
+    rememberPosition("panel", ui.panel);
+    fitMovableUi();
   }
 
   function savePanelSize(size) {
@@ -273,6 +326,7 @@
     ui.settings.style.top = (openAbove ? tools.top - 10 : tools.bottom + 10) + "px";
     ui.settings.style.transform = openAbove ? "translateY(-100%)" : "none";
     ui.settings.style.maxHeight = (openAbove ? above : below) + "px";
+    syncSizeControls(viewport);
   }
 
   function rememberPosition(name, element) {
