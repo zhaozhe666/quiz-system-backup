@@ -988,7 +988,8 @@ function renderBanks() {
         resetRun();
         render();
         persistPracticeLocation(currentQuestion());
-        closeSidebarDrawer();
+        // Keep the mobile drawer open so users can select multiple question banks
+        // in one pass. It can still be closed with the menu button, backdrop, or Escape.
       });
       body.appendChild(button);
     });
