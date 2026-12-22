@@ -12,7 +12,7 @@ test("the quiz starts without a client-side password gate", () => {
   assert.doesNotMatch(app, /accessPassword|authSessionKey|requireAuth|unlockApp/);
   assert.doesNotMatch(html, /authGate|authForm|authPassword|auth-locked/);
   assert.match(html, /<body>\s*<main class="app" aria-hidden="false">/);
-  assert.match(html, /app\.js\?v=20261221-unlocked/);
+  assert.match(html, /app\.js\?v=20261222-exam-fixes/);
   assert.match(html, /styles\.css\?v=20261221-unlocked/);
   assert.doesNotMatch(styles, /auth-locked|auth-gate|auth-card/);
   assert.doesNotMatch(app, /sessionStorage/);

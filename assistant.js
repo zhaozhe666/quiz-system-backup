@@ -493,8 +493,11 @@
     state.exam.examId = detail.examId == null ? null : String(detail.examId);
     // app.js emits confirmed=true only after the submit API has acknowledged the result.
     state.exam.confirmed = detail.confirmed === true && state.exam.status === "confirmed" && Boolean(state.exam.examId);
-    if (["pending", "inProgress", "unknown"].includes(state.exam.status)) { state.examUnresolved = true; if (state.exam.examId) state.activeExamId = state.exam.examId; }
-    if (state.exam.status === "ended" && detail.active === false) { state.activeExamId = null; state.examUnresolved = false; state.exam.confirmed = false; }
+    if (["pending", "inProgress", "unknown"].includes(state.exam.status) || detail.active === true) { state.examUnresolved = true; if (state.exam.examId) state.activeExamId = state.exam.examId; }
+    if (detail.active === false && ["config", "notExam", "ended"].includes(state.exam.status)) {
+      // A server-confirmed inactive state releases a stale fail-closed lock from an earlier exam event.
+      state.activeExamId = null; state.examUnresolved = false; state.exam.confirmed = false;
+    }
     if (state.exam.confirmed && (!state.activeExamId || state.activeExamId === state.exam.examId)) { state.activeExamId = null; state.examUnresolved = false; }
     // A normal-mode event does not prove that a server-side exam was submitted.
     render();

@@ -98,7 +98,7 @@ function sessionVisibilityHarness(storage = new Map(), fetchImpl = async () => {
     Headers,
     fetch: async (url, init = {}) => { requests.push({ url, method: init.method || 'GET' }); return fetchImpl(url, init); },
   });
-  const instrumented = source.replace('  if (document.body) init();', '\n    globalThis.assistantTest = { state, refreshServerState, hideSessionLocally, restoreSessionLocally, visibleSessions };\n    if (document.body) init();');
+  const instrumented = source.replace('  if (document.body) init();', '\n    globalThis.assistantTest = { state, refreshServerState, hideSessionLocally, restoreSessionLocally, visibleSessions, onExamState };\n    if (document.body) init();');
   vm.runInContext(instrumented, context);
   return { assistant: context.assistantTest, requests, storage, document };
 }
@@ -148,6 +148,26 @@ test('a hidden server-active session is omitted after refresh without changing s
   assert.deepEqual(Array.from(harness.assistant.visibleSessions(), (session) => session.id), ['session-visible']);
   assert.equal(harness.requests.some((request) => request.method !== 'GET'), false);
   assert.equal(harness.requests.some((request) => request.url.endsWith('/activate') || request.url.endsWith('/archive')), false);
+});
+
+test('definitive inactive exam events clear stale fail-closed assistant locks', () => {
+  const harness = sessionVisibilityHarness();
+  const { state, onExamState } = harness.assistant;
+  state.bootstrapLoaded = true;
+  state.examUnresolved = true;
+  state.exam = { status: 'unknown', examId: null, confirmed: false };
+
+  onExamState({ detail: { status: 'config', examId: null, active: false, confirmed: false } });
+  assert.equal(state.examUnresolved, false);
+  assert.equal(state.activeExamId, null);
+
+  onExamState({ detail: { status: 'inProgress', examId: 'exam-ongoing', active: true, confirmed: false } });
+  assert.equal(state.examUnresolved, true);
+  assert.equal(state.activeExamId, 'exam-ongoing');
+
+  onExamState({ detail: { status: 'notExam', examId: null, active: false, confirmed: false } });
+  assert.equal(state.examUnresolved, false);
+  assert.equal(state.activeExamId, null);
 });
 
 function markdownContext() {

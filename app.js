@@ -38,6 +38,19 @@ const state = {
   examScopeBankIds: [],
 };
 
+function createRequestId() {
+  const cryptoApi = globalThis.crypto;
+  if (typeof cryptoApi?.randomUUID === "function") return cryptoApi.randomUUID();
+  const bytes = new Uint8Array(16);
+  let filled = false;
+  try { if (typeof cryptoApi?.getRandomValues === "function") { cryptoApi.getRandomValues(bytes); filled = true; } } catch { /* Fall back to collision-resistant-enough idempotency entropy below. */ }
+  if (!filled) for (let index = 0; index < bytes.length; index += 1) bytes[index] = Math.floor(Math.random() * 256);
+  bytes[6] = (bytes[6] & 15) | 64;
+  bytes[8] = (bytes[8] & 63) | 128;
+  const hex = Array.from(bytes, (value) => value.toString(16).padStart(2, "0")).join("");
+  return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join("-");
+}
+
 function loadProgress() {
   const empty = { schemaVersion: 4, wrong: {}, favorites: {}, attempts: {}, drafts: {}, selfAssessments: {}, preferences: { singleImmediate: true }, location: null, examDraft: null };
   try {
@@ -353,7 +366,8 @@ function publishQuizContext(question = currentQuestion()) {
 }
 
 function publishExamServerState() {
-  window.dispatchEvent(new CustomEvent("quiz:exam-state", { detail: { ...state.examServer, confirmed: state.examServer.status === "confirmed", active: Boolean(state.unsubmittedExamId) } }));
+  const active = Boolean(state.unsubmittedExamId || (state.recoverableExam && state.recoverableExam.status === "in_progress"));
+  window.dispatchEvent(new CustomEvent("quiz:exam-state", { detail: { ...state.examServer, confirmed: state.examServer.status === "confirmed", active } }));
   publishQuizContext();
 }
 
@@ -362,7 +376,7 @@ async function startServerExam(questionIds) {
   publishExamServerState();
   render();
   try {
-    const startKey = crypto.randomUUID();
+    const startKey = createRequestId();
     const result = await quizApiPost("/api/exams/start", { questionIds }, startKey);
     const exam = result.exam || result;
     state.unsubmittedExamId = exam.id || exam.examId;
@@ -378,7 +392,8 @@ async function startServerExam(questionIds) {
     state.examServer = { status: "inProgress", examId: state.unsubmittedExamId, result: null, error: "" };
     saveExamDraft();
   } catch (error) {
-    state.examServer = { status: "config", examId: null, result: null, error: error.message };
+    // A failed request may have reached the server, so keep the exam lock until bootstrap verifies its state.
+    state.examServer = { status: "unknown", examId: null, result: null, error: error.message };
   }
   publishExamServerState();
   render();
@@ -396,7 +411,10 @@ async function prepareExamMode() {
     state.quizBootstrapPromise = null;
     const bootstrap = await quizEnsureBootstrap();
     const serverExamId = bootstrap.activeExamId || state.progress.examDraft?.examId;
-    if (!serverExamId) { render(); return; }
+    if (!serverExamId) {
+      state.unsubmittedExamId = null; state.recoverableExam = null; state.examQuestionIds = null;
+      publishExamServerState(); render(); return;
+    }
     const response = await fetch("/api/exams/" + encodeURIComponent(serverExamId), { credentials: "same-origin", cache: "no-store" });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok || !payload.exam) throw new Error("无法恢复服务端中的考试。");
@@ -405,11 +423,14 @@ async function prepareExamMode() {
       render();
       return;
     }
-    if (payload.exam.status !== "in_progress") { state.progress.examDraft = null; saveProgress(); render(); return; }
+    if (payload.exam.status !== "in_progress") {
+      state.unsubmittedExamId = null; state.recoverableExam = null; state.examQuestionIds = null;
+      state.progress.examDraft = null; saveProgress(); publishExamServerState(); render(); return;
+    }
     state.recoverableExam = payload.exam;
     state.examServer = { status: "resumeAvailable", examId: payload.exam.id, result: null, error: "" };
   } catch (error) {
-    state.examServer.error = `暂时无法检查未完成考试：${error.message}`;
+    state.examServer = { ...state.examServer, status: "unknown", error: `暂时无法检查未完成考试：${error.message}` };
   }
   publishExamServerState();
   render();
@@ -497,7 +518,7 @@ async function endServerExam() {
   state.examServer = { ...state.examServer, status: "pending", error: "" };
   render();
   try {
-    await quizApiPost(`/api/exams/${encodeURIComponent(examId)}/end`, {}, crypto.randomUUID());
+    await quizApiPost(`/api/exams/${encodeURIComponent(examId)}/end`, {}, createRequestId());
     state.unsubmittedExamId = null;
     state.recoverableExam = null;
     state.progress.examDraft = null;
@@ -553,7 +574,7 @@ async function submitServerExam(answers) {
   publishExamServerState();
   try {
     if (!examId) throw new Error("考试状态尚未确认，请重新开始考试后再交卷。");
-    const response = await quizApiPost("/api/exams/" + encodeURIComponent(examId) + "/submit", { answers }, crypto.randomUUID());
+    const response = await quizApiPost("/api/exams/" + encodeURIComponent(examId) + "/submit", { answers }, createRequestId());
     const exam = response.exam || response;
     if (exam.status !== "submitted" || !exam.result) throw new Error("服务端尚未确认交卷。");
     const review = (exam.result.review || []).map((item) => ({ id: item.questionId, userAnswer: item.userAnswer, correct: item.correct === true, gradable: item.gradable === true, correctAnswer: item.correctAnswer || "" }));
@@ -579,7 +600,12 @@ function setMode(mode) {
   state.mode = mode;
   document.querySelectorAll(".tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.mode === mode));
   resetPosition();
-  state.examServer = state.unsubmittedExamId ? { status: "inProgress", examId: state.unsubmittedExamId, result: null, error: "考试仍在进行；点击考试可恢复继续。" } : { status: "notExam", examId: null, result: null, error: "" };
+  const activeExamId = state.unsubmittedExamId || (state.recoverableExam?.status === "in_progress" ? state.recoverableExam.id : null);
+  state.examServer = activeExamId
+    ? { status: "inProgress", examId: activeExamId, result: null, error: "考试仍在进行；点击考试可恢复继续。" }
+    : ["pending", "unknown"].includes(state.examServer.status)
+      ? { ...state.examServer, status: "unknown", error: state.examServer.error || "考试状态尚未确认；点击考试检查服务器状态。" }
+      : { status: "notExam", examId: null, result: null, error: "" };
   publishExamServerState();
   render();
   persistPracticeLocation(currentQuestion());
