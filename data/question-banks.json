@@ -161,31 +161,31 @@
           "options": [
             {
               "label": "A",
-              "text": "（网页未显示）",
+              "text": "<tr>",
               "images": []
             },
             {
               "label": "B",
-              "text": "（网页未显示）",
+              "text": "<td>",
               "images": []
             },
             {
               "label": "C",
-              "text": "（网页未显示）",
+              "text": "<thead>",
               "images": []
             },
             {
               "label": "D",
-              "text": "（网页未显示）",
+              "text": "<th>",
               "images": []
             }
           ],
           "answer": "D",
           "answerImages": [],
-          "explanation": "HTML 用 <th> 表示表头单元格，用 <td> 表示普通数据单元格。平台仅显示选项字母，原选项文字无法确认。\n\n【答案说明】\n平台判分答案：D。按理说：表头单元格应使用 <th> 标签（技术答案）；但网页只显示选项字母 A–D，选项文字缺失，无法核实 D 原本的内容。本题按平台判分答案判分。",
+          "explanation": "答案修改页显示完整选项：A <tr>（行）、B <td>（普通单元格）、C <thead>（表头区域）、D <th>（表头单元格）。平台答案为 D，与技术定义一致。",
           "explanationImages": [],
           "hasAnswer": true,
-          "answerNotice": "平台判分答案：D\n按理说：表头单元格应使用 <th>（技术答案）\n网页选项文字缺失，无法核实 D 的内容。本题按平台判分答案 D 判分"
+          "answerNotice": "平台判分答案：D\n选项已补全：A <tr>、B <td>、C <thead>、D <th>\n<th> 用于定义表头单元格。"
         },
         {
           "id": "javaweb-第一章-网页开发基础-7",
@@ -1384,13 +1384,12 @@
               "images": []
             }
           ],
-          "answer": "B",
+          "answer": "A",
           "answerImages": [],
-          "explanation": "HttpServletRequest.getSession() 会返回当前有效会话，缺少会话时会尝试创建。getSession(false) 在没有有效会话时返回 null。\n\n【答案说明】\n平台判分答案：错误（B）。技术参考：正确（A）——HttpServletRequest.getSession() 可以取得当前会话，无有效会话时还会尝试创建新会话，题干说法技术上正确。本题按平台判分答案判分。\n\n【同考点】同章单选第 3 题要求无会话时返回 null，应调用带 false 的重载。",
+          "explanation": "答案修改页当前平台答案为 A（正确），本地原记录 B 已更正。技术核对也为 A：HttpServletRequest.getSession() 可以获取会话；无有效会话时还会尝试创建。",
           "explanationImages": [],
           "hasAnswer": true,
-          "answerNotice": "平台判分答案：B（错误）\n技术参考：A（正确）——无参 getSession() 可以取得会话，无有效会话时还会尝试创建\n本题按平台判分答案 B 判分",
-          "disputed": true
+          "answerNotice": "平台判分答案：A（正确）\nHttpServletRequest.getSession() 可以获取会话；无有效会话时还会尝试创建。"
         },
         {
           "id": "javaweb-第四章-会话与会话技术-8",
@@ -1578,13 +1577,12 @@
               "images": []
             }
           ],
-          "answer": "A",
+          "answer": "C",
           "answerImages": [],
-          "explanation": "getSession(false) 只获取现有会话。无参 getSession() 在没有有效会话时会尝试创建。\n\n【答案说明】\n平台判分答案：A（getSession()）。技术参考：C（getSession(false)）——存在会话时直接返回，否则返回 null；无参 getSession() 在无有效会话时会创建新会话。本题按平台判分答案判分。\n\n【同考点】同章判断第 2 题涉及无参 getSession() 的行为。",
+          "explanation": "答案修改页当前平台答案为 C（getSession(false)），本地原记录 A 已更正。技术核对也为 C：无有效会话时返回 null；无参 getSession() 在没有会话时会尝试创建。",
           "explanationImages": [],
           "hasAnswer": true,
-          "answerNotice": "平台判分答案：A（getSession()）\n技术参考：C（getSession(false)）——无有效会话时只有 getSession(false) 返回 null，无参 getSession() 会尝试创建会话\n本题按平台判分答案 A 判分",
-          "disputed": true
+          "answerNotice": "平台判分答案：C（getSession(false)）\ngetSession(false) 只获取现有会话；没有有效会话时返回 null。"
         },
         {
           "id": "javaweb-第四章-会话与会话技术-14",
@@ -1616,13 +1614,12 @@
               "images": []
             }
           ],
-          "answer": "C",
+          "answer": "D",
           "answerImages": [],
-          "explanation": "这道题的题干和选项存在明显错配：平台把“存储属性”的 C 作为答案，但方法名 removeAttribute() 的语义是删除属性，因此按 Servlet API 应选 D。\n\n【判分标注】平台判分：C；技术核对：D；以平台判分为准。\n\n【同考点】C 项描述的 setAttribute() 正是同章填空第 5 题的答案。",
+          "explanation": "答案修改页当前平台答案为 D，本地原记录 C 已更正。技术核对也为 D：removeAttribute(name) 删除指定会话属性；C 项描述的是 setAttribute(name, value) 的存储作用。",
           "explanationImages": [],
           "hasAnswer": true,
-          "answerNotice": "平台显示并用于判分的答案：C。\n技术核对答案：D。 removeAttribute(name) 的 API 作用是从当前 HttpSession 中删除指定名称的属性；C 项“存储一个属性数据”对应 setAttribute(name, value)。\n处理方式：本题保留平台答案 C，复习时按技术答案 D 理解。",
-          "disputed": true
+          "answerNotice": "平台判分答案：D\nremoveAttribute(name) 用于从当前 HttpSession 对象中删除指定名称的属性。"
         },
         {
           "id": "javaweb-第四章-会话与会话技术-15",

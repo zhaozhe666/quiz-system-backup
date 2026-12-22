@@ -61,6 +61,30 @@ test("JavaWeb Chapter 6 question 6 follows platform answer A and retains the str
   assert.equal(q7?.answer, "B", "Chapter 6 question 7 remains unchanged");
 });
 
+test("JavaWeb answer revisions from exam 30612 are reflected in the question bank", () => {
+  const firstChapterQuestion = questions.get("javaweb-第一章-网页开发基础-6");
+  assert.deepEqual(firstChapterQuestion?.options.map(({ label, text }) => [label, text]), [
+    ["A", "<tr>"], ["B", "<td>"], ["C", "<thead>"], ["D", "<th>"],
+  ]);
+  assert.equal(firstChapterQuestion?.answer, "D");
+
+  const sessionJudgment = questions.get("javaweb-第四章-会话与会话技术-7");
+  const existingSession = questions.get("javaweb-第四章-会话与会话技术-13");
+  const removeAttribute = questions.get("javaweb-第四章-会话与会话技术-14");
+  assert.equal(sessionJudgment?.answer, "A");
+  assert.equal(existingSession?.answer, "C");
+  assert.equal(removeAttribute?.answer, "D");
+  for (const [question, correct, previous] of [
+    [sessionJudgment, "A", "B"], [existingSession, "C", "A"], [removeAttribute, "D", "C"],
+  ]) {
+    assert.equal(isAnswerCorrect(question, correct), true);
+    assert.equal(isAnswerCorrect(question, previous), false);
+  }
+  assert.equal(sessionJudgment?.disputed, undefined);
+  assert.equal(existingSession?.disputed, undefined);
+  assert.equal(removeAttribute?.disputed, undefined);
+});
+
 test("canonical JSON, browser data, SQL overlay, and custom bank copies stay aligned", () => {
   const browserSource = fs.readFileSync(new URL("../data/question-banks.js", import.meta.url), "utf8");
   const browserData = JSON.parse(browserSource.slice(browserSource.indexOf("=") + 1).trim().replace(/;\s*$/, ""));
